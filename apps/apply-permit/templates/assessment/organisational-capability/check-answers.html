@@ -1,0 +1,393 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/summary-list/macro.html" import govukSummaryList %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Check Your Answers - Organisational Capability - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers</h1>
+
+    <h2 class="govuk-heading-m">Company Structure</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Legal structure"
+          },
+          "value": {
+            "html": company_structure.legal_structure | nl2br | safe if company_structure.legal_structure else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.company_structure'),
+                "text": "Change",
+                "visuallyHiddenText": "legal structure"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Management team"
+          },
+          "value": {
+            "html": company_structure.management_team | nl2br | safe if company_structure.management_team else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.company_structure'),
+                "text": "Change",
+                "visuallyHiddenText": "management team"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Key departments"
+          },
+          "value": {
+            "html": company_structure.key_departments | nl2br | safe if company_structure.key_departments else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.company_structure'),
+                "text": "Change",
+                "visuallyHiddenText": "key departments"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Governance framework"
+          },
+          "value": {
+            "html": company_structure.governance_framework | nl2br | safe if company_structure.governance_framework else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.company_structure'),
+                "text": "Change",
+                "visuallyHiddenText": "governance framework"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Financial Standing</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Financial resources"
+          },
+          "value": {
+            "html": financial_standing.financial_resources | nl2br | safe if financial_standing.financial_resources else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.financial_standing'),
+                "text": "Change",
+                "visuallyHiddenText": "financial resources"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Funding sources"
+          },
+          "value": {
+            "html": financial_standing.funding_sources | nl2br | safe if financial_standing.funding_sources else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.financial_standing'),
+                "text": "Change",
+                "visuallyHiddenText": "funding sources"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Insurance coverage"
+          },
+          "value": {
+            "html": financial_standing.insurance_coverage | nl2br | safe if financial_standing.insurance_coverage else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.financial_standing'),
+                "text": "Change",
+                "visuallyHiddenText": "insurance coverage"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Financial projections"
+          },
+          "value": {
+            "html": financial_standing.financial_projections | nl2br | safe if financial_standing.financial_projections else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.financial_standing'),
+                "text": "Change",
+                "visuallyHiddenText": "financial projections"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Previous Experience</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Automated vehicle experience"
+          },
+          "value": {
+            "html": previous_experience.av_experience | nl2br | safe if previous_experience.av_experience else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.previous_experience'),
+                "text": "Change",
+                "visuallyHiddenText": "automated vehicle experience"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Project history"
+          },
+          "value": {
+            "html": previous_experience.project_history | nl2br | safe if previous_experience.project_history else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.previous_experience'),
+                "text": "Change",
+                "visuallyHiddenText": "project history"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Safety record"
+          },
+          "value": {
+            "html": previous_experience.safety_record | nl2br | safe if previous_experience.safety_record else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.previous_experience'),
+                "text": "Change",
+                "visuallyHiddenText": "safety record"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Lessons learned"
+          },
+          "value": {
+            "html": previous_experience.lessons_learned | nl2br | safe if previous_experience.lessons_learned else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.previous_experience'),
+                "text": "Change",
+                "visuallyHiddenText": "lessons learned"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Quality Management</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Quality system"
+          },
+          "value": {
+            "html": quality_management.quality_system | nl2br | safe if quality_management.quality_system else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.quality_management'),
+                "text": "Change",
+                "visuallyHiddenText": "quality system"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Certification status"
+          },
+          "value": {
+            "html": quality_management.certification_status | nl2br | safe if quality_management.certification_status else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.quality_management'),
+                "text": "Change",
+                "visuallyHiddenText": "certification status"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Audit processes"
+          },
+          "value": {
+            "html": quality_management.audit_processes | nl2br | safe if quality_management.audit_processes else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.quality_management'),
+                "text": "Change",
+                "visuallyHiddenText": "audit processes"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Continuous improvement"
+          },
+          "value": {
+            "html": quality_management.continuous_improvement | nl2br | safe if quality_management.continuous_improvement else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.quality_management'),
+                "text": "Change",
+                "visuallyHiddenText": "continuous improvement"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Staff Qualifications</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Key personnel qualifications"
+          },
+          "value": {
+            "html": staff_qualifications.key_personnel | nl2br | safe if staff_qualifications.key_personnel else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.staff_qualifications'),
+                "text": "Change",
+                "visuallyHiddenText": "key personnel qualifications"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Qualification requirements"
+          },
+          "value": {
+            "html": staff_qualifications.qualification_requirements | nl2br | safe if staff_qualifications.qualification_requirements else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.staff_qualifications'),
+                "text": "Change",
+                "visuallyHiddenText": "qualification requirements"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Training programs"
+          },
+          "value": {
+            "html": staff_qualifications.training_programs | nl2br | safe if staff_qualifications.training_programs else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.staff_qualifications'),
+                "text": "Change",
+                "visuallyHiddenText": "training programs"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Skills matrix"
+          },
+          "value": {
+            "html": staff_qualifications.skills_matrix | nl2br | safe if staff_qualifications.skills_matrix else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('organisational_capability.staff_qualifications'),
+                "text": "Change",
+                "visuallyHiddenText": "skills matrix"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="post">
+      {{ govukButton({
+        "text": "Confirm and continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

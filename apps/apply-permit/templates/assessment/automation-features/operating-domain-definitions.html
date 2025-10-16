@@ -1,0 +1,91 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Operating Domain{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Operating Domain"
+    }
+  ]
+{% endblock %}
+
+{% block automation_content %}
+  <h1 class="govuk-heading-l">Operating Domain Definitions</h1>
+
+  <form method="post" action="{{ url_for('automation_features.add_feature', step='domain') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.operational_domain %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="operational_domain">
+        Define the operational design domain for each automated driving feature
+      </label>
+      <div id="operational_domain-hint" class="govuk-hint">
+        For each feature, specify:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Road types (e.g., motorways, urban roads, etc.)</li>
+          <li>Speed ranges</li>
+          <li>Weather conditions</li>
+          <li>Time of day restrictions</li>
+          <li>Geographic limitations</li>
+        </ul>
+      </div>
+      {% if errors.operational_domain %}
+        <p id="operational_domain-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.operational_domain }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.operational_domain %}govuk-textarea--error{% endif %}"
+                id="operational_domain" 
+                name="operational_domain" 
+                rows="10" 
+                aria-describedby="operational_domain-hint {% if errors.operational_domain %}operational_domain-error{% endif %}">{{ data.operational_domain }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.domain_monitoring %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="domain_monitoring">
+        How does the system monitor and enforce operational domain limits?
+      </label>
+      <div id="domain_monitoring-hint" class="govuk-hint">
+        Explain:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Methods for detecting domain boundaries</li>
+          <li>System behavior when approaching domain limits</li>
+          <li>User notifications and warnings</li>
+          <li>Enforcement mechanisms</li>
+        </ul>
+      </div>
+      {% if errors.domain_monitoring %}
+        <p id="domain_monitoring-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.domain_monitoring }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.domain_monitoring %}govuk-textarea--error{% endif %}"
+                id="domain_monitoring" 
+                name="domain_monitoring" 
+                rows="10" 
+                aria-describedby="domain_monitoring-hint {% if errors.domain_monitoring %}domain_monitoring-error{% endif %}">{{ data.domain_monitoring }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.domain_map %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="domain_map">
+        Upload operational domain map or documentation
+      </label>
+      <div id="domain_map-hint" class="govuk-hint">
+        Provide maps, diagrams, or documentation showing the geographic areas and road types where each feature can operate.
+      </div>
+      {% if errors.domain_map %}
+        <p id="domain_map-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.domain_map }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.domain_map %}govuk-file-upload--error{% endif %}"
+             id="domain_map"
+             name="domain_map"
+             type="file"
+             aria-describedby="domain_map-hint {% if errors.domain_map %}domain_map-error{% endif %}">
+    </div>
+
+    {{ govukButton({
+      "text": "Continue"
+    }) }}
+  </form>
+{% endblock %}

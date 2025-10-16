@@ -1,0 +1,69 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Automated driving features{% endblock %}
+
+{% block automation_content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Automated driving features</h1>
+
+      {% if data.features and data.features|length > 0 %}
+        <table class="govuk-table">
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Feature name</th>
+              <th scope="col" class="govuk-table__header">Version</th>
+              <th scope="col" class="govuk-table__header">Level</th>
+              <th scope="col" class="govuk-table__header">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for feature in data.features %}
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">{{ feature.name }}</td>
+                <td class="govuk-table__cell">{{ feature.version }}</td>
+                <td class="govuk-table__cell">
+                  {% if feature.automation_level == "0" %}Level 0 - No Automation
+                  {% elif feature.automation_level == "1" %}Level 1 - Driver Assistance
+                  {% elif feature.automation_level == "2" %}Level 2 - Partial Automation
+                  {% elif feature.automation_level == "3" %}Level 3 - Conditional Automation
+                  {% elif feature.automation_level == "4" %}Level 4 - High Automation
+                  {% elif feature.automation_level == "5" %}Level 5 - Full Automation
+                  {% endif %}
+                </td>
+                <td class="govuk-table__cell">
+                  <form method="post" class="govuk-!-margin-bottom-0" style="display: inline;">
+                    <button type="submit" class="govuk-link govuk-body-s" name="change" value="{{ loop.index0 }}" style="border: none; background: none; padding: 0;">
+                      change
+                    </button>
+                  </form>
+                  <span class="govuk-!-margin-left-2"></span>
+                  <form method="post" class="govuk-!-margin-bottom-0" style="display: inline;">
+                    <button type="submit" class="govuk-link govuk-body-s" name="remove" value="{{ loop.index0 }}" style="border: none; background: none; padding: 0;">
+                      remove
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="govuk-body">No automated driving features have been added yet.</p>
+      {% endif %}
+
+      <div class="govuk-button-group">
+        <a href="{{ url_for('automation_features.add_feature') }}" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
+          Add a feature
+        </a>
+        {% if data.features and data.features|length > 0 %}
+          <form method="post" style="display: inline;">
+            <button type="submit" class="govuk-button" data-module="govuk-button" name="save_and_continue" value="true">
+              Save and return to task list
+            </button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block page_title %}Risk assessment{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Risk assessment</h1>
+
+    <form method="post" novalidate>
+      <div class="govuk-form-group {% if errors.hazard_identification %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="hazard_identification">
+          How were potential hazards identified?
+        </label>
+        <div id="hazard_identification-hint" class="govuk-hint">
+          Describe your hazard identification process, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>methods used to identify hazards (e.g., HAZOP, FMEA)</li>
+            <li>stakeholders involved in the process</li>
+            <li>how completeness was ensured</li>
+            <li>any industry standards or guidelines followed</li>
+          </ul>
+        </div>
+        {% if errors.hazard_identification %}
+          <p id="hazard_identification-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.hazard_identification }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.hazard_identification %}govuk-textarea--error{% endif %}"
+                  id="hazard_identification"
+                  name="hazard_identification"
+                  rows="5"
+                  aria-describedby="hazard_identification-hint">{{ data.hazard_identification if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.risk_evaluation %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="risk_evaluation">
+          How were the risks evaluated?
+        </label>
+        <div id="risk_evaluation-hint" class="govuk-hint">
+          Explain your risk evaluation methodology, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>risk assessment criteria and matrices used</li>
+            <li>how likelihood and severity were determined</li>
+            <li>any assumptions made in the evaluation</li>
+            <li>how uncertainties were handled</li>
+          </ul>
+        </div>
+        {% if errors.risk_evaluation %}
+          <p id="risk_evaluation-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.risk_evaluation }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.risk_evaluation %}govuk-textarea--error{% endif %}"
+                  id="risk_evaluation"
+                  name="risk_evaluation"
+                  rows="5"
+                  aria-describedby="risk_evaluation-hint">{{ data.risk_evaluation if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.control_measures %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="control_measures">
+          What control measures were implemented?
+        </label>
+        <div id="control_measures-hint" class="govuk-hint">
+          Detail the control measures implemented, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>specific measures for each identified risk</li>
+            <li>how the effectiveness of measures was verified</li>
+            <li>any residual risks and their management</li>
+            <li>ongoing monitoring of control measures</li>
+          </ul>
+        </div>
+        {% if errors.control_measures %}
+          <p id="control_measures-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.control_measures }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.control_measures %}govuk-textarea--error{% endif %}"
+                  id="control_measures"
+                  name="control_measures"
+                  rows="5"
+                  aria-describedby="control_measures-hint">{{ data.control_measures if data else '' }}</textarea>
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button" name="save_and_continue">
+        Save and continue
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

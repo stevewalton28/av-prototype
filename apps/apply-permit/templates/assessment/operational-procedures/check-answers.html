@@ -1,0 +1,393 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/summary-list/macro.html" import govukSummaryList %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Check Your Answers - Operational Procedures - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers</h1>
+
+    <h2 class="govuk-heading-m">Control Center Setup</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Facility layout"
+          },
+          "value": {
+            "html": control_center.facility_layout | nl2br | safe if control_center.facility_layout else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.control_center'),
+                "text": "Change",
+                "visuallyHiddenText": "facility layout"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Equipment setup"
+          },
+          "value": {
+            "html": control_center.equipment_setup | nl2br | safe if control_center.equipment_setup else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.control_center'),
+                "text": "Change",
+                "visuallyHiddenText": "equipment setup"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Staffing arrangements"
+          },
+          "value": {
+            "html": control_center.staffing_arrangements | nl2br | safe if control_center.staffing_arrangements else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.control_center'),
+                "text": "Change",
+                "visuallyHiddenText": "staffing arrangements"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Communication systems"
+          },
+          "value": {
+            "html": control_center.communication_systems | nl2br | safe if control_center.communication_systems else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.control_center'),
+                "text": "Change",
+                "visuallyHiddenText": "communication systems"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Monitoring Procedures</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Monitoring systems"
+          },
+          "value": {
+            "html": monitoring.monitoring_systems | nl2br | safe if monitoring.monitoring_systems else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.monitoring'),
+                "text": "Change",
+                "visuallyHiddenText": "monitoring systems"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Data collection"
+          },
+          "value": {
+            "html": monitoring.data_collection | nl2br | safe if monitoring.data_collection else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.monitoring'),
+                "text": "Change",
+                "visuallyHiddenText": "data collection"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Performance metrics"
+          },
+          "value": {
+            "html": monitoring.performance_metrics | nl2br | safe if monitoring.performance_metrics else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.monitoring'),
+                "text": "Change",
+                "visuallyHiddenText": "performance metrics"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Reporting procedures"
+          },
+          "value": {
+            "html": monitoring.reporting_procedures | nl2br | safe if monitoring.reporting_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.monitoring'),
+                "text": "Change",
+                "visuallyHiddenText": "reporting procedures"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Emergency Protocols</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Emergency types"
+          },
+          "value": {
+            "html": emergency_protocols.emergency_types | nl2br | safe if emergency_protocols.emergency_types else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.emergency_protocols'),
+                "text": "Change",
+                "visuallyHiddenText": "emergency types"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Response procedures"
+          },
+          "value": {
+            "html": emergency_protocols.response_procedures | nl2br | safe if emergency_protocols.response_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.emergency_protocols'),
+                "text": "Change",
+                "visuallyHiddenText": "response procedures"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Communication plans"
+          },
+          "value": {
+            "html": emergency_protocols.communication_plans | nl2br | safe if emergency_protocols.communication_plans else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.emergency_protocols'),
+                "text": "Change",
+                "visuallyHiddenText": "communication plans"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Recovery processes"
+          },
+          "value": {
+            "html": emergency_protocols.recovery_processes | nl2br | safe if emergency_protocols.recovery_processes else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.emergency_protocols'),
+                "text": "Change",
+                "visuallyHiddenText": "recovery processes"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Staff Training</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Training curriculum"
+          },
+          "value": {
+            "html": staff_training.training_curriculum | nl2br | safe if staff_training.training_curriculum else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.staff_training'),
+                "text": "Change",
+                "visuallyHiddenText": "training curriculum"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Assessment methods"
+          },
+          "value": {
+            "html": staff_training.assessment_methods | nl2br | safe if staff_training.assessment_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.staff_training'),
+                "text": "Change",
+                "visuallyHiddenText": "assessment methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Certification process"
+          },
+          "value": {
+            "html": staff_training.certification_process | nl2br | safe if staff_training.certification_process else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.staff_training'),
+                "text": "Change",
+                "visuallyHiddenText": "certification process"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Ongoing development"
+          },
+          "value": {
+            "html": staff_training.ongoing_development | nl2br | safe if staff_training.ongoing_development else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.staff_training'),
+                "text": "Change",
+                "visuallyHiddenText": "ongoing development"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Maintenance</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Maintenance schedule"
+          },
+          "value": {
+            "html": maintenance.maintenance_schedule | nl2br | safe if maintenance.maintenance_schedule else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.maintenance'),
+                "text": "Change",
+                "visuallyHiddenText": "maintenance schedule"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Inspection procedures"
+          },
+          "value": {
+            "html": maintenance.inspection_procedures | nl2br | safe if maintenance.inspection_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.maintenance'),
+                "text": "Change",
+                "visuallyHiddenText": "inspection procedures"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Repair protocols"
+          },
+          "value": {
+            "html": maintenance.repair_protocols | nl2br | safe if maintenance.repair_protocols else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.maintenance'),
+                "text": "Change",
+                "visuallyHiddenText": "repair protocols"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Documentation requirements"
+          },
+          "value": {
+            "html": maintenance.documentation_requirements | nl2br | safe if maintenance.documentation_requirements else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operational_procedures.maintenance'),
+                "text": "Change",
+                "visuallyHiddenText": "documentation requirements"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="post" novalidate>
+      {{ govukButton({
+        "text": "Save and return to task list"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

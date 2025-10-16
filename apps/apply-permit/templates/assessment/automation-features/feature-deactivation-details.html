@@ -1,0 +1,87 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Feature deactivation - {{ feature.name }}{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Automated Driving Features",
+      "href": "{{ url_for('automation_features.automation_features_identification') }}"
+    },
+    {
+      "text": "Feature deactivation"
+    }
+  ]
+{% endblock %}
+
+{% block automation_content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">{{ feature.name }} ({{ feature.version }})</span>
+      <h1 class="govuk-heading-l">How is this feature deactivated?</h1>
+
+      <form method="post" novalidate>
+        <div class="govuk-form-group {% if errors.deactivation_method %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="deactivation_method">
+            How can the feature be deactivated?
+          </label>
+          <div id="deactivation_method-hint" class="govuk-hint">
+            Describe the ways the driver can deactivate this feature
+          </div>
+          {% if errors.deactivation_method %}
+            <p id="deactivation_method-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.deactivation_method }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.deactivation_method %}govuk-textarea--error{% endif %}"
+                    id="deactivation_method"
+                    name="deactivation_method"
+                    rows="5"
+                    aria-describedby="deactivation_method-hint">{{ feature.deactivation.method if feature.deactivation else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.deactivation_conditions %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="deactivation_conditions">
+            Under what conditions will the system automatically deactivate?
+          </label>
+          <div id="deactivation_conditions-hint" class="govuk-hint">
+            List any conditions that will cause the system to deactivate automatically
+          </div>
+          {% if errors.deactivation_conditions %}
+            <p id="deactivation_conditions-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.deactivation_conditions }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.deactivation_conditions %}govuk-textarea--error{% endif %}"
+                    id="deactivation_conditions"
+                    name="deactivation_conditions"
+                    rows="5"
+                    aria-describedby="deactivation_conditions-hint">{{ feature.deactivation.conditions if feature.deactivation else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.deactivation_confirmation %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="deactivation_confirmation">
+            How is deactivation confirmed?
+          </label>
+          <div id="deactivation_confirmation-hint" class="govuk-hint">
+            Describe how the system confirms that it has been deactivated
+          </div>
+          {% if errors.deactivation_confirmation %}
+            <p id="deactivation_confirmation-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.deactivation_confirmation }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.deactivation_confirmation %}govuk-textarea--error{% endif %}"
+                    id="deactivation_confirmation"
+                    name="deactivation_confirmation"
+                    rows="5"
+                    aria-describedby="deactivation_confirmation-hint">{{ feature.deactivation.confirmation if feature.deactivation else '' }}</textarea>
+        </div>
+
+        <button class="govuk-button" data-module="govuk-button">
+          Save and continue
+        </button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

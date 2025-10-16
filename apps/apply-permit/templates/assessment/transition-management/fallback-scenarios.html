@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Fallback Scenarios - Transition Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Fallback Scenarios</h1>
+
+      {{ govukTextarea({
+        "name": "scenario_identification",
+        "id": "scenario_identification",
+        "label": {
+          "text": "What fallback scenarios have you identified?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- scenario categories\n- risk assessment\n- occurrence likelihood\n- impact severity"
+        },
+        "errorMessage": {
+          "text": errors.scenario_identification
+        } if errors.scenario_identification else None,
+        "value": data.scenario_identification
+      }) }}
+
+      {{ govukTextarea({
+        "name": "mitigation_strategies",
+        "id": "mitigation_strategies",
+        "label": {
+          "text": "What mitigation strategies are in place for each scenario?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- preventive measures\n- response procedures\n- backup systems\n- recovery methods"
+        },
+        "errorMessage": {
+          "text": errors.mitigation_strategies
+        } if errors.mitigation_strategies else None,
+        "value": data.mitigation_strategies
+      }) }}
+
+      {{ govukTextarea({
+        "name": "system_capabilities",
+        "id": "system_capabilities",
+        "label": {
+          "text": "What are your system's fallback capabilities?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- minimum risk maneuvers\n- emergency systems\n- degraded operation modes\n- system limitations"
+        },
+        "errorMessage": {
+          "text": errors.system_capabilities
+        } if errors.system_capabilities else None,
+        "value": data.system_capabilities
+      }) }}
+
+      {{ govukTextarea({
+        "name": "validation_testing",
+        "id": "validation_testing",
+        "label": {
+          "text": "How have you validated your fallback scenarios?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- testing methods\n- success criteria\n- test results\n- ongoing validation"
+        },
+        "errorMessage": {
+          "text": errors.validation_testing
+        } if errors.validation_testing else None,
+        "value": data.validation_testing
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

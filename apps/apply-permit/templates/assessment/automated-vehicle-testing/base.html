@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="govuk-width-container">
+    <div class="govuk-breadcrumbs">
+      <ol class="govuk-breadcrumbs__list">
+        <li class="govuk-breadcrumbs__list-item">
+          <a class="govuk-breadcrumbs__link" href="{{ url_for('application.dashboard') }}">Dashboard</a>
+        </li>
+        <li class="govuk-breadcrumbs__list-item">
+          <a class="govuk-breadcrumbs__link" href="{{ url_for('assessment.task_list') }}">Assessment tasks</a>
+        </li>
+        <li class="govuk-breadcrumbs__list-item">
+          <a class="govuk-breadcrumbs__link" href="{{ url_for('automated_vehicle_testing.automated_vehicle_testing_start') }}">Technical Testing</a>
+        </li>
+        {% block breadcrumb_items %}{% endblock %}
+      </ol>
+    </div>
+
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+      {% block testing_content %}{% endblock %}
+    </main>
+  </div>
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Add Feature{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    <a class="govuk-breadcrumbs__link" href="{{ url_for('automation_features.feature_identification') }}">Features</a>
+  </li>
+  <li class="govuk-breadcrumbs__list-item">
+    {% if editing_feature %}Edit{% else %}Add{% endif %} Feature
+  </li>
+{% endblock %}
+
+{% block automation_content %}
+  <h1 class="govuk-heading-l">{% if editing_feature %}Edit{% else %}Add{% endif %} Automated Driving Feature</h1>
+
+  <form method="post" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.name %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="name">
+        Feature name
+      </label>
+      <div id="name-hint" class="govuk-hint">
+        Enter a descriptive name for this automated driving feature
+      </div>
+      {% if errors.name %}
+        <p id="name-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.name }}
+        </p>
+      {% endif %}
+      <input class="govuk-input {% if errors.name %}govuk-input--error{% endif %}"
+             id="name"
+             name="name"
+             type="text"
+             value="{{ data.name }}"
+             aria-describedby="name-hint {% if errors.name %}name-error{% endif %}">
+    </div>
+
+    <div class="govuk-form-group {% if errors.version %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="version">
+        Version
+      </label>
+      <div id="version-hint" class="govuk-hint">
+        Enter the version number of this feature
+      </div>
+      {% if errors.version %}
+        <p id="version-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.version }}
+        </p>
+      {% endif %}
+      <input class="govuk-input {% if errors.version %}govuk-input--error{% endif %}"
+             id="version"
+             name="version"
+             type="text"
+             value="{{ data.version }}"
+             aria-describedby="version-hint {% if errors.version %}version-error{% endif %}">
+    </div>
+
+    <div class="govuk-form-group {% if errors.primary_function %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="primary_function">
+        Primary function
+      </label>
+      <div id="primary_function-hint" class="govuk-hint">
+        Describe the main purpose and capabilities of this feature
+      </div>
+      {% if errors.primary_function %}
+        <p id="primary_function-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.primary_function }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.primary_function %}govuk-textarea--error{% endif %}"
+                id="primary_function"
+                name="primary_function"
+                rows="5"
+                aria-describedby="primary_function-hint {% if errors.primary_function %}primary_function-error{% endif %}">{{ data.primary_function }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.automation_level %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="automation_level">
+        SAE automation level
+      </label>
+      <div id="automation_level-hint" class="govuk-hint">
+        Select the SAE J3016 level of automation for this feature
+      </div>
+      {% if errors.automation_level %}
+        <p id="automation_level-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.automation_level }}
+        </p>
+      {% endif %}
+      <select class="govuk-select {% if errors.automation_level %}govuk-select--error{% endif %}"
+              id="automation_level"
+              name="automation_level"
+              aria-describedby="automation_level-hint {% if errors.automation_level %}automation_level-error{% endif %}">
+        <option value="">Select a level</option>
+        <option value="0" {% if data.automation_level == '0' %}selected{% endif %}>Level 0 - No Automation</option>
+        <option value="1" {% if data.automation_level == '1' %}selected{% endif %}>Level 1 - Driver Assistance</option>
+        <option value="2" {% if data.automation_level == '2' %}selected{% endif %}>Level 2 - Partial Automation</option>
+        <option value="3" {% if data.automation_level == '3' %}selected{% endif %}>Level 3 - Conditional Automation</option>
+        <option value="4" {% if data.automation_level == '4' %}selected{% endif %}>Level 4 - High Automation</option>
+        <option value="5" {% if data.automation_level == '5' %}selected{% endif %}>Level 5 - Full Automation</option>
+      </select>
+    </div>
+
+    <button type="submit" class="govuk-button" data-module="govuk-button">
+      Continue
+    </button>
+  </form>
+{% endblock %}

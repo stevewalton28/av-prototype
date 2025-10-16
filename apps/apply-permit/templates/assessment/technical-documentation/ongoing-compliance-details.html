@@ -1,0 +1,114 @@
+{% extends "assessment/technical-documentation/base.html" %}
+
+{% block page_title %}Ongoing Compliance{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Ongoing Compliance
+  </li>
+{% endblock %}
+
+{% block technical_content %}
+  <h1 class="govuk-heading-l">Ongoing compliance details</h1>
+
+  <form method="post" action="{{ url_for('technical_documentation.ongoing_compliance') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.monitoring_process %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="monitoring_process">
+        How do you monitor compliance?
+      </label>
+      <div id="monitoring_process-hint" class="govuk-hint">
+        Describe your processes for monitoring and maintaining compliance with regulations.
+      </div>
+      {% if errors.monitoring_process %}
+        <p id="monitoring_process-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.monitoring_process }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.monitoring_process %}govuk-textarea--error{% endif %}"
+                id="monitoring_process" 
+                name="monitoring_process" 
+                rows="5" 
+                aria-describedby="monitoring_process-hint">{{ data.monitoring_process or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.update_frequency %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="update_frequency">
+        How often are updates performed?
+      </label>
+      <div id="update_frequency-hint" class="govuk-hint">
+        Specify the frequency of software updates, hardware maintenance, and compliance checks.
+      </div>
+      {% if errors.update_frequency %}
+        <p id="update_frequency-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.update_frequency }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.update_frequency %}govuk-textarea--error{% endif %}"
+                id="update_frequency" 
+                name="update_frequency" 
+                rows="3" 
+                aria-describedby="update_frequency-hint">{{ data.update_frequency or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.incident_reporting %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="incident_reporting">
+        What is your incident reporting process?
+      </label>
+      <div id="incident_reporting-hint" class="govuk-hint">
+        Explain how incidents and non-compliance issues are reported and addressed.
+      </div>
+      {% if errors.incident_reporting %}
+        <p id="incident_reporting-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.incident_reporting }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.incident_reporting %}govuk-textarea--error{% endif %}"
+                id="incident_reporting" 
+                name="incident_reporting" 
+                rows="5" 
+                aria-describedby="incident_reporting-hint">{{ data.incident_reporting or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.compliance_measures %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="compliance_measures">
+        What measures ensure ongoing compliance?
+      </label>
+      <div id="compliance_measures-hint" class="govuk-hint">
+        Detail the procedures, tools, and resources used to maintain compliance.
+      </div>
+      {% if errors.compliance_measures %}
+        <p id="compliance_measures-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.compliance_measures }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.compliance_measures %}govuk-textarea--error{% endif %}"
+                id="compliance_measures" 
+                name="compliance_measures" 
+                rows="5" 
+                aria-describedby="compliance_measures-hint">{{ data.compliance_measures or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.compliance_docs %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="compliance_docs">
+        Upload compliance documentation
+      </label>
+      <div id="compliance_docs-hint" class="govuk-hint">
+        Upload compliance monitoring procedures and reports. Files must be PDF, DOC, DOCX, or ODT and less than 10MB.
+      </div>
+      {% if errors.compliance_docs %}
+        <p id="compliance_docs-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.compliance_docs }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.compliance_docs %}govuk-file-upload--error{% endif %}" 
+             id="compliance_docs" 
+             name="compliance_docs" 
+             type="file" 
+             aria-describedby="compliance_docs-hint">
+    </div>
+
+    {{ govukButton({
+      "text": "Save and continue"
+    }) }}
+  </form>
+{% endblock %}

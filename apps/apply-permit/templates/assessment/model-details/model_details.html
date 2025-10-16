@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block page_title %}New vehicle model details{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">New vehicle model details</h1>
+
+      {% if errors %}
+        <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" data-module="govuk-error-summary">
+          <h2 class="govuk-error-summary__title" id="error-summary-title">
+            There is a problem
+          </h2>
+          <div class="govuk-error-summary__body">
+            <ul class="govuk-list govuk-error-summary__list">
+              {% for field, message in errors.items() %}
+                <li><a href="#{{ field }}">{{ message }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('assessment.model_details') }}" novalidate>
+        <div class="govuk-form-group {% if errors.model_name %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label govuk-label--m" for="model_name">
+            Vehicle model name
+          </label>
+          {% if errors.model_name %}
+            <p id="model_name-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.model_name }}
+            </p>
+          {% endif %}
+          <input class="govuk-input {% if errors.model_name %}govuk-input--error{% endif %}" id="model_name" name="model_name" type="text" value="{{ data.model_name or '' }}" spellcheck="false">
+        </div>
+
+        <div class="govuk-form-group {% if errors.model_year %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label govuk-label--m" for="model_year">
+            Model year(s)
+          </label>
+          <div id="model_year-hint" class="govuk-hint">
+            For example: '2020-2023' or '2024+'
+          </div>
+          {% if errors.model_year %}
+            <p id="model_year-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.model_year }}
+            </p>
+          {% endif %}
+          <input class="govuk-input {% if errors.model_year %}govuk-input--error{% endif %}" 
+                 id="model_year" 
+                 name="model_year" 
+                 type="text" 
+                 value="{{ data.model_year or '' }}" 
+                 spellcheck="false"
+                 aria-describedby="model_year-hint">
+        </div>
+
+        <div class="govuk-form-group {% if errors.vehicle_type %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label govuk-label--m" for="vehicle_type">
+            Vehicle type
+          </label>
+          {% if errors.vehicle_type %}
+            <p id="vehicle_type-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.vehicle_type }}
+            </p>
+          {% endif %}
+          <select class="govuk-select {% if errors.vehicle_type %}govuk-select--error{% endif %}" id="vehicle_type" name="vehicle_type">
+            <option value="">Select a vehicle type</option>
+            <option value="passenger_car" {% if data.vehicle_type == 'passenger_car' %}selected{% endif %}>Passenger car</option>
+            <option value="commercial_vehicle" {% if data.vehicle_type == 'commercial_vehicle' %}selected{% endif %}>Commercial vehicle</option>
+            <option value="bus" {% if data.vehicle_type == 'bus' %}selected{% endif %}>Bus</option>
+            <option value="other" {% if data.vehicle_type == 'other' %}selected{% endif %}>Other</option>
+          </select>
+        </div>
+
+        <div class="govuk-form-group {% if errors.automation_level %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label govuk-label--m" for="automation_level">
+            Level of automation
+          </label>
+          {% if errors.automation_level %}
+            <p id="automation_level-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.automation_level }}
+            </p>
+          {% endif %}
+          <select class="govuk-select {% if errors.automation_level %}govuk-select--error{% endif %}" id="automation_level" name="automation_level">
+            <option value="">Select automation level</option>
+            <option value="level_3" {% if data.automation_level == 'level_3' %}selected{% endif %}>Level 3 - Conditional Automation</option>
+            <option value="level_4" {% if data.automation_level == 'level_4' %}selected{% endif %}>Level 4 - High Automation</option>
+            <option value="level_5" {% if data.automation_level == 'level_5' %}selected{% endif %}>Level 5 - Full Automation</option>
+          </select>
+        </div>
+
+        <div class="govuk-form-group" id="variants-section">
+          <h2 class="govuk-heading-m">Vehicle variants</h2>
+          
+          {% if errors.variants %}
+            <p id="variants-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.variants }}
+            </p>
+          {% endif %}
+
+          {# Input for adding/editing variants #}
+          <div class="govuk-form-group" id="new-variant-group" {% if not data.variants %}style="display: block;"{% else %}style="display: none;"{% endif %}>
+            <label class="govuk-label" for="new-variant">
+              Variant name
+            </label>
+            <input class="govuk-input govuk-!-width-two-thirds" id="new-variant" type="text">
+            <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-left-2" id="save-variant">
+              Save variant
+            </button>
+            <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-left-2" id="cancel-variant" {% if not data.variants %}style="display: none;"{% endif %}>
+              Cancel
+            </button>
+          </div>
+
+          {# Summary list of all variants #}
+          <dl class="govuk-summary-list" id="variants-list">
+            {% for variant in data.variants or [] %}
+              <div class="govuk-summary-list__row" data-variant-id="{{ loop.index0 }}">
+                <dt class="govuk-summary-list__key">
+                  Variant {{ loop.index }}
+                </dt>
+                <dd class="govuk-summary-list__value">
+                  {{ variant }}
+                  <input type="hidden" name="variants" value="{{ variant }}">
+                </dd>
+                <dd class="govuk-summary-list__actions">
+                  <a class="govuk-link edit-variant" href="#">
+                    Change<span class="govuk-visually-hidden"> variant {{ loop.index }}</span>
+                  </a>
+                  <a class="govuk-link govuk-!-margin-left-3 remove-variant" href="#">
+                    Remove<span class="govuk-visually-hidden"> variant {{ loop.index }}</span>
+                  </a>
+                </dd>
+              </div>
+            {% endfor %}
+          </dl>
+
+          <button type="button" class="govuk-button govuk-button--secondary" id="add-variant" {% if not data.variants %}style="display: none;"{% endif %}>
+            Add another variant
+          </button>
+        </div>
+
+        <button type="submit" class="govuk-button" data-module="govuk-button">
+          Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const variantsList = document.getElementById('variants-list');
+      const addButton = document.getElementById('add-variant');
+      const newVariantGroup = document.getElementById('new-variant-group');
+      const newVariantInput = document.getElementById('new-variant');
+      const saveVariantButton = document.getElementById('save-variant');
+      const cancelVariantButton = document.getElementById('cancel-variant');
+      let editingVariantId = null;
+
+      // Show the new variant input
+      addButton.addEventListener('click', function() {
+        newVariantGroup.style.display = 'block';
+        addButton.style.display = 'none';
+        newVariantInput.value = '';
+        newVariantInput.focus();
+      });
+
+      // Cancel adding/editing variant
+      cancelVariantButton.addEventListener('click', function() {
+        if (variantsList.children.length === 0) {
+          // Don't hide if this is the first variant
+          newVariantInput.value = '';
+          newVariantInput.focus();
+        } else {
+          newVariantGroup.style.display = 'none';
+          addButton.style.display = 'block';
+          editingVariantId = null;
+        }
+      });
+
+      // Save the new/edited variant
+      saveVariantButton.addEventListener('click', function() {
+        const variantName = newVariantInput.value.trim();
+        if (!variantName) return;
+
+        if (editingVariantId !== null) {
+          // Update existing variant
+          const row = variantsList.querySelector(`[data-variant-id="${editingVariantId}"]`);
+          row.querySelector('.govuk-summary-list__value').innerHTML = `
+            ${variantName}
+            <input type="hidden" name="variants" value="${variantName}">
+          `;
+          editingVariantId = null;
+        } else {
+          // Add new variant
+          const variantCount = variantsList.children.length;
+          const newRow = document.createElement('div');
+          newRow.className = 'govuk-summary-list__row';
+          newRow.setAttribute('data-variant-id', variantCount);
+          newRow.innerHTML = `
+            <dt class="govuk-summary-list__key">
+              Variant ${variantCount + 1}
+            </dt>
+            <dd class="govuk-summary-list__value">
+              ${variantName}
+              <input type="hidden" name="variants" value="${variantName}">
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link edit-variant" href="#">
+                Change<span class="govuk-visually-hidden"> variant ${variantCount + 1}</span>
+              </a>
+              <a class="govuk-link govuk-!-margin-left-3 remove-variant" href="#">
+                Remove<span class="govuk-visually-hidden"> variant ${variantCount + 1}</span>
+              </a>
+            </dd>
+          `;
+          variantsList.appendChild(newRow);
+        }
+
+        // Reset the form
+        if (variantsList.children.length === 0) {
+          newVariantInput.value = '';
+          newVariantInput.focus();
+        } else {
+          newVariantGroup.style.display = 'none';
+          addButton.style.display = 'block';
+          newVariantInput.value = '';
+        }
+
+        // Show the add button after first variant is added
+        if (variantsList.children.length === 1) {
+          addButton.style.display = 'block';
+          cancelVariantButton.style.display = 'block';
+        }
+      });
+
+      // Handle edit and remove clicks using event delegation
+      variantsList.addEventListener('click', function(e) {
+        e.preventDefault();
+        const row = e.target.closest('.govuk-summary-list__row');
+        if (!row) return;
+
+        if (e.target.classList.contains('edit-variant')) {
+          // Edit variant
+          const variantValue = row.querySelector('input[name="variants"]').value;
+          editingVariantId = row.dataset.variantId;
+          newVariantInput.value = variantValue;
+          newVariantGroup.style.display = 'block';
+          addButton.style.display = 'none';
+          newVariantInput.focus();
+        } else if (e.target.classList.contains('remove-variant')) {
+          // Remove variant
+          row.remove();
+          // Update variant numbers
+          variantsList.querySelectorAll('.govuk-summary-list__row').forEach((row, index) => {
+            row.dataset.variantId = index;
+            row.querySelector('.govuk-summary-list__key').textContent = `Variant ${index + 1}`;
+            const visually_hidden = row.querySelectorAll('.govuk-visually-hidden');
+            visually_hidden[0].textContent = ` variant ${index + 1}`;
+            if (visually_hidden[1]) {
+              visually_hidden[1].textContent = ` variant ${index + 1}`;
+            }
+          });
+        }
+      });
+
+      // Allow pressing Enter to save variant
+      newVariantInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveVariantButton.click();
+        }
+      });
+    });
+  </script>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}System limitations - {{ feature.name }}{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Automated Driving Features",
+      "href": "{{ url_for('automation_features.automation_features_identification') }}"
+    },
+    {
+      "text": "System limitations"
+    }
+  ]
+{% endblock %}
+
+{% block automation_content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">{{ feature.name }} ({{ feature.version }})</span>
+      <h1 class="govuk-heading-l">What are this feature's limitations?</h1>
+
+      <form method="post" novalidate>
+        <div class="govuk-form-group {% if errors.technical_limitations %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="technical_limitations">
+            What are the technical limitations?
+          </label>
+          <div id="technical_limitations-hint" class="govuk-hint">
+            Describe any technical constraints that limit the feature's capabilities
+          </div>
+          {% if errors.technical_limitations %}
+            <p id="technical_limitations-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.technical_limitations }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.technical_limitations %}govuk-textarea--error{% endif %}"
+                    id="technical_limitations"
+                    name="technical_limitations"
+                    rows="5"
+                    aria-describedby="technical_limitations-hint">{{ feature.limitations.technical if feature.limitations else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.operational_limitations %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="operational_limitations">
+            What are the operational limitations?
+          </label>
+          <div id="operational_limitations-hint" class="govuk-hint">
+            Describe situations or conditions where the feature cannot operate effectively
+          </div>
+          {% if errors.operational_limitations %}
+            <p id="operational_limitations-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.operational_limitations }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.operational_limitations %}govuk-textarea--error{% endif %}"
+                    id="operational_limitations"
+                    name="operational_limitations"
+                    rows="5"
+                    aria-describedby="operational_limitations-hint">{{ feature.limitations.operational if feature.limitations else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.user_limitations %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="user_limitations">
+            What are the user-related limitations?
+          </label>
+          <div id="user_limitations-hint" class="govuk-hint">
+            Describe any limitations related to user interaction or requirements
+          </div>
+          {% if errors.user_limitations %}
+            <p id="user_limitations-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.user_limitations }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.user_limitations %}govuk-textarea--error{% endif %}"
+                    id="user_limitations"
+                    name="user_limitations"
+                    rows="5"
+                    aria-describedby="user_limitations-hint">{{ feature.limitations.user if feature.limitations else '' }}</textarea>
+        </div>
+
+        <button class="govuk-button" data-module="govuk-button">
+          Save and continue
+        </button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

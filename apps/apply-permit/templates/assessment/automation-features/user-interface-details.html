@@ -1,0 +1,68 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Feature interface - {{ feature.name }}{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Automated Driving Features",
+      "href": "{{ url_for('automation_features.automation_features_identification') }}"
+    },
+    {
+      "text": "Feature interface"
+    }
+  ]
+{% endblock %}
+
+{% block automation_content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">{{ feature.name }} ({{ feature.version }})</span>
+      <h1 class="govuk-heading-l">How does the driver interact with this feature?</h1>
+
+      <form method="post" novalidate>
+        <div class="govuk-form-group {% if errors.displays %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="displays">
+            What information is displayed to the driver?
+          </label>
+          <div id="displays-hint" class="govuk-hint">
+            Describe what the driver sees when using this feature
+          </div>
+          {% if errors.displays %}
+            <p id="displays-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.displays }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.displays %}govuk-textarea--error{% endif %}"
+                    id="displays"
+                    name="displays"
+                    rows="5"
+                    aria-describedby="displays-hint">{{ feature.ui.displays if feature.ui else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.controls %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="controls">
+            What controls are available to the driver?
+          </label>
+          <div id="controls-hint" class="govuk-hint">
+            Describe how the driver can control or interact with this feature
+          </div>
+          {% if errors.controls %}
+            <p id="controls-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.controls }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.controls %}govuk-textarea--error{% endif %}"
+                    id="controls"
+                    name="controls"
+                    rows="5"
+                    aria-describedby="controls-hint">{{ feature.ui.controls if feature.ui else '' }}</textarea>
+        </div>
+
+        <button class="govuk-button" data-module="govuk-button">
+          Save and continue
+        </button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

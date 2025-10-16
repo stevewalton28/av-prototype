@@ -1,0 +1,90 @@
+{% extends "assessment/automated-vehicle-testing/base.html" %}
+
+{% block page_title %}Test Protocols{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Test Protocols"
+    }
+  ]
+{% endblock %}
+
+{% block testing_content %}
+  <h1 class="govuk-heading-l">Test Protocols and Procedures</h1>
+
+  <form method="post" action="{{ url_for('automated_vehicle_testing.test_protocols') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.test_methodology %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="test_methodology">
+        Describe your testing methodology
+      </label>
+      <div id="test_methodology-hint" class="govuk-hint">
+        Include:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Test objectives and scope</li>
+          <li>Testing standards followed</li>
+          <li>Test case design approach</li>
+          <li>Quality assurance procedures</li>
+        </ul>
+      </div>
+      {% if errors.test_methodology %}
+        <p id="test_methodology-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.test_methodology }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.test_methodology %}govuk-textarea--error{% endif %}"
+                id="test_methodology" 
+                name="test_methodology" 
+                rows="10" 
+                aria-describedby="test_methodology-hint {% if errors.test_methodology %}test_methodology-error{% endif %}">{{ data.test_methodology }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.test_procedures %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="test_procedures">
+        Upload test procedures documentation
+      </label>
+      <div id="test_procedures-hint" class="govuk-hint">
+        Provide detailed test procedures, including test steps, expected results, and pass/fail criteria.
+      </div>
+      {% if errors.test_procedures %}
+        <p id="test_procedures-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.test_procedures }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.test_procedures %}govuk-file-upload--error{% endif %}"
+             id="test_procedures"
+             name="test_procedures"
+             type="file"
+             aria-describedby="test_procedures-hint {% if errors.test_procedures %}test_procedures-error{% endif %}">
+    </div>
+
+    <div class="govuk-form-group {% if errors.test_coverage %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="test_coverage">
+        What is your approach to test coverage?
+      </label>
+      <div id="test_coverage-hint" class="govuk-hint">
+        Explain:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>How you ensure comprehensive testing</li>
+          <li>Methods for identifying test scenarios</li>
+          <li>Coverage metrics and targets</li>
+          <li>Gap analysis procedures</li>
+        </ul>
+      </div>
+      {% if errors.test_coverage %}
+        <p id="test_coverage-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.test_coverage }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.test_coverage %}govuk-textarea--error{% endif %}"
+                id="test_coverage" 
+                name="test_coverage" 
+                rows="10" 
+                aria-describedby="test_coverage-hint {% if errors.test_coverage %}test_coverage-error{% endif %}">{{ data.test_coverage }}</textarea>
+    </div>
+
+    {{ govukButton({
+      "text": "Continue"
+    }) }}
+  </form>
+{% endblock %}

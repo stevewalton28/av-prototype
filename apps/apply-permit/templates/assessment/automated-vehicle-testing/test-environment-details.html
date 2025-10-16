@@ -1,0 +1,90 @@
+{% extends "assessment/automated-vehicle-testing/base.html" %}
+
+{% block page_title %}Test Environment{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Test Environment"
+    }
+  ]
+{% endblock %}
+
+{% block testing_content %}
+  <h1 class="govuk-heading-l">Test Environment Details</h1>
+
+  <form method="post" action="{{ url_for('automated_vehicle_testing.test_environment') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.test_facilities %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="test_facilities">
+        Describe your test facilities and environments
+      </label>
+      <div id="test_facilities-hint" class="govuk-hint">
+        Include details about:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Test tracks and facilities used</li>
+          <li>Simulation environments</li>
+          <li>Real-world testing locations</li>
+          <li>Testing equipment and tools</li>
+        </ul>
+      </div>
+      {% if errors.test_facilities %}
+        <p id="test_facilities-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.test_facilities }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.test_facilities %}govuk-textarea--error{% endif %}"
+                id="test_facilities" 
+                name="test_facilities" 
+                rows="10" 
+                aria-describedby="test_facilities-hint {% if errors.test_facilities %}test_facilities-error{% endif %}">{{ data.test_facilities }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.test_conditions %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="test_conditions">
+        What test conditions are covered?
+      </label>
+      <div id="test_conditions-hint" class="govuk-hint">
+        Describe:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Weather conditions tested</li>
+          <li>Lighting conditions</li>
+          <li>Road types and surfaces</li>
+          <li>Traffic scenarios</li>
+        </ul>
+      </div>
+      {% if errors.test_conditions %}
+        <p id="test_conditions-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.test_conditions }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.test_conditions %}govuk-textarea--error{% endif %}"
+                id="test_conditions" 
+                name="test_conditions" 
+                rows="10" 
+                aria-describedby="test_conditions-hint {% if errors.test_conditions %}test_conditions-error{% endif %}">{{ data.test_conditions }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.environment_map %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="environment_map">
+        Upload test environment documentation
+      </label>
+      <div id="environment_map-hint" class="govuk-hint">
+        Provide maps, diagrams, or documentation showing test environments and their characteristics.
+      </div>
+      {% if errors.environment_map %}
+        <p id="environment_map-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.environment_map }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.environment_map %}govuk-file-upload--error{% endif %}"
+             id="environment_map"
+             name="environment_map"
+             type="file"
+             aria-describedby="environment_map-hint {% if errors.environment_map %}environment_map-error{% endif %}">
+    </div>
+
+    {{ govukButton({
+      "text": "Continue"
+    }) }}
+  </form>
+{% endblock %}

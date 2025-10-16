@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block pageTitle %}Sign in - Automated Vehicle Assessment Portal{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Sign in</h1>
+
+    <form action="{{ url_for('account.login') }}" method="post" novalidate>
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="email">
+          Email address
+        </label>
+        <input class="govuk-input" id="email" name="email" type="email" spellcheck="false" autocomplete="email">
+      </div>
+
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="password">
+          Password
+        </label>
+        <input class="govuk-input" id="password" name="password" type="password" autocomplete="current-password">
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Sign in
+      </button>
+    </form>
+
+    <p class="govuk-body">
+      <a href="{{ url_for('account.register') }}" class="govuk-link">Register for a new account</a>
+      if you do not have one already.
+    </p>
+  </div>
+</div>
+{% endblock %}

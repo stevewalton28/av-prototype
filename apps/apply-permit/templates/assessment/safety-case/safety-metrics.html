@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block page_title %}Safety targets and metrics{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Safety targets and metrics</h1>
+
+    <form method="post" novalidate>
+      <div class="govuk-form-group {% if errors.safety_targets %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="safety_targets">
+          What are your safety targets?
+        </label>
+        <div id="safety_targets-hint" class="govuk-hint">
+          Describe your safety targets, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>quantitative safety goals</li>
+            <li>risk acceptance criteria</li>
+            <li>how targets were derived</li>
+            <li>alignment with industry standards</li>
+          </ul>
+        </div>
+        {% if errors.safety_targets %}
+          <p id="safety_targets-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.safety_targets }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.safety_targets %}govuk-textarea--error{% endif %}"
+                  id="safety_targets"
+                  name="safety_targets"
+                  rows="5"
+                  aria-describedby="safety_targets-hint">{{ data.safety_targets if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.performance_metrics %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="performance_metrics">
+          What performance metrics do you use?
+        </label>
+        <div id="performance_metrics-hint" class="govuk-hint">
+          Detail your performance metrics, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>key performance indicators (KPIs)</li>
+            <li>measurement methods</li>
+            <li>threshold values and tolerances</li>
+            <li>how metrics relate to safety goals</li>
+          </ul>
+        </div>
+        {% if errors.performance_metrics %}
+          <p id="performance_metrics-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.performance_metrics }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.performance_metrics %}govuk-textarea--error{% endif %}"
+                  id="performance_metrics"
+                  name="performance_metrics"
+                  rows="5"
+                  aria-describedby="performance_metrics-hint">{{ data.performance_metrics if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.monitoring_methods %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="monitoring_methods">
+          How will you monitor these metrics?
+        </label>
+        <div id="monitoring_methods-hint" class="govuk-hint">
+          Explain your monitoring methods, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>data collection processes</li>
+            <li>analysis and reporting procedures</li>
+            <li>review and action triggers</li>
+            <li>continuous improvement approach</li>
+          </ul>
+        </div>
+        {% if errors.monitoring_methods %}
+          <p id="monitoring_methods-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.monitoring_methods }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.monitoring_methods %}govuk-textarea--error{% endif %}"
+                  id="monitoring_methods"
+                  name="monitoring_methods"
+                  rows="5"
+                  aria-describedby="monitoring_methods-hint">{{ data.monitoring_methods if data else '' }}</textarea>
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Save and continue
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

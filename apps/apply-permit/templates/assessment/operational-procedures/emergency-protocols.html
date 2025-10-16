@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Emergency Protocols - Operational Procedures - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Emergency Protocols</h1>
+
+      {{ govukTextarea({
+        "name": "emergency_types",
+        "id": "emergency_types",
+        "label": {
+          "text": "What types of emergencies have you planned for?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- system failures\n- accidents and incidents\n- environmental emergencies\n- security threats"
+        },
+        "errorMessage": {
+          "text": errors.emergency_types
+        } if errors.emergency_types else None,
+        "value": data.emergency_types
+      }) }}
+
+      {{ govukTextarea({
+        "name": "response_procedures",
+        "id": "response_procedures",
+        "label": {
+          "text": "What are your emergency response procedures?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- immediate actions\n- escalation procedures\n- roles and responsibilities\n- decision-making authority"
+        },
+        "errorMessage": {
+          "text": errors.response_procedures
+        } if errors.response_procedures else None,
+        "value": data.response_procedures
+      }) }}
+
+      {{ govukTextarea({
+        "name": "communication_plans",
+        "id": "communication_plans",
+        "label": {
+          "text": "What are your emergency communication plans?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- internal communication\n- external stakeholder notification\n- emergency services coordination\n- public communication"
+        },
+        "errorMessage": {
+          "text": errors.communication_plans
+        } if errors.communication_plans else None,
+        "value": data.communication_plans
+      }) }}
+
+      {{ govukTextarea({
+        "name": "recovery_processes",
+        "id": "recovery_processes",
+        "label": {
+          "text": "What are your recovery processes?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- service restoration steps\n- damage assessment\n- incident investigation\n- lessons learned process"
+        },
+        "errorMessage": {
+          "text": errors.recovery_processes
+        } if errors.recovery_processes else None,
+        "value": data.recovery_processes
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

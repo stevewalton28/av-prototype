@@ -1,0 +1,96 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Engagement and Disengagement{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Engagement and Disengagement"
+    }
+  ]
+{% endblock %}
+
+{% block automation_content %}
+  <h1 class="govuk-heading-l">Engagement and Disengagement Mechanisms</h1>
+
+  <form method="post" action="{{ url_for('automation_features.add_feature', step='engagement') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.engagement_process %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="engagement_process">
+        Describe the engagement process for each automated driving feature
+      </label>
+      <div id="engagement_process-hint" class="govuk-hint">
+        For each feature, explain:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>How the feature is activated</li>
+          <li>Required conditions for engagement</li>
+          <li>User interface and feedback mechanisms</li>
+          <li>Safety checks performed before engagement</li>
+        </ul>
+      </div>
+      {% if errors.engagement_process %}
+        <p id="engagement_process-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.engagement_process }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.engagement_process %}govuk-textarea--error{% endif %}"
+                id="engagement_process" 
+                name="engagement_process" 
+                rows="10" 
+                aria-describedby="engagement_process-hint {% if errors.engagement_process %}engagement_process-error{% endif %}">{{ data.engagement_process }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.disengagement_process %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="disengagement_process">
+        Describe the disengagement process for each automated driving feature
+      </label>
+      <div id="disengagement_process-hint" class="govuk-hint">
+        For each feature, explain:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>How the feature can be deactivated (both user-initiated and system-initiated)</li>
+          <li>Circumstances that trigger automatic disengagement</li>
+          <li>Warning systems and user notifications</li>
+          <li>Fallback procedures and minimum risk maneuvers</li>
+        </ul>
+      </div>
+      {% if errors.disengagement_process %}
+        <p id="disengagement_process-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.disengagement_process }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.disengagement_process %}govuk-textarea--error{% endif %}"
+                id="disengagement_process" 
+                name="disengagement_process" 
+                rows="10" 
+                aria-describedby="disengagement_process-hint {% if errors.disengagement_process %}disengagement_process-error{% endif %}">{{ data.disengagement_process }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.transition_handling %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="transition_handling">
+        How are transitions between automated and manual driving handled?
+      </label>
+      <div id="transition_handling-hint" class="govuk-hint">
+        Explain:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Time given for driver to take control</li>
+          <li>User alerts and warnings</li>
+          <li>Fallback measures if driver doesn't respond</li>
+          <li>System behavior during transition periods</li>
+        </ul>
+      </div>
+      {% if errors.transition_handling %}
+        <p id="transition_handling-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.transition_handling }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.transition_handling %}govuk-textarea--error{% endif %}"
+                id="transition_handling" 
+                name="transition_handling" 
+                rows="10" 
+                aria-describedby="transition_handling-hint {% if errors.transition_handling %}transition_handling-error{% endif %}">{{ data.transition_handling }}</textarea>
+    </div>
+
+    {{ govukButton({
+      "text": "Continue"
+    }) }}
+  </form>
+{% endblock %}

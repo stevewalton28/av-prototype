@@ -1,0 +1,74 @@
+{% extends "assessment/automated-vehicle-testing/base.html" %}
+
+{% block page_title %}Test Protocols and Procedures{% endblock %}
+
+{% block testing_content %}
+  <h1 class="govuk-heading-xl">Test Protocols and Procedures</h1>
+
+  <form method="post" enctype="multipart/form-data">
+    <div class="govuk-form-group {% if errors.test_methodology %}govuk-form-group--error{% endif %}">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="test_methodology">
+          Testing Methodology
+        </label>
+      </h2>
+      <div id="test_methodology-hint" class="govuk-hint">
+        Describe your testing methodology, including test types, environments, and success criteria.
+      </div>
+      {% if errors.test_methodology %}
+        <p id="test_methodology-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.test_methodology }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.test_methodology %}govuk-textarea--error{% endif %}"
+                id="test_methodology"
+                name="test_methodology"
+                rows="10"
+                aria-describedby="test_methodology-hint {% if errors.test_methodology %}test_methodology-error{% endif %}">{{ data.test_methodology if data else '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.test_coverage %}govuk-form-group--error{% endif %}">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="test_coverage">
+          Test Coverage
+        </label>
+      </h2>
+      <div id="test_coverage-hint" class="govuk-hint">
+        Explain how your testing approach ensures comprehensive coverage of system functionality.
+      </div>
+      {% if errors.test_coverage %}
+        <p id="test_coverage-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.test_coverage }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.test_coverage %}govuk-textarea--error{% endif %}"
+                id="test_coverage"
+                name="test_coverage"
+                rows="10"
+                aria-describedby="test_coverage-hint {% if errors.test_coverage %}test_coverage-error{% endif %}">{{ data.test_coverage if data else '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.test_documentation %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="test_documentation">
+        Upload Test Documentation
+      </label>
+      <div id="test_documentation-hint" class="govuk-hint">
+        Upload detailed test protocols and procedures. File must be a PDF, DOC, DOCX, or ODT and smaller than 10MB.
+      </div>
+      {% if errors.test_documentation %}
+        <p id="test_documentation-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.test_documentation }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.test_documentation %}govuk-file-upload--error{% endif %}"
+             id="test_documentation"
+             name="test_documentation"
+             type="file"
+             aria-describedby="test_documentation-hint {% if errors.test_documentation %}test_documentation-error{% endif %}">
+    </div>
+
+    <button type="submit" class="govuk-button" data-module="govuk-button">
+      Continue
+    </button>
+  </form>
+{% endblock %}

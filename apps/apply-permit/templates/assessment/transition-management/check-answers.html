@@ -1,0 +1,393 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/summary-list/macro.html" import govukSummaryList %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Check Your Answers - Transition Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers</h1>
+
+    <h2 class="govuk-heading-m">Transition Demand Protocols</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Trigger conditions"
+          },
+          "value": {
+            "html": demand_protocols.trigger_conditions | nl2br | safe if demand_protocols.trigger_conditions else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.demand_protocols'),
+                "text": "Change",
+                "visuallyHiddenText": "trigger conditions"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Notification methods"
+          },
+          "value": {
+            "html": demand_protocols.notification_methods | nl2br | safe if demand_protocols.notification_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.demand_protocols'),
+                "text": "Change",
+                "visuallyHiddenText": "notification methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Time allocation"
+          },
+          "value": {
+            "html": demand_protocols.time_allocation | nl2br | safe if demand_protocols.time_allocation else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.demand_protocols'),
+                "text": "Change",
+                "visuallyHiddenText": "time allocation"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Escalation procedures"
+          },
+          "value": {
+            "html": demand_protocols.escalation_procedures | nl2br | safe if demand_protocols.escalation_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.demand_protocols'),
+                "text": "Change",
+                "visuallyHiddenText": "escalation procedures"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">User Interface Design</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Visual elements"
+          },
+          "value": {
+            "html": user_interface.visual_elements | nl2br | safe if user_interface.visual_elements else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.user_interface'),
+                "text": "Change",
+                "visuallyHiddenText": "visual elements"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Auditory cues"
+          },
+          "value": {
+            "html": user_interface.auditory_cues | nl2br | safe if user_interface.auditory_cues else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.user_interface'),
+                "text": "Change",
+                "visuallyHiddenText": "auditory cues"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Haptic feedback"
+          },
+          "value": {
+            "html": user_interface.haptic_feedback | nl2br | safe if user_interface.haptic_feedback else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.user_interface'),
+                "text": "Change",
+                "visuallyHiddenText": "haptic feedback"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Information hierarchy"
+          },
+          "value": {
+            "html": user_interface.information_hierarchy | nl2br | safe if user_interface.information_hierarchy else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.user_interface'),
+                "text": "Change",
+                "visuallyHiddenText": "information hierarchy"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Human Factors Analysis</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Cognitive load"
+          },
+          "value": {
+            "html": human_factors.cognitive_load | nl2br | safe if human_factors.cognitive_load else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.human_factors'),
+                "text": "Change",
+                "visuallyHiddenText": "cognitive load"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Situational awareness"
+          },
+          "value": {
+            "html": human_factors.situational_awareness | nl2br | safe if human_factors.situational_awareness else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.human_factors'),
+                "text": "Change",
+                "visuallyHiddenText": "situational awareness"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "User experience"
+          },
+          "value": {
+            "html": human_factors.user_experience | nl2br | safe if human_factors.user_experience else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.human_factors'),
+                "text": "Change",
+                "visuallyHiddenText": "user experience"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Ergonomic considerations"
+          },
+          "value": {
+            "html": human_factors.ergonomic_considerations | nl2br | safe if human_factors.ergonomic_considerations else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.human_factors'),
+                "text": "Change",
+                "visuallyHiddenText": "ergonomic considerations"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Response Time Studies</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Measurement methods"
+          },
+          "value": {
+            "html": response_time.measurement_methods | nl2br | safe if response_time.measurement_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.response_time'),
+                "text": "Change",
+                "visuallyHiddenText": "measurement methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Baseline data"
+          },
+          "value": {
+            "html": response_time.baseline_data | nl2br | safe if response_time.baseline_data else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.response_time'),
+                "text": "Change",
+                "visuallyHiddenText": "baseline data"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Environmental factors"
+          },
+          "value": {
+            "html": response_time.environmental_factors | nl2br | safe if response_time.environmental_factors else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.response_time'),
+                "text": "Change",
+                "visuallyHiddenText": "environmental factors"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Performance metrics"
+          },
+          "value": {
+            "html": response_time.performance_metrics | nl2br | safe if response_time.performance_metrics else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.response_time'),
+                "text": "Change",
+                "visuallyHiddenText": "performance metrics"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Fallback Scenarios</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Scenario identification"
+          },
+          "value": {
+            "html": fallback_scenarios.scenario_identification | nl2br | safe if fallback_scenarios.scenario_identification else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.fallback_scenarios'),
+                "text": "Change",
+                "visuallyHiddenText": "scenario identification"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Mitigation strategies"
+          },
+          "value": {
+            "html": fallback_scenarios.mitigation_strategies | nl2br | safe if fallback_scenarios.mitigation_strategies else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.fallback_scenarios'),
+                "text": "Change",
+                "visuallyHiddenText": "mitigation strategies"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "System capabilities"
+          },
+          "value": {
+            "html": fallback_scenarios.system_capabilities | nl2br | safe if fallback_scenarios.system_capabilities else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.fallback_scenarios'),
+                "text": "Change",
+                "visuallyHiddenText": "system capabilities"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Validation testing"
+          },
+          "value": {
+            "html": fallback_scenarios.validation_testing | nl2br | safe if fallback_scenarios.validation_testing else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('transition_management.fallback_scenarios'),
+                "text": "Change",
+                "visuallyHiddenText": "validation testing"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="post">
+      {{ govukButton({
+        "text": "Confirm and continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

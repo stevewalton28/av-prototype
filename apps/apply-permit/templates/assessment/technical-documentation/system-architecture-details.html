@@ -1,0 +1,187 @@
+{% extends "assessment/technical-documentation/base.html" %}
+
+{% block page_title %}System Architecture{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    System Architecture
+  </li>
+{% endblock %}
+
+{% block technical_content %}
+  <h1 class="govuk-heading-l">System architecture details</h1>
+
+  <form method="post" action="{{ url_for('technical_documentation.architecture') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.architecture_description %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="architecture_description">
+        Describe your vehicle's system architecture
+      </label>
+      <div id="architecture_description-hint" class="govuk-hint">
+        Include details about the main components and how they interact to enable safe autonomous operation. For example, sensors, processing units, control systems, and safety mechanisms.
+      </div>
+      {% if errors.architecture_description %}
+        <p id="architecture_description-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.architecture_description }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.architecture_description %}govuk-textarea--error{% endif %}"
+                id="architecture_description" 
+                name="architecture_description" 
+                rows="10" 
+                aria-describedby="architecture_description-hint {% if errors.architecture_description %}architecture_description-error{% endif %}">{{ data.architecture_description }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.safety_mechanisms %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="safety_mechanisms">
+        How does your system ensure safe autonomous operation?
+      </label>
+      <div id="safety_mechanisms-hint" class="govuk-hint">
+        Describe the safety mechanisms, monitoring systems, and fail-safes that ensure safe operation in all conditions.
+      </div>
+      {% if errors.safety_mechanisms %}
+        <p id="safety_mechanisms-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.safety_mechanisms }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.safety_mechanisms %}govuk-textarea--error{% endif %}"
+                id="safety_mechanisms" 
+                name="safety_mechanisms" 
+                rows="5" 
+                aria-describedby="safety_mechanisms-hint {% if errors.safety_mechanisms %}safety_mechanisms-error{% endif %}">{{ data.safety_mechanisms }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.legal_compliance %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="legal_compliance">
+        What mechanisms ensure legal compliance during operation?
+      </label>
+      <div id="legal_compliance-hint" class="govuk-hint">
+        Explain how your system ensures compliance with traffic laws, speed limits, and other legal requirements.
+      </div>
+      {% if errors.legal_compliance %}
+        <p id="legal_compliance-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.legal_compliance }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.legal_compliance %}govuk-textarea--error{% endif %}"
+                id="legal_compliance" 
+                name="legal_compliance" 
+                rows="5" 
+                aria-describedby="legal_compliance-hint {% if errors.legal_compliance %}legal_compliance-error{% endif %}">{{ data.legal_compliance }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.transition_handling %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="transition_handling">
+        How does the system handle transitions between automated and manual driving?
+      </label>
+      <div id="transition_handling-hint" class="govuk-hint">
+        Describe the processes and safety measures for transitioning between automated and manual driving modes.
+      </div>
+      {% if errors.transition_handling %}
+        <p id="transition_handling-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.transition_handling }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.transition_handling %}govuk-textarea--error{% endif %}"
+                id="transition_handling" 
+                name="transition_handling" 
+                rows="5" 
+                aria-describedby="transition_handling-hint {% if errors.transition_handling %}transition_handling-error{% endif %}">{{ data.transition_handling }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.system_diagram %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="system_diagram">
+        Upload system architecture diagram
+      </label>
+      <div id="system_diagram-hint" class="govuk-hint">
+        Upload a detailed diagram showing the system architecture, including safety-critical components and their interactions. Files must be PDF, PNG, or JPG and less than 10MB.
+      </div>
+      {% if errors.system_diagram %}
+        <p id="system_diagram-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.system_diagram }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.system_diagram %}govuk-file-upload--error{% endif %}" 
+             id="system_diagram" 
+             name="system_diagram" 
+             type="file" 
+             aria-describedby="system_diagram-hint {% if errors.system_diagram %}system_diagram-error{% endif %}">
+    </div>
+
+    <div class="govuk-form-group {% if errors.redundancy_measures %}govuk-form-group--error{% endif %}">
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+          What redundancy measures are in place?
+        </legend>
+        <div id="redundancy_measures-hint" class="govuk-hint">
+          Select all safety and redundancy measures that apply
+        </div>
+        {% if errors.redundancy_measures %}
+          <p id="redundancy_measures-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.redundancy_measures }}
+          </p>
+        {% endif %}
+        <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" 
+                   id="redundancy_measures-1" 
+                   name="redundancy_measures" 
+                   type="checkbox" 
+                   value="backup_power" 
+                   {{ 'checked' if 'backup_power' in data.redundancy_measures }}>
+            <label class="govuk-label govuk-checkboxes__label" for="redundancy_measures-1">
+              Backup power systems
+            </label>
+          </div>
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" 
+                   id="redundancy_measures-2" 
+                   name="redundancy_measures" 
+                   type="checkbox" 
+                   value="sensor_redundancy" 
+                   {{ 'checked' if 'sensor_redundancy' in data.redundancy_measures }}>
+            <label class="govuk-label govuk-checkboxes__label" for="redundancy_measures-2">
+              Sensor redundancy
+            </label>
+          </div>
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" 
+                   id="redundancy_measures-3" 
+                   name="redundancy_measures" 
+                   type="checkbox" 
+                   value="backup_computer" 
+                   {{ 'checked' if 'backup_computer' in data.redundancy_measures }}>
+            <label class="govuk-label govuk-checkboxes__label" for="redundancy_measures-3">
+              Backup computing systems
+            </label>
+          </div>
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" 
+                   id="redundancy_measures-4" 
+                   name="redundancy_measures" 
+                   type="checkbox" 
+                   value="failsafe_mechanisms" 
+                   {{ 'checked' if 'failsafe_mechanisms' in data.redundancy_measures }}>
+            <label class="govuk-label govuk-checkboxes__label" for="redundancy_measures-4">
+              Failsafe mechanisms
+            </label>
+          </div>
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" 
+                   id="redundancy_measures-5" 
+                   name="redundancy_measures" 
+                   type="checkbox" 
+                   value="emergency_systems" 
+                   {{ 'checked' if 'emergency_systems' in data.redundancy_measures }}>
+            <label class="govuk-label govuk-checkboxes__label" for="redundancy_measures-5">
+              Emergency control systems
+            </label>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    {{ govukButton({
+      "text": "Save and continue"
+    }) }}
+  </form>
+{% endblock %}

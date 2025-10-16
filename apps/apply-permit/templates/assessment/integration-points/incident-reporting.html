@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Incident Reporting - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Incident Reporting</h1>
+
+      {{ govukTextarea({
+        "name": "reporting_process",
+        "id": "reporting_process",
+        "label": {
+          "text": "What is your incident reporting process?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- reporting procedures\n- incident classification\n- reporting timelines\n- documentation requirements"
+        },
+        "errorMessage": {
+          "text": errors.reporting_process
+        } if errors.reporting_process else None,
+        "value": data.reporting_process
+      }) }}
+
+      {{ govukTextarea({
+        "name": "notification_methods",
+        "id": "notification_methods",
+        "label": {
+          "text": "How do you notify local authorities?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- notification channels\n- contact methods\n- notification timing\n- confirmation procedures"
+        },
+        "errorMessage": {
+          "text": errors.notification_methods
+        } if errors.notification_methods else None,
+        "value": data.notification_methods
+      }) }}
+
+      {{ govukTextarea({
+        "name": "follow_up_procedures",
+        "id": "follow_up_procedures",
+        "label": {
+          "text": "What are your follow-up procedures?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- follow-up actions\n- investigation process\n- corrective measures\n- reporting updates"
+        },
+        "errorMessage": {
+          "text": errors.follow_up_procedures
+        } if errors.follow_up_procedures else None,
+        "value": data.follow_up_procedures
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

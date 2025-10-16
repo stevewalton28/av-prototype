@@ -1,0 +1,75 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Feature Identification{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Feature Identification
+  </li>
+{% endblock %}
+
+{% block automation_content %}
+  <h1 class="govuk-heading-l">Automated Driving Features</h1>
+
+  {% if features %}
+    <dl class="govuk-summary-list">
+      {% for feature in features %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">
+            {{ feature.name }} (v{{ feature.version }})
+          </dt>
+          <dd class="govuk-summary-list__value">
+            {{ feature.primary_function }}
+            <br>
+            <span class="govuk-hint">SAE Level: {{ feature.automation_level }}</span>
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <ul class="govuk-summary-list__actions-list">
+              <li class="govuk-summary-list__actions-list-item">
+                <form method="post" style="display: inline;">
+                  <button type="submit" name="change" value="{{ feature.id }}" class="govuk-link">
+                    Change<span class="govuk-visually-hidden"> {{ feature.name }}</span>
+                  </button>
+                </form>
+              </li>
+              <li class="govuk-summary-list__actions-list-item">
+                <form method="post" style="display: inline;">
+                  <button type="submit" name="remove" value="{{ feature.id }}" class="govuk-link">
+                    Remove<span class="govuk-visually-hidden"> {{ feature.name }}</span>
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </dd>
+        </div>
+      {% endfor %}
+    </dl>
+
+    {% if errors.features %}
+      <p class="govuk-error-message">
+        <span class="govuk-visually-hidden">Error:</span> {{ errors.features }}
+      </p>
+    {% endif %}
+
+    <form method="post">
+      <button type="submit" name="add_another" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+        Add another feature
+      </button>
+
+      <button type="submit" name="continue" class="govuk-button" data-module="govuk-button">
+        Submit automation features
+      </button>
+    </form>
+
+  {% else %}
+    <div class="govuk-inset-text">
+      You haven't added any automated driving features yet.
+    </div>
+
+    <form method="post">
+      <button type="submit" name="add_another" class="govuk-button" data-module="govuk-button">
+        Add a feature
+      </button>
+    </form>
+  {% endif %}
+{% endblock %}

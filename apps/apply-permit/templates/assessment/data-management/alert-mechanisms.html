@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Alert Mechanisms - Data Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Alert Mechanisms</h1>
+
+      {{ govukTextarea({
+        "name": "alert_types",
+        "id": "alert_types",
+        "label": {
+          "text": "What types of alerts do you use?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- alert categories\n- priority levels\n- alert triggers\n- alert thresholds"
+        },
+        "errorMessage": {
+          "text": errors.alert_types
+        } if errors.alert_types else None,
+        "value": data.alert_types
+      }) }}
+
+      {{ govukTextarea({
+        "name": "notification_methods",
+        "id": "notification_methods",
+        "label": {
+          "text": "How are alerts delivered?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- notification channels\n- delivery methods\n- alert formats\n- notification timing"
+        },
+        "errorMessage": {
+          "text": errors.notification_methods
+        } if errors.notification_methods else None,
+        "value": data.notification_methods
+      }) }}
+
+      {{ govukTextarea({
+        "name": "escalation_procedures",
+        "id": "escalation_procedures",
+        "label": {
+          "text": "What are your alert escalation procedures?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- escalation levels\n- response times\n- escalation paths\n- emergency procedures"
+        },
+        "errorMessage": {
+          "text": errors.escalation_procedures
+        } if errors.escalation_procedures else None,
+        "value": data.escalation_procedures
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

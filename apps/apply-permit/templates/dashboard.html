@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block pageTitle %}Dashboard - Automated Vehicle Assessment Portal{% endblock %}
+
+{% macro sort_link(field, current_sort, current_direction, display_name) %}
+  {% set new_direction = 'desc' if current_sort == field and current_direction == 'asc' else 'asc' %}
+  {% set sort_indicator = '▼' if current_sort == field and current_direction == 'desc' else '▲' if current_sort == field else '' %}
+  <a href="{{ url_for('application.dashboard', sort=field, direction=new_direction) }}" class="govuk-link">
+    {{ display_name }} {{ sort_indicator }}
+  </a>
+{% endmacro %}
+
+{% macro format_date(date_str) %}
+  {% set months = {
+    "01": "Jan",
+    "02": "Feb",
+    "03": "Mar",
+    "04": "Apr",
+    "05": "May",
+    "06": "Jun",
+    "07": "Jul",
+    "08": "Aug",
+    "09": "Sep",
+    "10": "Oct",
+    "11": "Nov",
+    "12": "Dec"
+  } %}
+  {% set parts = date_str.split('-') %}
+  {{ parts[2] }} {{ months[parts[1]] }} {{ parts[0] }}
+{% endmacro %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">{{ session.user.manufacturer }} Vehicle Models</h1>
+
+    <a href="{{ url_for('application.new_assessment') }}" class="govuk-button" data-module="govuk-button" style="margin-bottom: 30px">
+      Start a new vehicle model permit assessment
+    </a>
+
+    {% if revoked_vehicles %}
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-table__caption--m">Models with Authorisation Revoked</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">
+            {{ sort_link('model', sort_by, sort_direction, 'Model') }}
+          </th>
+          <th scope="col" class="govuk-table__header">Variant</th>
+          <th scope="col" class="govuk-table__header">Model Year(s)</th>
+          <th scope="col" class="govuk-table__header">Revocation date</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header">Reason</th>
+          <th scope="col" class="govuk-table__header">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for vehicle in revoked_vehicles %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">{{ vehicle.model }}</td>
+          <td class="govuk-table__cell">{{ vehicle.variant }}</td>
+          <td class="govuk-table__cell">{{ vehicle.model_year }}</td>
+          <td class="govuk-table__cell">{{ format_date(vehicle.revocation_date) }}</td>
+          <td class="govuk-table__cell">
+            <strong class="govuk-tag govuk-tag--red">{{ vehicle.status }}</strong>
+          </td>
+          <td class="govuk-table__cell">{{ vehicle.reason }}</td>
+          <td class="govuk-table__cell">
+            <a href="#" class="govuk-link">View details</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+    {% if draft_applications %}
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-table__caption--m">Draft Applications</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">
+            {{ sort_link('model', sort_by, sort_direction, 'Model') }}
+          </th>
+          <th scope="col" class="govuk-table__header">Variant</th>
+          <th scope="col" class="govuk-table__header">Model Year(s)</th>
+          <th scope="col" class="govuk-table__header">Last updated</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for vehicle in draft_applications %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">{{ vehicle.model }}</td>
+          <td class="govuk-table__cell">{{ vehicle.variant }}</td>
+          <td class="govuk-table__cell">{{ vehicle.model_year }}</td>
+          <td class="govuk-table__cell">{{ format_date(vehicle.last_updated) }}</td>
+          <td class="govuk-table__cell">{{ vehicle.status }}</td>
+          <td class="govuk-table__cell">
+            <a href="{{ url_for('assessment.task_list') }}" class="govuk-link">Continue draft</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+    {% if assessment_vehicles %}
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-table__caption--m">Models under Assessment</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">
+            {{ sort_link('model', sort_by, sort_direction, 'Model') }}
+          </th>
+          <th scope="col" class="govuk-table__header">Variant</th>
+          <th scope="col" class="govuk-table__header">Model Year(s)</th>
+          <th scope="col" class="govuk-table__header">Last updated</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for vehicle in assessment_vehicles %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">{{ vehicle.model }}</td>
+          <td class="govuk-table__cell">{{ vehicle.variant }}</td>
+          <td class="govuk-table__cell">{{ vehicle.model_year }}</td>
+          <td class="govuk-table__cell">{{ format_date(vehicle.last_updated) }}</td>
+          <td class="govuk-table__cell">{{ vehicle.status }}</td>
+          <td class="govuk-table__cell">
+            <a href="{{ url_for('assessment.task_list') }}" class="govuk-link">Continue assessment</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+    {% if approved_vehicles %}
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-table__caption--m">Models with Approved Permits</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">
+            {{ sort_link('model', sort_by, sort_direction, 'Model') }}
+          </th>
+          <th scope="col" class="govuk-table__header">Variant</th>
+          <th scope="col" class="govuk-table__header">Model Year(s)</th>
+          <th scope="col" class="govuk-table__header">Approval Date</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for vehicle in approved_vehicles %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">{{ vehicle.model }}</td>
+          <td class="govuk-table__cell">{{ vehicle.variant }}</td>
+          <td class="govuk-table__cell">{{ vehicle.model_year }}</td>
+          <td class="govuk-table__cell">{{ format_date(vehicle.approval_date) }}</td>
+          <td class="govuk-table__cell">
+            {% if vehicle.status == 'Full Authorisation' %}
+              <strong class="govuk-tag govuk-tag--green">{{ vehicle.status }}</strong>
+            {% else %}
+              <strong class="govuk-tag govuk-tag--yellow">{{ vehicle.status }}</strong>
+            {% endif %}
+          </td>
+          <td class="govuk-table__cell">
+            <a href="{{ url_for('assessment.task_list') }}" class="govuk-link">View details</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

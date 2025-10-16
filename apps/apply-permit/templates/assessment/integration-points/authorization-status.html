@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Authorization Status - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Authorization Status</h1>
+
+      {{ govukTextarea({
+        "name": "status_types",
+        "id": "status_types",
+        "label": {
+          "text": "What authorization status types do you use?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- status categories\n- status definitions\n- status indicators\n- status transitions"
+        },
+        "errorMessage": {
+          "text": errors.status_types
+        } if errors.status_types else None,
+        "value": data.status_types
+      }) }}
+
+      {{ govukTextarea({
+        "name": "update_procedures",
+        "id": "update_procedures",
+        "label": {
+          "text": "How do you update authorization status?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- update process\n- approval requirements\n- notification procedures\n- documentation updates"
+        },
+        "errorMessage": {
+          "text": errors.update_procedures
+        } if errors.update_procedures else None,
+        "value": data.update_procedures
+      }) }}
+
+      {{ govukTextarea({
+        "name": "verification_methods",
+        "id": "verification_methods",
+        "label": {
+          "text": "How do you verify authorization status?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- verification process\n- authentication methods\n- validation checks\n- audit procedures"
+        },
+        "errorMessage": {
+          "text": errors.verification_methods
+        } if errors.verification_methods else None,
+        "value": data.verification_methods
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

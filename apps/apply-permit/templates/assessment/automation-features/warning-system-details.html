@@ -1,0 +1,68 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Feature warnings - {{ feature.name }}{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Automated Driving Features",
+      "href": "{{ url_for('automation_features.automation_features_identification') }}"
+    },
+    {
+      "text": "Feature warnings"
+    }
+  ]
+{% endblock %}
+
+{% block automation_content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">{{ feature.name }} ({{ feature.version }})</span>
+      <h1 class="govuk-heading-l">How does this feature warn the driver?</h1>
+
+      <form method="post" novalidate>
+        <div class="govuk-form-group {% if errors.warning_types %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="warning_types">
+            What types of warnings are provided?
+          </label>
+          <div id="warning_types-hint" class="govuk-hint">
+            Describe the different types of warnings and when they are used
+          </div>
+          {% if errors.warning_types %}
+            <p id="warning_types-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.warning_types }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.warning_types %}govuk-textarea--error{% endif %}"
+                    id="warning_types"
+                    name="warning_types"
+                    rows="5"
+                    aria-describedby="warning_types-hint">{{ feature.warnings.types if feature.warnings else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.warning_escalation %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="warning_escalation">
+            How do warnings escalate if the driver doesn't respond?
+          </label>
+          <div id="warning_escalation-hint" class="govuk-hint">
+            Describe how warnings change or intensify if no action is taken
+          </div>
+          {% if errors.warning_escalation %}
+            <p id="warning_escalation-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.warning_escalation }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.warning_escalation %}govuk-textarea--error{% endif %}"
+                    id="warning_escalation"
+                    name="warning_escalation"
+                    rows="5"
+                    aria-describedby="warning_escalation-hint">{{ feature.warnings.escalation if feature.warnings else '' }}</textarea>
+        </div>
+
+        <button class="govuk-button" data-module="govuk-button">
+          Save and continue
+        </button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

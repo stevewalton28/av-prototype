@@ -1,0 +1,131 @@
+{% extends "assessment/technical-documentation/base.html" %}
+
+{% block page_title %}Integration Documentation{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Integration Documentation
+  </li>
+{% endblock %}
+
+{% block technical_content %}
+  <h1 class="govuk-heading-l">Integration documentation</h1>
+
+  <form method="post" action="{{ url_for('technical_documentation.integration') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.integration_approach %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="integration_approach">
+        How are system components integrated?
+      </label>
+      <div id="integration_approach-hint" class="govuk-hint">
+        Describe how different hardware and software components are integrated and communicate with each other.
+      </div>
+      {% if errors.integration_approach %}
+        <p id="integration_approach-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.integration_approach }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.integration_approach %}govuk-textarea--error{% endif %}"
+                id="integration_approach" 
+                name="integration_approach" 
+                rows="5" 
+                aria-describedby="integration_approach-hint">{{ data.integration_approach or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.testing_results %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="testing_results">
+        Upload integration testing results
+      </label>
+      <div id="testing_results-hint" class="govuk-hint">
+        Upload documentation showing integration test results. Files must be PDF, DOC, DOCX, or ODT and less than 10MB.
+      </div>
+      {% if errors.testing_results %}
+        <p id="testing_results-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.testing_results }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.testing_results %}govuk-file-upload--error{% endif %}" 
+             id="testing_results" 
+             name="testing_results" 
+             type="file" 
+             aria-describedby="testing_results-hint">
+    </div>
+
+    <div class="govuk-form-group {% if errors.interfaces %}govuk-form-group--error{% endif %}">
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+          What external interfaces does the system have?
+        </legend>
+        <div id="interfaces-hint" class="govuk-hint">
+          Select all that apply
+        </div>
+        {% if errors.interfaces %}
+          <p id="interfaces-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.interfaces }}
+          </p>
+        {% endif %}
+        <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="interfaces-none" name="interfaces" type="checkbox" value="none" {{ 'checked' if 'none' in data.interfaces }} data-behaviour="exclusive">
+            <label class="govuk-label govuk-checkboxes__label" for="interfaces-none">
+              No external interfaces
+            </label>
+          </div>
+          <div class="govuk-checkboxes__divider">or</div>
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="interfaces-1" name="interfaces" type="checkbox" value="v2v" {{ 'checked' if 'v2v' in data.interfaces }}>
+            <label class="govuk-label govuk-checkboxes__label" for="interfaces-1">
+              Vehicle-to-vehicle (V2V) communication
+            </label>
+          </div>
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="interfaces-2" name="interfaces" type="checkbox" value="v2i" {{ 'checked' if 'v2i' in data.interfaces }}>
+            <label class="govuk-label govuk-checkboxes__label" for="interfaces-2">
+              Vehicle-to-infrastructure (V2I) communication
+            </label>
+          </div>
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="interfaces-3" name="interfaces" type="checkbox" value="cloud" {{ 'checked' if 'cloud' in data.interfaces }}>
+            <label class="govuk-label govuk-checkboxes__label" for="interfaces-3">
+              Cloud connectivity
+            </label>
+          </div>
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="interfaces-4" name="interfaces" type="checkbox" value="mobile" {{ 'checked' if 'mobile' in data.interfaces }}>
+            <label class="govuk-label govuk-checkboxes__label" for="interfaces-4">
+              Mobile network connectivity
+            </label>
+          </div>
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="interfaces-5" name="interfaces" type="checkbox" value="other" {{ 'checked' if 'other' in data.interfaces }}>
+            <label class="govuk-label govuk-checkboxes__label" for="interfaces-5">
+              Other
+            </label>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="govuk-form-group {% if errors.interface_security %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="interface_security">
+        How are external interfaces secured?
+      </label>
+      <div id="interface_security-hint" class="govuk-hint">
+        Describe security measures for protecting external interfaces and communications.
+      </div>
+      {% if errors.interface_security %}
+        <p id="interface_security-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.interface_security }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.interface_security %}govuk-textarea--error{% endif %}"
+                id="interface_security" 
+                name="interface_security" 
+                rows="5" 
+                aria-describedby="interface_security-hint">{{ data.interface_security or '' }}</textarea>
+    </div>
+
+    {{ govukButton({
+      "text": "Save and continue"
+    }) }}
+  </form>
+{% endblock %}

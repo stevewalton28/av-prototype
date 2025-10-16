@@ -1,0 +1,81 @@
+{% extends "assessment/updates/base.html" %}
+
+{% block page_title %}Update Procedures{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Update Procedures
+  </li>
+{% endblock %}
+
+{% block update_content %}
+  <h1 class="govuk-heading-l">Update Procedures</h1>
+
+  <form method="post" action="{{ url_for('update_management.procedures') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.update_process %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="update_process">
+        Describe your software update process
+      </label>
+      <div id="update_process-hint" class="govuk-hint">
+        Include:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>How updates are developed and tested</li>
+          <li>How updates are deployed</li>
+          <li>How you ensure updates are secure</li>
+          <li>How you validate updates after deployment</li>
+        </ul>
+      </div>
+      {% if errors.update_process %}
+        <p id="update_process-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.update_process }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.update_process %}govuk-textarea--error{% endif %}" id="update_process" name="update_process" rows="10" aria-describedby="update_process-hint">{{ data.update_process or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.version_control %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="version_control">
+        Describe your version control process
+      </label>
+      <div id="version_control-hint" class="govuk-hint">
+        Include:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Version control system used</li>
+          <li>How versions are tracked and managed</li>
+          <li>How you maintain version history</li>
+          <li>How you handle version conflicts</li>
+        </ul>
+      </div>
+      {% if errors.version_control %}
+        <p id="version_control-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.version_control }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.version_control %}govuk-textarea--error{% endif %}" id="version_control" name="version_control" rows="10" aria-describedby="version_control-hint">{{ data.version_control or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.update_documentation %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="update_documentation">
+        Upload update procedures documentation
+      </label>
+      <div id="update_documentation-hint" class="govuk-hint">
+        Upload a file in PDF, DOC, DOCX, or ODT format, maximum size 10MB
+      </div>
+      {% if errors.update_documentation %}
+        <p id="update_documentation-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.update_documentation }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.update_documentation %}govuk-file-upload--error{% endif %}" id="update_documentation" name="update_documentation" type="file" aria-describedby="update_documentation-hint">
+      {% if data.update_documentation_file %}
+        <p class="govuk-body">
+          Currently uploaded: {{ data.update_documentation_file }}
+        </p>
+      {% endif %}
+    </div>
+
+    {{ govukButton({
+      "text": "Save and continue"
+    }) }}
+  </form>
+{% endblock %}

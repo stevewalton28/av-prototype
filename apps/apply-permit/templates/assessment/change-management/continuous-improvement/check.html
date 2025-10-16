@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/summary-list/macro.html" import govukSummaryList %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Check Your Answers - Continuous Improvement - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers - Continuous Improvement</h1>
+
+    <h2 class="govuk-heading-m">Performance Monitoring</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Monitoring methods"
+          },
+          "value": {
+            "html": performance_monitoring.monitoring_methods | nl2br | safe if performance_monitoring.monitoring_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.performance_monitoring'),
+                "text": "Change",
+                "visuallyHiddenText": "monitoring methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Metrics tracked"
+          },
+          "value": {
+            "html": performance_monitoring.metrics_tracked | nl2br | safe if performance_monitoring.metrics_tracked else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.performance_monitoring'),
+                "text": "Change",
+                "visuallyHiddenText": "metrics tracked"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Analysis process"
+          },
+          "value": {
+            "html": performance_monitoring.analysis_process | nl2br | safe if performance_monitoring.analysis_process else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.performance_monitoring'),
+                "text": "Change",
+                "visuallyHiddenText": "analysis process"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Feedback Mechanisms</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Feedback channels"
+          },
+          "value": {
+            "html": feedback_mechanisms.feedback_channels | nl2br | safe if feedback_mechanisms.feedback_channels else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.feedback_mechanisms'),
+                "text": "Change",
+                "visuallyHiddenText": "feedback channels"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Collection methods"
+          },
+          "value": {
+            "html": feedback_mechanisms.collection_methods | nl2br | safe if feedback_mechanisms.collection_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.feedback_mechanisms'),
+                "text": "Change",
+                "visuallyHiddenText": "collection methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Response procedures"
+          },
+          "value": {
+            "html": feedback_mechanisms.response_procedures | nl2br | safe if feedback_mechanisms.response_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.feedback_mechanisms'),
+                "text": "Change",
+                "visuallyHiddenText": "response procedures"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Improvement Processes</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Identification methods"
+          },
+          "value": {
+            "html": improvement_processes.identification_methods | nl2br | safe if improvement_processes.identification_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.improvement_processes'),
+                "text": "Change",
+                "visuallyHiddenText": "identification methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Prioritization criteria"
+          },
+          "value": {
+            "html": improvement_processes.prioritization_criteria | nl2br | safe if improvement_processes.prioritization_criteria else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.improvement_processes'),
+                "text": "Change",
+                "visuallyHiddenText": "prioritization criteria"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Implementation approach"
+          },
+          "value": {
+            "html": improvement_processes.implementation_approach | nl2br | safe if improvement_processes.implementation_approach else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.improvement_processes'),
+                "text": "Change",
+                "visuallyHiddenText": "implementation approach"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Review Procedures</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Review frequency"
+          },
+          "value": {
+            "html": review_procedures.review_frequency | nl2br | safe if review_procedures.review_frequency else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.review_procedures'),
+                "text": "Change",
+                "visuallyHiddenText": "review frequency"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Review scope"
+          },
+          "value": {
+            "html": review_procedures.review_scope | nl2br | safe if review_procedures.review_scope else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.review_procedures'),
+                "text": "Change",
+                "visuallyHiddenText": "review scope"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Evaluation criteria"
+          },
+          "value": {
+            "html": review_procedures.evaluation_criteria | nl2br | safe if review_procedures.evaluation_criteria else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.review_procedures'),
+                "text": "Change",
+                "visuallyHiddenText": "evaluation criteria"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Update Protocols</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Update criteria"
+          },
+          "value": {
+            "html": update_protocols.update_criteria | nl2br | safe if update_protocols.update_criteria else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.update_protocols'),
+                "text": "Change",
+                "visuallyHiddenText": "update criteria"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Version control"
+          },
+          "value": {
+            "html": update_protocols.version_control | nl2br | safe if update_protocols.version_control else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.update_protocols'),
+                "text": "Change",
+                "visuallyHiddenText": "version control"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Documentation process"
+          },
+          "value": {
+            "html": update_protocols.documentation_process | nl2br | safe if update_protocols.documentation_process else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.update_protocols'),
+                "text": "Change",
+                "visuallyHiddenText": "documentation process"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="post">
+      {{ govukButton({
+        "text": "Confirm and continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

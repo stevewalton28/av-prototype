@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Performance Monitoring - Change Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Performance Monitoring</h1>
+
+      {{ govukTextarea({
+        "name": "monitoring_methods",
+        "id": "monitoring_methods",
+        "label": {
+          "text": "What methods do you use to monitor performance?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- monitoring tools\n- data collection methods\n- monitoring frequency\n- key performance indicators"
+        },
+        "errorMessage": {
+          "text": errors.monitoring_methods
+        } if errors.monitoring_methods else None,
+        "value": data.monitoring_methods
+      }) }}
+
+      {{ govukTextarea({
+        "name": "metrics_tracked",
+        "id": "metrics_tracked",
+        "label": {
+          "text": "What metrics do you track?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- performance metrics\n- safety metrics\n- operational metrics\n- system health metrics"
+        },
+        "errorMessage": {
+          "text": errors.metrics_tracked
+        } if errors.metrics_tracked else None,
+        "value": data.metrics_tracked
+      }) }}
+
+      {{ govukTextarea({
+        "name": "analysis_process",
+        "id": "analysis_process",
+        "label": {
+          "text": "How do you analyze performance data?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- analysis methods\n- trend identification\n- performance benchmarks\n- reporting procedures"
+        },
+        "errorMessage": {
+          "text": errors.analysis_process
+        } if errors.analysis_process else None,
+        "value": data.analysis_process
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

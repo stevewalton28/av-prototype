@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Access Procedures - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Access Procedures</h1>
+
+      {{ govukTextarea({
+        "name": "access_protocols",
+        "id": "access_protocols",
+        "label": {
+          "text": "What are your access protocols?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- access procedures\n- emergency override\n- access levels\n- access restrictions"
+        },
+        "errorMessage": {
+          "text": errors.access_protocols
+        } if errors.access_protocols else None,
+        "value": data.access_protocols
+      }) }}
+
+      {{ govukTextarea({
+        "name": "authentication_methods",
+        "id": "authentication_methods",
+        "label": {
+          "text": "How do you authenticate emergency services?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- authentication methods\n- verification procedures\n- identity confirmation\n- secure access"
+        },
+        "errorMessage": {
+          "text": errors.authentication_methods
+        } if errors.authentication_methods else None,
+        "value": data.authentication_methods
+      }) }}
+
+      {{ govukTextarea({
+        "name": "authorization_levels",
+        "id": "authorization_levels",
+        "label": {
+          "text": "What authorization levels do you have?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- access levels\n- permissions\n- role-based access\n- access review"
+        },
+        "errorMessage": {
+          "text": errors.authorization_levels
+        } if errors.authorization_levels else None,
+        "value": data.authorization_levels
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

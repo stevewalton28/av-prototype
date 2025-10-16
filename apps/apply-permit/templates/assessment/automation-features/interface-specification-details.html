@@ -1,0 +1,87 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Interface specifications - {{ feature.name }}{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Automated Driving Features",
+      "href": "{{ url_for('automation_features.automation_features_identification') }}"
+    },
+    {
+      "text": "Interface specifications"
+    }
+  ]
+{% endblock %}
+
+{% block automation_content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">{{ feature.name }} ({{ feature.version }})</span>
+      <h1 class="govuk-heading-l">What are the interface specifications?</h1>
+
+      <form method="post" novalidate>
+        <div class="govuk-form-group {% if errors.display_elements %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="display_elements">
+            What display elements are used?
+          </label>
+          <div id="display_elements-hint" class="govuk-hint">
+            List all visual elements used to communicate with the driver
+          </div>
+          {% if errors.display_elements %}
+            <p id="display_elements-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.display_elements }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.display_elements %}govuk-textarea--error{% endif %}"
+                    id="display_elements"
+                    name="display_elements"
+                    rows="5"
+                    aria-describedby="display_elements-hint">{{ feature.interface.display_elements if feature.interface else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.control_elements %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="control_elements">
+            What control elements are used?
+          </label>
+          <div id="control_elements-hint" class="govuk-hint">
+            List all physical and touch controls used to interact with the feature
+          </div>
+          {% if errors.control_elements %}
+            <p id="control_elements-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.control_elements }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.control_elements %}govuk-textarea--error{% endif %}"
+                    id="control_elements"
+                    name="control_elements"
+                    rows="5"
+                    aria-describedby="control_elements-hint">{{ feature.interface.control_elements if feature.interface else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.feedback_mechanisms %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="feedback_mechanisms">
+            What feedback mechanisms are used?
+          </label>
+          <div id="feedback_mechanisms-hint" class="govuk-hint">
+            Describe how the feature provides feedback to the driver
+          </div>
+          {% if errors.feedback_mechanisms %}
+            <p id="feedback_mechanisms-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.feedback_mechanisms }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.feedback_mechanisms %}govuk-textarea--error{% endif %}"
+                    id="feedback_mechanisms"
+                    name="feedback_mechanisms"
+                    rows="5"
+                    aria-describedby="feedback_mechanisms-hint">{{ feature.interface.feedback_mechanisms if feature.interface else '' }}</textarea>
+        </div>
+
+        <button class="govuk-button" data-module="govuk-button">
+          Save and continue
+        </button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

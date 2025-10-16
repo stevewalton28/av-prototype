@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Security Measures - Information Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Security Measures</h1>
+
+      {{ govukTextarea({
+        "name": "technical_controls",
+        "id": "technical_controls",
+        "label": {
+          "text": "What technical security controls do you have?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- encryption methods\n- network security\n- system hardening\n- security tools"
+        },
+        "errorMessage": {
+          "text": errors.technical_controls
+        } if errors.technical_controls else None,
+        "value": data.technical_controls
+      }) }}
+
+      {{ govukTextarea({
+        "name": "access_control",
+        "id": "access_control",
+        "label": {
+          "text": "How do you control access to systems and data?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- authentication methods\n- authorization levels\n- password policies\n- access reviews"
+        },
+        "errorMessage": {
+          "text": errors.access_control
+        } if errors.access_control else None,
+        "value": data.access_control
+      }) }}
+
+      {{ govukTextarea({
+        "name": "incident_response",
+        "id": "incident_response",
+        "label": {
+          "text": "How do you handle security incidents?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- incident detection\n- response procedures\n- reporting processes\n- recovery plans"
+        },
+        "errorMessage": {
+          "text": errors.incident_response
+        } if errors.incident_response else None,
+        "value": data.incident_response
+      }) }}
+
+      {{ govukTextarea({
+        "name": "security_monitoring",
+        "id": "security_monitoring",
+        "label": {
+          "text": "How do you monitor security?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- monitoring tools\n- alert systems\n- audit logs\n- security reviews"
+        },
+        "errorMessage": {
+          "text": errors.security_monitoring
+        } if errors.security_monitoring else None,
+        "value": data.security_monitoring
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

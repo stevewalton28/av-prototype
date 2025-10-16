@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Rollback Capabilities - Change Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Rollback Capabilities</h1>
+
+      {{ govukTextarea({
+        "name": "rollback_process",
+        "id": "rollback_process",
+        "label": {
+          "text": "What is your rollback process?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- rollback triggers\n- rollback procedures\n- system restoration\n- data recovery"
+        },
+        "errorMessage": {
+          "text": errors.rollback_process
+        } if errors.rollback_process else None,
+        "value": data.rollback_process
+      }) }}
+
+      {{ govukTextarea({
+        "name": "recovery_procedures",
+        "id": "recovery_procedures",
+        "label": {
+          "text": "What are your recovery procedures?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- recovery steps\n- system verification\n- data validation\n- service restoration"
+        },
+        "errorMessage": {
+          "text": errors.recovery_procedures
+        } if errors.recovery_procedures else None,
+        "value": data.recovery_procedures
+      }) }}
+
+      {{ govukTextarea({
+        "name": "contingency_plans",
+        "id": "contingency_plans",
+        "label": {
+          "text": "What contingency plans do you have?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- backup systems\n- alternative procedures\n- emergency responses\n- business continuity"
+        },
+        "errorMessage": {
+          "text": errors.contingency_plans
+        } if errors.contingency_plans else None,
+        "value": data.contingency_plans
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

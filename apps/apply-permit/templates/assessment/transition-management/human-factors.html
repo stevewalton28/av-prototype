@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Human Factors - Transition Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Human Factors Analysis</h1>
+
+      {{ govukTextarea({
+        "name": "cognitive_load",
+        "id": "cognitive_load",
+        "label": {
+          "text": "How do you assess and manage cognitive load during transitions?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- workload assessment methods\n- attention management\n- task complexity analysis\n- cognitive resource allocation"
+        },
+        "errorMessage": {
+          "text": errors.cognitive_load
+        } if errors.cognitive_load else None,
+        "value": data.cognitive_load
+      }) }}
+
+      {{ govukTextarea({
+        "name": "situational_awareness",
+        "id": "situational_awareness",
+        "label": {
+          "text": "How do you maintain situational awareness during transitions?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- context communication\n- environment monitoring\n- driver readiness assessment\n- handover preparation"
+        },
+        "errorMessage": {
+          "text": errors.situational_awareness
+        } if errors.situational_awareness else None,
+        "value": data.situational_awareness
+      }) }}
+
+      {{ govukTextarea({
+        "name": "user_experience",
+        "id": "user_experience",
+        "label": {
+          "text": "How have you optimized the user experience of transitions?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- user testing results\n- feedback incorporation\n- usability improvements\n- user satisfaction metrics"
+        },
+        "errorMessage": {
+          "text": errors.user_experience
+        } if errors.user_experience else None,
+        "value": data.user_experience
+      }) }}
+
+      {{ govukTextarea({
+        "name": "ergonomic_considerations",
+        "id": "ergonomic_considerations",
+        "label": {
+          "text": "What ergonomic factors have been considered in transition design?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- physical interface placement\n- control accessibility\n- comfort factors\n- anthropometric considerations"
+        },
+        "errorMessage": {
+          "text": errors.ergonomic_considerations
+        } if errors.ergonomic_considerations else None,
+        "value": data.ergonomic_considerations
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

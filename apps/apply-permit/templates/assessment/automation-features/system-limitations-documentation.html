@@ -1,0 +1,96 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}System Limitations{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "System Limitations"
+    }
+  ]
+{% endblock %}
+
+{% block automation_content %}
+  <h1 class="govuk-heading-l">System Limitations Documentation</h1>
+
+  <form method="post" action="{{ url_for('automation_features.add_feature', step='limitations') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.system_limitations %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="system_limitations">
+        What are the known limitations of each automated driving feature?
+      </label>
+      <div id="system_limitations-hint" class="govuk-hint">
+        For each feature, describe:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Performance limitations</li>
+          <li>Environmental constraints</li>
+          <li>Sensor limitations</li>
+          <li>Known edge cases or failure scenarios</li>
+        </ul>
+      </div>
+      {% if errors.system_limitations %}
+        <p id="system_limitations-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.system_limitations }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.system_limitations %}govuk-textarea--error{% endif %}"
+                id="system_limitations" 
+                name="system_limitations" 
+                rows="10" 
+                aria-describedby="system_limitations-hint {% if errors.system_limitations %}system_limitations-error{% endif %}">{{ data.system_limitations }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.limitation_handling %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="limitation_handling">
+        How are these limitations handled by the system?
+      </label>
+      <div id="limitation_handling-hint" class="govuk-hint">
+        Explain:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Detection methods for limitation scenarios</li>
+          <li>System responses to limitations</li>
+          <li>User notifications and warnings</li>
+          <li>Fallback procedures</li>
+        </ul>
+      </div>
+      {% if errors.limitation_handling %}
+        <p id="limitation_handling-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.limitation_handling }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.limitation_handling %}govuk-textarea--error{% endif %}"
+                id="limitation_handling" 
+                name="limitation_handling" 
+                rows="10" 
+                aria-describedby="limitation_handling-hint {% if errors.limitation_handling %}limitation_handling-error{% endif %}">{{ data.limitation_handling }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.user_communication %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="user_communication">
+        How are system limitations communicated to users?
+      </label>
+      <div id="user_communication-hint" class="govuk-hint">
+        Describe:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>User documentation and training</li>
+          <li>In-vehicle displays and warnings</li>
+          <li>Communication timing and methods</li>
+          <li>User acknowledgment requirements</li>
+        </ul>
+      </div>
+      {% if errors.user_communication %}
+        <p id="user_communication-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.user_communication }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.user_communication %}govuk-textarea--error{% endif %}"
+                id="user_communication" 
+                name="user_communication" 
+                rows="10" 
+                aria-describedby="user_communication-hint {% if errors.user_communication %}user_communication-error{% endif %}">{{ data.user_communication }}</textarea>
+    </div>
+
+    {{ govukButton({
+      "text": "Continue"
+    }) }}
+  </form>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Data Formats - Data Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Data Formats and Standards</h1>
+
+      {{ govukTextarea({
+        "name": "standard_formats",
+        "id": "standard_formats",
+        "label": {
+          "text": "What standard data formats do you use?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- file formats (e.g., JSON, XML, CSV)\n- industry standards followed\n- data exchange formats\n- version control for formats"
+        },
+        "errorMessage": {
+          "text": errors.standard_formats
+        } if errors.standard_formats else None,
+        "value": data.standard_formats
+      }) }}
+
+      {{ govukTextarea({
+        "name": "data_structure",
+        "id": "data_structure",
+        "label": {
+          "text": "How is your data structured?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- data schemas\n- data hierarchies\n- metadata standards\n- data relationships"
+        },
+        "errorMessage": {
+          "text": errors.data_structure
+        } if errors.data_structure else None,
+        "value": data.data_structure
+      }) }}
+
+      {{ govukTextarea({
+        "name": "compatibility",
+        "id": "compatibility",
+        "label": {
+          "text": "How do you ensure data compatibility?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- format validation\n- compatibility testing\n- conversion processes\n- error handling for incompatible data"
+        },
+        "errorMessage": {
+          "text": errors.compatibility
+        } if errors.compatibility else None,
+        "value": data.compatibility
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/summary-list/macro.html" import govukSummaryList %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Check Your Answers - Public Register - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers - Public Register</h1>
+
+    <h2 class="govuk-heading-m">Authorization Status</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Status types"
+          },
+          "value": {
+            "html": authorization_status.status_types | nl2br | safe if authorization_status.status_types else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.authorization_status'),
+                "text": "Change",
+                "visuallyHiddenText": "status types"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Update procedures"
+          },
+          "value": {
+            "html": authorization_status.update_procedures | nl2br | safe if authorization_status.update_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.authorization_status'),
+                "text": "Change",
+                "visuallyHiddenText": "update procedures"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Verification methods"
+          },
+          "value": {
+            "html": authorization_status.verification_methods | nl2br | safe if authorization_status.verification_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.authorization_status'),
+                "text": "Change",
+                "visuallyHiddenText": "verification methods"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Operating Conditions</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Condition types"
+          },
+          "value": {
+            "html": operating_conditions.condition_types | nl2br | safe if operating_conditions.condition_types else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.operating_conditions'),
+                "text": "Change",
+                "visuallyHiddenText": "condition types"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Display format"
+          },
+          "value": {
+            "html": operating_conditions.display_format | nl2br | safe if operating_conditions.display_format else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.operating_conditions'),
+                "text": "Change",
+                "visuallyHiddenText": "display format"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Update process"
+          },
+          "value": {
+            "html": operating_conditions.update_process | nl2br | safe if operating_conditions.update_process else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.operating_conditions'),
+                "text": "Change",
+                "visuallyHiddenText": "update process"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Public Information</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Information types"
+          },
+          "value": {
+            "html": public_information.information_types | nl2br | safe if public_information.information_types else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.public_information'),
+                "text": "Change",
+                "visuallyHiddenText": "information types"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Accessibility requirements"
+          },
+          "value": {
+            "html": public_information.accessibility_requirements | nl2br | safe if public_information.accessibility_requirements else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.public_information'),
+                "text": "Change",
+                "visuallyHiddenText": "accessibility requirements"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Privacy considerations"
+          },
+          "value": {
+            "html": public_information.privacy_considerations | nl2br | safe if public_information.privacy_considerations else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.public_information'),
+                "text": "Change",
+                "visuallyHiddenText": "privacy considerations"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="post">
+      {{ govukButton({
+        "text": "Confirm and continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

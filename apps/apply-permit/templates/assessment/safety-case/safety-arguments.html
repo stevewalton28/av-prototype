@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block page_title %}Safety arguments{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Safety arguments</h1>
+
+    <form method="post" novalidate>
+      <div class="govuk-form-group {% if errors.overall_safety %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="overall_safety">
+          What is your overall safety argument?
+        </label>
+        <div id="overall_safety-hint" class="govuk-hint">
+          Provide your top-level safety argument, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>how the system achieves an acceptable level of safety</li>
+            <li>key safety principles and approaches</li>
+            <li>how different aspects of safety work together</li>
+            <li>any safety standards or guidelines followed</li>
+          </ul>
+        </div>
+        {% if errors.overall_safety %}
+          <p id="overall_safety-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.overall_safety }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.overall_safety %}govuk-textarea--error{% endif %}"
+                  id="overall_safety"
+                  name="overall_safety"
+                  rows="5"
+                  aria-describedby="overall_safety-hint">{{ data.overall_safety if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.specific_risks %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="specific_risks">
+          What are your arguments for specific risks?
+        </label>
+        <div id="specific_risks-hint" class="govuk-hint">
+          Detail your arguments for specific risk areas, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>how each major risk category is addressed</li>
+            <li>specific safety measures and their effectiveness</li>
+            <li>any assumptions and their justification</li>
+            <li>how risks are reduced to acceptable levels</li>
+          </ul>
+        </div>
+        {% if errors.specific_risks %}
+          <p id="specific_risks-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.specific_risks }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.specific_risks %}govuk-textarea--error{% endif %}"
+                  id="specific_risks"
+                  name="specific_risks"
+                  rows="5"
+                  aria-describedby="specific_risks-hint">{{ data.specific_risks if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.supporting_evidence %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="supporting_evidence">
+          What supporting evidence do you have?
+        </label>
+        <div id="supporting_evidence-hint" class="govuk-hint">
+          Describe the evidence supporting your safety arguments, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>test results and analysis</li>
+            <li>historical data and experience</li>
+            <li>expert reviews and assessments</li>
+            <li>relevant research and studies</li>
+          </ul>
+        </div>
+        {% if errors.supporting_evidence %}
+          <p id="supporting_evidence-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.supporting_evidence }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.supporting_evidence %}govuk-textarea--error{% endif %}"
+                  id="supporting_evidence"
+                  name="supporting_evidence"
+                  rows="5"
+                  aria-describedby="supporting_evidence-hint">{{ data.supporting_evidence if data else '' }}</textarea>
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Save and continue
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

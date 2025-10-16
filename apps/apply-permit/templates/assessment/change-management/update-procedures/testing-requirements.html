@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Testing Requirements - Change Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Testing Requirements</h1>
+
+      {{ govukTextarea({
+        "name": "test_types",
+        "id": "test_types",
+        "label": {
+          "text": "What types of testing do you perform?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- test categories\n- testing methodologies\n- test coverage\n- testing tools"
+        },
+        "errorMessage": {
+          "text": errors.test_types
+        } if errors.test_types else None,
+        "value": data.test_types
+      }) }}
+
+      {{ govukTextarea({
+        "name": "test_environments",
+        "id": "test_environments",
+        "label": {
+          "text": "What test environments do you use?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- environment types\n- environment setup\n- data requirements\n- environment management"
+        },
+        "errorMessage": {
+          "text": errors.test_environments
+        } if errors.test_environments else None,
+        "value": data.test_environments
+      }) }}
+
+      {{ govukTextarea({
+        "name": "acceptance_criteria",
+        "id": "acceptance_criteria",
+        "label": {
+          "text": "What are your acceptance criteria?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- success criteria\n- pass/fail conditions\n- performance thresholds\n- quality gates"
+        },
+        "errorMessage": {
+          "text": errors.acceptance_criteria
+        } if errors.acceptance_criteria else None,
+        "value": data.acceptance_criteria
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

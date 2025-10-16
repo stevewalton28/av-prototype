@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block page_title %}Check your answers - Testing Results{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers before submitting your testing results</h1>
+
+    <h2 class="govuk-heading-m">Safety performance data</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Incident and near-miss rates
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ safety_performance.incident_rates | nl2br | safe if safety_performance else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.safety_performance') }}">
+            Change<span class="govuk-visually-hidden"> incident and near-miss rates</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          System reliability data
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ safety_performance.system_reliability | nl2br | safe if safety_performance else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.safety_performance') }}">
+            Change<span class="govuk-visually-hidden"> system reliability data</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Performance metrics
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ safety_performance.performance_metrics | nl2br | safe if safety_performance else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.safety_performance') }}">
+            Change<span class="govuk-visually-hidden"> performance metrics</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-m">Scenario testing</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Test scenarios
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ scenario_testing.test_scenarios | nl2br | safe if scenario_testing else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.scenario_testing') }}">
+            Change<span class="govuk-visually-hidden"> test scenarios</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Coverage analysis
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ scenario_testing.coverage_analysis | nl2br | safe if scenario_testing else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.scenario_testing') }}">
+            Change<span class="govuk-visually-hidden"> coverage analysis</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Test results
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ scenario_testing.test_results | nl2br | safe if scenario_testing else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.scenario_testing') }}">
+            Change<span class="govuk-visually-hidden"> test results</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-m">Real-world trials</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Trial locations
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ real_world_trials.trial_locations | nl2br | safe if real_world_trials else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.real_world_trials') }}">
+            Change<span class="govuk-visually-hidden"> trial locations</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Operational data
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ real_world_trials.operational_data | nl2br | safe if real_world_trials else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.real_world_trials') }}">
+            Change<span class="govuk-visually-hidden"> operational data</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          User feedback
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ real_world_trials.user_feedback | nl2br | safe if real_world_trials else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.real_world_trials') }}">
+            Change<span class="govuk-visually-hidden"> user feedback</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-m">Edge cases</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Identified cases
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ edge_cases.identified_cases | nl2br | safe if edge_cases else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.edge_cases') }}">
+            Change<span class="govuk-visually-hidden"> identified cases</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Handling methods
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ edge_cases.handling_methods | nl2br | safe if edge_cases else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.edge_cases') }}">
+            Change<span class="govuk-visually-hidden"> handling methods</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Validation results
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ edge_cases.validation_results | nl2br | safe if edge_cases else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.edge_cases') }}">
+            Change<span class="govuk-visually-hidden"> validation results</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-m">Emergency testing</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Emergency scenarios
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ emergency_testing.emergency_scenarios | nl2br | safe if emergency_testing else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.emergency_testing') }}">
+            Change<span class="govuk-visually-hidden"> emergency scenarios</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Response times
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ emergency_testing.response_times | nl2br | safe if emergency_testing else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.emergency_testing') }}">
+            Change<span class="govuk-visually-hidden"> response times</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Effectiveness
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ emergency_testing.effectiveness | nl2br | safe if emergency_testing else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('testing_results.emergency_testing') }}">
+            Change<span class="govuk-visually-hidden"> effectiveness</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <form method="post" novalidate>
+      <button class="govuk-button" data-module="govuk-button">
+        Save and return to task list
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

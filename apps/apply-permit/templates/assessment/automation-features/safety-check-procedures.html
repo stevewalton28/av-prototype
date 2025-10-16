@@ -1,0 +1,68 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Feature safety checks - {{ feature.name }}{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Automated Driving Features",
+      "href": "{{ url_for('automation_features.automation_features_identification') }}"
+    },
+    {
+      "text": "Feature safety checks"
+    }
+  ]
+{% endblock %}
+
+{% block automation_content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">{{ feature.name }} ({{ feature.version }})</span>
+      <h1 class="govuk-heading-l">What safety checks are performed?</h1>
+
+      <form method="post" novalidate>
+        <div class="govuk-form-group {% if errors.pre_activation %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="pre_activation">
+            What checks are performed before activation?
+          </label>
+          <div id="pre_activation-hint" class="govuk-hint">
+            Describe the safety checks that must pass before the feature can be activated
+          </div>
+          {% if errors.pre_activation %}
+            <p id="pre_activation-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.pre_activation }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.pre_activation %}govuk-textarea--error{% endif %}"
+                    id="pre_activation"
+                    name="pre_activation"
+                    rows="5"
+                    aria-describedby="pre_activation-hint">{{ feature.safety.pre_activation if feature.safety else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.continuous %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="continuous">
+            What checks are performed during operation?
+          </label>
+          <div id="continuous-hint" class="govuk-hint">
+            Describe the ongoing safety checks while the feature is active
+          </div>
+          {% if errors.continuous %}
+            <p id="continuous-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.continuous }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.continuous %}govuk-textarea--error{% endif %}"
+                    id="continuous"
+                    name="continuous"
+                    rows="5"
+                    aria-describedby="continuous-hint">{{ feature.safety.continuous if feature.safety else '' }}</textarea>
+        </div>
+
+        <button class="govuk-button" data-module="govuk-button">
+          Save and continue
+        </button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

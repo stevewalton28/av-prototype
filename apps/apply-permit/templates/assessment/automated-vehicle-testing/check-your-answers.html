@@ -1,0 +1,125 @@
+{% extends "assessment/automated-vehicle-testing/base.html" %}
+
+{% block page_title %}Check Answers - Technical Testing{% endblock %}
+
+{% block testing_content %}
+  <h1 class="govuk-heading-l">Check your answers - Technical Testing</h1>
+
+  <h2 class="govuk-heading-m">Test Protocols and Procedures</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Testing methodology</dt>
+      <dd class="govuk-summary-list__value">{{ protocols.test_methodology }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_testing.protocols', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> testing methodology</span></a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Test coverage approach</dt>
+      <dd class="govuk-summary-list__value">{{ protocols.test_coverage }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_testing.protocols', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> test coverage approach</span></a>
+      </dd>
+    </div>
+    {% if protocols.test_procedures_file %}
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Test procedures documentation</dt>
+      <dd class="govuk-summary-list__value">{{ protocols.test_procedures_file }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_testing.protocols', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> test procedures documentation</span></a>
+      </dd>
+    </div>
+    {% endif %}
+  </dl>
+
+  <h2 class="govuk-heading-m">Test Environment</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Test facilities</dt>
+      <dd class="govuk-summary-list__value">{{ environment.test_facilities }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_testing.environment', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> test facilities</span></a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Testing conditions</dt>
+      <dd class="govuk-summary-list__value">{{ environment.test_conditions }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_testing.environment', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> testing conditions</span></a>
+      </dd>
+    </div>
+    {% if environment.environment_documentation_file %}
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Environment documentation</dt>
+      <dd class="govuk-summary-list__value">{{ environment.environment_documentation_file }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_testing.environment', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> environment documentation</span></a>
+      </dd>
+    </div>
+    {% endif %}
+  </dl>
+
+  <h2 class="govuk-heading-m">Performance Data</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Performance metrics</dt>
+      <dd class="govuk-summary-list__value">{{ performance.performance_metrics }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_testing.performance', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> performance metrics</span></a>
+      </dd>
+    </div>
+    {% if performance.performance_data_file %}
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Performance data</dt>
+      <dd class="govuk-summary-list__value">{{ performance.performance_data_file }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_testing.performance', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> performance data</span></a>
+      </dd>
+    </div>
+    {% endif %}
+  </dl>
+
+  <h2 class="govuk-heading-m">Edge Case Handling</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Edge case identification</dt>
+      <dd class="govuk-summary-list__value">{{ edge_cases.edge_case_identification }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_testing.edge_cases', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> edge case identification</span></a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Edge case handling</dt>
+      <dd class="govuk-summary-list__value">{{ edge_cases.edge_case_handling }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_testing.edge_cases', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> edge case handling</span></a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Failure Mode Testing</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Failure mode analysis</dt>
+      <dd class="govuk-summary-list__value">{{ failure_modes.failure_mode_analysis }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_testing.failure_modes', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> failure mode analysis</span></a>
+      </dd>
+    </div>
+    {% if failure_modes.failure_mode_documentation_file %}
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Failure mode documentation</dt>
+      <dd class="govuk-summary-list__value">{{ failure_modes.failure_mode_documentation_file }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_testing.failure_modes', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> failure mode documentation</span></a>
+      </dd>
+    </div>
+    {% endif %}
+  </dl>
+
+  <form action="{{ url_for('technical_testing_submit') }}" method="post" novalidate>
+    <button type="submit" class="govuk-button" data-module="govuk-button">
+      Submit technical testing
+    </button>
+  </form>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Information Sharing - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Information Sharing</h1>
+
+      {{ govukTextarea({
+        "name": "data_types",
+        "id": "data_types",
+        "label": {
+          "text": "What types of data do you share?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- incident data\n- vehicle telemetry\n- operational status\n- safety information"
+        },
+        "errorMessage": {
+          "text": errors.data_types
+        } if errors.data_types else None,
+        "value": data.data_types
+      }) }}
+
+      {{ govukTextarea({
+        "name": "sharing_methods",
+        "id": "sharing_methods",
+        "label": {
+          "text": "How do you share information?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- data sharing platforms\n- communication protocols\n- data formats\n- sharing frequency"
+        },
+        "errorMessage": {
+          "text": errors.sharing_methods
+        } if errors.sharing_methods else None,
+        "value": data.sharing_methods
+      }) }}
+
+      {{ govukTextarea({
+        "name": "security_measures",
+        "id": "security_measures",
+        "label": {
+          "text": "What security measures do you have?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- data protection\n- access controls\n- encryption methods\n- security protocols"
+        },
+        "errorMessage": {
+          "text": errors.security_measures
+        } if errors.security_measures else None,
+        "value": data.security_measures
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Monitoring - Operational Procedures - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Monitoring Procedures</h1>
+
+      {{ govukTextarea({
+        "name": "monitoring_systems",
+        "id": "monitoring_systems",
+        "label": {
+          "text": "What systems do you use to monitor vehicle operations?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- real-time monitoring tools\n- vehicle tracking systems\n- telemetry data collection\n- system health monitoring"
+        },
+        "errorMessage": {
+          "text": errors.monitoring_systems
+        } if errors.monitoring_systems else None,
+        "value": data.monitoring_systems
+      }) }}
+
+      {{ govukTextarea({
+        "name": "data_collection",
+        "id": "data_collection",
+        "label": {
+          "text": "How do you collect and manage operational data?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- data types collected\n- collection frequency\n- storage methods\n- data security measures"
+        },
+        "errorMessage": {
+          "text": errors.data_collection
+        } if errors.data_collection else None,
+        "value": data.data_collection
+      }) }}
+
+      {{ govukTextarea({
+        "name": "performance_metrics",
+        "id": "performance_metrics",
+        "label": {
+          "text": "What performance metrics do you track?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- key performance indicators\n- safety metrics\n- operational efficiency measures\n- analysis methods"
+        },
+        "errorMessage": {
+          "text": errors.performance_metrics
+        } if errors.performance_metrics else None,
+        "value": data.performance_metrics
+      }) }}
+
+      {{ govukTextarea({
+        "name": "reporting_procedures",
+        "id": "reporting_procedures",
+        "label": {
+          "text": "What are your reporting procedures?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- report types and frequency\n- distribution methods\n- review processes\n- action tracking"
+        },
+        "errorMessage": {
+          "text": errors.reporting_procedures
+        } if errors.reporting_procedures else None,
+        "value": data.reporting_procedures
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

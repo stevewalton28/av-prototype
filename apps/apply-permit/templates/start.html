@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block pageTitle %}Apply for an automated vehicle permit - GOV.UK{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">Apply for an automated vehicle permit</h1>
+
+      <p class="govuk-body">Use this service to:</p>
+
+      <ul class="govuk-list govuk-list--bullet">
+        <li>submit vehicle models for automated vehicle assessment</li>
+        <li>track the progress of your assessments</li>
+        <li>manage your vehicle model portfolio</li>
+        <li>receive updates on assessment status</li>
+      </ul>
+
+      <p class="govuk-body">This service is for vehicle manufacturers who want to get their automated vehicle models approved for use in Great Britain.</p>
+
+      <div class="govuk-inset-text">
+        You'll need to create an account or sign in to submit vehicle models for assessment.
+      </div>
+
+      <a href="{{ url_for('account.login') }}" role="button" draggable="false" class="govuk-button govuk-button--start govuk-!-margin-top-2 govuk-!-margin-bottom-8" data-module="govuk-button">
+        Start now
+        <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+{% endblock %}

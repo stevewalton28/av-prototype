@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Safety Culture - Safety Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Safety Culture Evidence</h1>
+
+      {{ govukTextarea({
+        "name": "leadership_commitment",
+        "id": "leadership_commitment",
+        "label": {
+          "text": "How does leadership demonstrate commitment to safety?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- leadership safety initiatives\n- resource allocation\n- safety communication\n- visible leadership actions"
+        },
+        "errorMessage": {
+          "text": errors.leadership_commitment
+        } if errors.leadership_commitment else None,
+        "value": data.leadership_commitment
+      }) }}
+
+      {{ govukTextarea({
+        "name": "employee_engagement",
+        "id": "employee_engagement",
+        "label": {
+          "text": "How do you engage employees in safety?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- safety committees\n- employee feedback mechanisms\n- participation in safety initiatives\n- recognition programs"
+        },
+        "errorMessage": {
+          "text": errors.employee_engagement
+        } if errors.employee_engagement else None,
+        "value": data.employee_engagement
+      }) }}
+
+      {{ govukTextarea({
+        "name": "reporting_culture",
+        "id": "reporting_culture",
+        "label": {
+          "text": "How do you encourage safety reporting?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- reporting systems\n- confidentiality measures\n- no-blame culture\n- feedback on reports"
+        },
+        "errorMessage": {
+          "text": errors.reporting_culture
+        } if errors.reporting_culture else None,
+        "value": data.reporting_culture
+      }) }}
+
+      {{ govukTextarea({
+        "name": "continuous_improvement",
+        "id": "continuous_improvement",
+        "label": {
+          "text": "How do you promote continuous safety improvement?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- improvement initiatives\n- learning from experience\n- best practice sharing\n- safety innovation"
+        },
+        "errorMessage": {
+          "text": errors.continuous_improvement
+        } if errors.continuous_improvement else None,
+        "value": data.continuous_improvement
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

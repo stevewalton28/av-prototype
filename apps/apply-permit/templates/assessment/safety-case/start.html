@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block page_title %}Safety Case{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Safety Case</h1>
+
+    <p class="govuk-body">Use this section to provide detailed information about your safety case for automated vehicle features.</p>
+
+    <p class="govuk-body">You'll need to provide information about:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>risk assessments and control measures</li>
+      <li>hazard analysis across different categories</li>
+      <li>safety arguments and supporting evidence</li>
+      <li>validation evidence from testing and trials</li>
+      <li>safety targets and monitoring methods</li>
+    </ul>
+
+    <p class="govuk-body">Before you start, make sure you have:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>completed risk assessments for your automated features</li>
+      <li>documented hazard analysis results</li>
+      <li>gathered evidence from testing and validation activities</li>
+      <li>defined safety targets and metrics</li>
+      <li>prepared supporting documentation and evidence</li>
+    </ul>
+
+    <a href="{{ url_for('safety_case.risk_assessment') }}" role="button" draggable="false" class="govuk-button govuk-button--start govuk-!-margin-top-2 govuk-!-margin-bottom-8">
+      Start now
+      <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z" />
+      </svg>
+    </a>
+  </div>
+</div>
+{% endblock %}

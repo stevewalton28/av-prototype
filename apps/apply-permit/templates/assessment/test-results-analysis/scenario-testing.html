@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block page_title %}Scenario Testing Results{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Scenario Testing Results</h1>
+
+    <form method="post" novalidate>
+      <div class="govuk-form-group {% if errors.test_scenarios %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="test_scenarios">
+          What scenarios were tested?
+        </label>
+        <div id="test_scenarios-hint" class="govuk-hint">
+          Describe your test scenarios, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>types of scenarios covered</li>
+            <li>complexity and difficulty levels</li>
+            <li>environmental conditions tested</li>
+            <li>interaction scenarios with other road users</li>
+          </ul>
+        </div>
+        {% if errors.test_scenarios %}
+          <p id="test_scenarios-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.test_scenarios }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.test_scenarios %}govuk-textarea--error{% endif %}"
+                  id="test_scenarios"
+                  name="test_scenarios"
+                  rows="5"
+                  aria-describedby="test_scenarios-hint">{{ data.test_scenarios if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.coverage_analysis %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="coverage_analysis">
+          What is your scenario coverage analysis?
+        </label>
+        <div id="coverage_analysis-hint" class="govuk-hint">
+          Detail your coverage analysis, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>percentage of operational design domain covered</li>
+            <li>gaps in scenario coverage</li>
+            <li>prioritization methodology</li>
+            <li>completeness assessment</li>
+          </ul>
+        </div>
+        {% if errors.coverage_analysis %}
+          <p id="coverage_analysis-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.coverage_analysis }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.coverage_analysis %}govuk-textarea--error{% endif %}"
+                  id="coverage_analysis"
+                  name="coverage_analysis"
+                  rows="5"
+                  aria-describedby="coverage_analysis-hint">{{ data.coverage_analysis if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.test_results %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="test_results">
+          What were the test results?
+        </label>
+        <div id="test_results-hint" class="govuk-hint">
+          Provide information about:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>pass/fail rates for scenarios</li>
+            <li>performance in different conditions</li>
+            <li>identified issues and resolutions</li>
+            <li>validation of results</li>
+          </ul>
+        </div>
+        {% if errors.test_results %}
+          <p id="test_results-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.test_results }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.test_results %}govuk-textarea--error{% endif %}"
+                  id="test_results"
+                  name="test_results"
+                  rows="5"
+                  aria-describedby="test_results-hint">{{ data.test_results if data else '' }}</textarea>
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Save and continue
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Interface Specifications{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Interface Specifications"
+    }
+  ]
+{% endblock %}
+
+{% block automation_content %}
+  <h1 class="govuk-heading-l">Interface Specifications</h1>
+
+  <form method="post" action="{{ url_for('automation_features.add_feature', step='interface') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.user_interface %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="user_interface">
+        Describe the user interface for each automated driving feature
+      </label>
+      <div id="user_interface-hint" class="govuk-hint">
+        For each feature, detail:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Control inputs and locations</li>
+          <li>Display elements and information shown</li>
+          <li>Warning systems and alerts</li>
+          <li>User feedback mechanisms</li>
+        </ul>
+      </div>
+      {% if errors.user_interface %}
+        <p id="user_interface-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.user_interface }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.user_interface %}govuk-textarea--error{% endif %}"
+                id="user_interface" 
+                name="user_interface" 
+                rows="10" 
+                aria-describedby="user_interface-hint {% if errors.user_interface %}user_interface-error{% endif %}">{{ data.user_interface }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.interface_design %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="interface_design">
+        Upload interface design documentation
+      </label>
+      <div id="interface_design-hint" class="govuk-hint">
+        Provide diagrams, screenshots, or documentation showing the user interface layout and elements.
+      </div>
+      {% if errors.interface_design %}
+        <p id="interface_design-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.interface_design }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.interface_design %}govuk-file-upload--error{% endif %}"
+             id="interface_design"
+             name="interface_design"
+             type="file"
+             aria-describedby="interface_design-hint {% if errors.interface_design %}interface_design-error{% endif %}">
+    </div>
+
+    <div class="govuk-form-group {% if errors.hmi_principles %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="hmi_principles">
+        What human-machine interface principles have been applied?
+      </label>
+      <div id="hmi_principles-hint" class="govuk-hint">
+        Explain:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Design principles and standards followed</li>
+          <li>Usability considerations</li>
+          <li>Accessibility features</li>
+          <li>Safety considerations in interface design</li>
+        </ul>
+      </div>
+      {% if errors.hmi_principles %}
+        <p id="hmi_principles-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.hmi_principles }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.hmi_principles %}govuk-textarea--error{% endif %}"
+                id="hmi_principles" 
+                name="hmi_principles" 
+                rows="10" 
+                aria-describedby="hmi_principles-hint {% if errors.hmi_principles %}hmi_principles-error{% endif %}">{{ data.hmi_principles }}</textarea>
+    </div>
+
+    {{ govukButton({
+      "text": "Continue"
+    }) }}
+  </form>
+{% endblock %}

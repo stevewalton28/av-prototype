@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Feedback Mechanisms - Change Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Feedback Mechanisms</h1>
+
+      {{ govukTextarea({
+        "name": "feedback_channels",
+        "id": "feedback_channels",
+        "label": {
+          "text": "What feedback channels do you have?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- feedback sources\n- collection methods\n- feedback types\n- stakeholder engagement"
+        },
+        "errorMessage": {
+          "text": errors.feedback_channels
+        } if errors.feedback_channels else None,
+        "value": data.feedback_channels
+      }) }}
+
+      {{ govukTextarea({
+        "name": "collection_methods",
+        "id": "collection_methods",
+        "label": {
+          "text": "How do you collect feedback?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- collection tools\n- data gathering methods\n- feedback frequency\n- documentation procedures"
+        },
+        "errorMessage": {
+          "text": errors.collection_methods
+        } if errors.collection_methods else None,
+        "value": data.collection_methods
+      }) }}
+
+      {{ govukTextarea({
+        "name": "response_procedures",
+        "id": "response_procedures",
+        "label": {
+          "text": "How do you respond to feedback?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- response processes\n- prioritization methods\n- action tracking\n- communication procedures"
+        },
+        "errorMessage": {
+          "text": errors.response_procedures
+        } if errors.response_procedures else None,
+        "value": data.response_procedures
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Review Procedures - Change Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Review Procedures</h1>
+
+      {{ govukTextarea({
+        "name": "review_frequency",
+        "id": "review_frequency",
+        "label": {
+          "text": "How often do you conduct reviews?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- review schedule\n- types of reviews\n- review triggers\n- review participants"
+        },
+        "errorMessage": {
+          "text": errors.review_frequency
+        } if errors.review_frequency else None,
+        "value": data.review_frequency
+      }) }}
+
+      {{ govukTextarea({
+        "name": "review_scope",
+        "id": "review_scope",
+        "label": {
+          "text": "What is included in your reviews?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- areas reviewed\n- review criteria\n- data requirements\n- documentation needs"
+        },
+        "errorMessage": {
+          "text": errors.review_scope
+        } if errors.review_scope else None,
+        "value": data.review_scope
+      }) }}
+
+      {{ govukTextarea({
+        "name": "evaluation_criteria",
+        "id": "evaluation_criteria",
+        "label": {
+          "text": "What are your evaluation criteria?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- success criteria\n- performance metrics\n- evaluation methods\n- improvement indicators"
+        },
+        "errorMessage": {
+          "text": errors.evaluation_criteria
+        } if errors.evaluation_criteria else None,
+        "value": data.evaluation_criteria
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Feature Activation{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Feature Activation
+  </li>
+{% endblock %}
+
+{% block automation_content %}
+  <h1 class="govuk-heading-l">Feature Activation Details</h1>
+
+  <form method="post" action="{{ url_for('automation_features.add_feature', step='activation') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <span class="govuk-caption-l">{{ feature.name }} ({{ feature.version }})</span>
+
+        <div class="govuk-form-group {% if errors.activation_method %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="activation_method">
+            How is the feature activated?
+          </label>
+          <div id="activation_method-hint" class="govuk-hint">
+            Describe the steps or actions required to activate this feature
+          </div>
+          {% if errors.activation_method %}
+            <p id="activation_method-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.activation_method }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.activation_method %}govuk-textarea--error{% endif %}"
+                    id="activation_method"
+                    name="activation_method"
+                    rows="5"
+                    aria-describedby="activation_method-hint">{{ feature.activation.method if feature.activation else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.activation_conditions %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="activation_conditions">
+            What conditions must be met for activation?
+          </label>
+          <div id="activation_conditions-hint" class="govuk-hint">
+            List any conditions that must be satisfied before the feature can be activated
+          </div>
+          {% if errors.activation_conditions %}
+            <p id="activation_conditions-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.activation_conditions }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.activation_conditions %}govuk-textarea--error{% endif %}"
+                    id="activation_conditions"
+                    name="activation_conditions"
+                    rows="5"
+                    aria-describedby="activation_conditions-hint">{{ feature.activation.conditions if feature.activation else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.activation_confirmation %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="activation_confirmation">
+            How is successful activation confirmed?
+          </label>
+          <div id="activation_confirmation-hint" class="govuk-hint">
+            Describe how the system confirms to the user that the feature is active
+          </div>
+          {% if errors.activation_confirmation %}
+            <p id="activation_confirmation-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.activation_confirmation }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.activation_confirmation %}govuk-textarea--error{% endif %}"
+                    id="activation_confirmation"
+                    name="activation_confirmation"
+                    rows="5"
+                    aria-describedby="activation_confirmation-hint">{{ feature.activation.confirmation if feature.activation else '' }}</textarea>
+        </div>
+
+        <button class="govuk-button" data-module="govuk-button">
+          Save and continue
+        </button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

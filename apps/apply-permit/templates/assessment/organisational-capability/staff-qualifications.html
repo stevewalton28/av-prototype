@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Staff Qualifications - Organisational Capability - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Staff Qualifications</h1>
+
+      {{ govukTextarea({
+        "name": "key_personnel",
+        "id": "key_personnel",
+        "label": {
+          "text": "What are the qualifications of your key personnel?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- academic qualifications\n- professional certifications\n- relevant experience\n- specialist skills"
+        },
+        "errorMessage": {
+          "text": errors.key_personnel
+        } if errors.key_personnel else None,
+        "value": data.key_personnel
+      }) }}
+
+      {{ govukTextarea({
+        "name": "qualification_requirements",
+        "id": "qualification_requirements",
+        "label": {
+          "text": "What are your qualification requirements?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- minimum qualifications\n- role requirements\n- competency standards\n- verification processes"
+        },
+        "errorMessage": {
+          "text": errors.qualification_requirements
+        } if errors.qualification_requirements else None,
+        "value": data.qualification_requirements
+      }) }}
+
+      {{ govukTextarea({
+        "name": "training_programs",
+        "id": "training_programs",
+        "label": {
+          "text": "What training programs do you provide?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- training types\n- delivery methods\n- assessment criteria\n- refresher requirements"
+        },
+        "errorMessage": {
+          "text": errors.training_programs
+        } if errors.training_programs else None,
+        "value": data.training_programs
+      }) }}
+
+      {{ govukTextarea({
+        "name": "skills_matrix",
+        "id": "skills_matrix",
+        "label": {
+          "text": "How do you manage your skills matrix?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- skills tracking\n- gap analysis\n- development plans\n- succession planning"
+        },
+        "errorMessage": {
+          "text": errors.skills_matrix
+        } if errors.skills_matrix else None,
+        "value": data.skills_matrix
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

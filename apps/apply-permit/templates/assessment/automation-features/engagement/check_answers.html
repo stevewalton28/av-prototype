@@ -1,0 +1,215 @@
+{% extends "assessment/automation/base.html" %}
+
+{% block page_title %}Check your answers - {{ feature.name }}{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Automated Driving Features",
+      "href": "{{ url_for('automation_features.automation_features_identification') }}"
+    },
+    {
+      "text": "Check your answers"
+    }
+  ]
+{% endblock %}
+
+{% block automation_content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if feature.name %}
+      <span class="govuk-caption-l">{{ feature.name }} {% if feature.version %}({{ feature.version }}){% endif %}</span>
+      {% endif %}
+      <h1 class="govuk-heading-l">Check your answers before saving this feature</h1>
+
+      <h2 class="govuk-heading-m">Basic information</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Feature name</dt>
+          <dd class="govuk-summary-list__value">{{ feature.name }}</dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="{{ url_for('automation_features.add_feature') }}">
+              Change<span class="govuk-visually-hidden"> feature name</span>
+            </a>
+          </dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Version</dt>
+          <dd class="govuk-summary-list__value">{{ feature.version }}</dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="{{ url_for('automation_features.add_feature') }}">
+              Change<span class="govuk-visually-hidden"> version</span>
+            </a>
+          </dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Primary function</dt>
+          <dd class="govuk-summary-list__value">{{ feature.primary_function }}</dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="{{ url_for('automation_features.add_feature') }}">
+              Change<span class="govuk-visually-hidden"> primary function</span>
+            </a>
+          </dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Level of automation</dt>
+          <dd class="govuk-summary-list__value">
+            {% if feature.automation_level == "0" %}Level 0 - No Automation
+            {% elif feature.automation_level == "1" %}Level 1 - Driver Assistance
+            {% elif feature.automation_level == "2" %}Level 2 - Partial Automation
+            {% elif feature.automation_level == "3" %}Level 3 - Conditional Automation
+            {% elif feature.automation_level == "4" %}Level 4 - High Automation
+            {% elif feature.automation_level == "5" %}Level 5 - Full Automation
+            {% endif %}
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="{{ url_for('automation_features.add_feature') }}">
+              Change<span class="govuk-visually-hidden"> level of automation</span>
+            </a>
+          </dd>
+        </div>
+      </dl>
+
+      {% if feature.activation %}
+      <h2 class="govuk-heading-m">Feature activation</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Activation method</dt>
+          <dd class="govuk-summary-list__value">{{ feature.activation.method }}</dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="{{ url_for('automation_features.feature_activation_details') }}">
+              Change<span class="govuk-visually-hidden"> activation method</span>
+            </a>
+          </dd>
+        </div>
+      </dl>
+      {% endif %}
+
+      {% if feature.transitions %}
+      <h2 class="govuk-heading-m">Transitions</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Driver actions</dt>
+          <dd class="govuk-summary-list__value">{{ feature.transitions.driver_actions }}</dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="{{ url_for('automation_features.feature_transitions') }}">
+              Change<span class="govuk-visually-hidden"> driver actions</span>
+            </a>
+          </dd>
+        </div>
+      </dl>
+      {% endif %}
+
+      {% if feature.ui %}
+      <h2 class="govuk-heading-m">User interface</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Displays</dt>
+          <dd class="govuk-summary-list__value">{{ feature.ui.displays }}</dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="{{ url_for('automation_features.feature_ui') }}">
+              Change<span class="govuk-visually-hidden"> displays</span>
+            </a>
+          </dd>
+        </div>
+      </dl>
+      {% endif %}
+
+      {% if feature.warnings %}
+      <h2 class="govuk-heading-m">Warnings</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Warning types</dt>
+          <dd class="govuk-summary-list__value">{{ feature.warnings.types }}</dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="{{ url_for('automation_features.feature_warnings') }}">
+              Change<span class="govuk-visually-hidden"> warning types</span>
+            </a>
+          </dd>
+        </div>
+      </dl>
+      {% endif %}
+
+      {% if feature.safety %}
+      <h2 class="govuk-heading-m">Safety checks</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Pre-activation checks</dt>
+          <dd class="govuk-summary-list__value">{{ feature.safety.pre_activation }}</dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="{{ url_for('automation_features.feature_safety_checks') }}">
+              Change<span class="govuk-visually-hidden"> pre-activation checks</span>
+            </a>
+          </dd>
+        </div>
+      </dl>
+      {% endif %}
+
+      {% if feature.deactivation %}
+      <h2 class="govuk-heading-m">Deactivation</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Deactivation method</dt>
+          <dd class="govuk-summary-list__value">{{ feature.deactivation.method }}</dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="{{ url_for('automation_features.feature_deactivation') }}">
+              Change<span class="govuk-visually-hidden"> deactivation method</span>
+            </a>
+          </dd>
+        </div>
+      </dl>
+      {% endif %}
+
+      {% if feature.domain %}
+      <h2 class="govuk-heading-m">Operating domain</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Road types</dt>
+          <dd class="govuk-summary-list__value">{{ feature.domain.road_types }}</dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="{{ url_for('automation_features.feature_operating_domain') }}">
+              Change<span class="govuk-visually-hidden"> road types</span>
+            </a>
+          </dd>
+        </div>
+      </dl>
+      {% endif %}
+
+      {% if feature.limitations %}
+      <h2 class="govuk-heading-m">System limitations</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Technical limitations</dt>
+          <dd class="govuk-summary-list__value">{{ feature.limitations.technical }}</dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="{{ url_for('automation_features.feature_system_limitations') }}">
+              Change<span class="govuk-visually-hidden"> technical limitations</span>
+            </a>
+          </dd>
+        </div>
+      </dl>
+      {% endif %}
+
+      {% if feature.interface %}
+      <h2 class="govuk-heading-m">Interface specifications</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Display elements</dt>
+          <dd class="govuk-summary-list__value">{{ feature.interface.display_elements }}</dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="{{ url_for('automation_features.feature_interface_specifications') }}">
+              Change<span class="govuk-visually-hidden"> display elements</span>
+            </a>
+          </dd>
+        </div>
+      </dl>
+      {% endif %}
+
+      <form method="post" novalidate>
+        <button class="govuk-button" data-module="govuk-button">
+          Save feature and continue
+        </button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

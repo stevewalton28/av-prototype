@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Sharing Mechanisms - Data Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Sharing Mechanisms</h1>
+
+      {{ govukTextarea({
+        "name": "transfer_methods",
+        "id": "transfer_methods",
+        "label": {
+          "text": "How do you transfer data?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- data transfer protocols\n- file transfer methods\n- real-time sharing mechanisms\n- batch processing methods"
+        },
+        "errorMessage": {
+          "text": errors.transfer_methods
+        } if errors.transfer_methods else None,
+        "value": data.transfer_methods
+      }) }}
+
+      {{ govukTextarea({
+        "name": "security_protocols",
+        "id": "security_protocols",
+        "label": {
+          "text": "What security protocols do you use for data sharing?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- encryption methods\n- secure transfer protocols\n- authentication requirements\n- security certifications"
+        },
+        "errorMessage": {
+          "text": errors.security_protocols
+        } if errors.security_protocols else None,
+        "value": data.security_protocols
+      }) }}
+
+      {{ govukTextarea({
+        "name": "verification_process",
+        "id": "verification_process",
+        "label": {
+          "text": "How do you verify successful data transfers?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- data integrity checks\n- transfer confirmation methods\n- error handling procedures\n- reconciliation processes"
+        },
+        "errorMessage": {
+          "text": errors.verification_process
+        } if errors.verification_process else None,
+        "value": data.verification_process
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

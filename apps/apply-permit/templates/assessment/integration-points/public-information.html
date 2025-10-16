@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Public Information Requirements - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Public Information Requirements</h1>
+
+      {{ govukTextarea({
+        "name": "information_types",
+        "id": "information_types",
+        "label": {
+          "text": "What types of information do you make public?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- data categories\n- public disclosures\n- information scope\n- update frequency"
+        },
+        "errorMessage": {
+          "text": errors.information_types
+        } if errors.information_types else None,
+        "value": data.information_types
+      }) }}
+
+      {{ govukTextarea({
+        "name": "accessibility_requirements",
+        "id": "accessibility_requirements",
+        "label": {
+          "text": "How do you ensure information accessibility?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- accessibility standards\n- access methods\n- format options\n- support features"
+        },
+        "errorMessage": {
+          "text": errors.accessibility_requirements
+        } if errors.accessibility_requirements else None,
+        "value": data.accessibility_requirements
+      }) }}
+
+      {{ govukTextarea({
+        "name": "privacy_considerations",
+        "id": "privacy_considerations",
+        "label": {
+          "text": "How do you handle privacy considerations?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- data protection\n- privacy measures\n- information filtering\n- consent management"
+        },
+        "errorMessage": {
+          "text": errors.privacy_considerations
+        } if errors.privacy_considerations else None,
+        "value": data.privacy_considerations
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

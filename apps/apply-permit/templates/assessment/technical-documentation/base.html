@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block pageTitle %}{% block page_title %}{% endblock %} - Technical Documentation - Automated Vehicle Permit Application - GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBreadcrumbs({
+    "items": [
+      {
+        "text": "Home",
+        "href": "/"
+      },
+      {
+        "text": "Application tasks",
+        "href": url_for('assessment.task_list')
+      },
+      {
+        "text": "Technical Documentation",
+        "href": url_for('technical_documentation_start')
+      }
+    ] | list + breadcrumb_items | default([])
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% block technical_content %}{% endblock %}
+    </div>
+  </div>
+{% endblock %}

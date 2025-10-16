@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Impact Assessment - Change Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Impact Assessment</h1>
+
+      {{ govukTextarea({
+        "name": "assessment_scope",
+        "id": "assessment_scope",
+        "label": {
+          "text": "What is the scope of your impact assessments?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- areas assessed\n- assessment criteria\n- assessment methods\n- scope limitations"
+        },
+        "errorMessage": {
+          "text": errors.assessment_scope
+        } if errors.assessment_scope else None,
+        "value": data.assessment_scope
+      }) }}
+
+      {{ govukTextarea({
+        "name": "risk_evaluation",
+        "id": "risk_evaluation",
+        "label": {
+          "text": "How do you evaluate risks?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- risk assessment methods\n- risk categories\n- risk scoring\n- mitigation strategies"
+        },
+        "errorMessage": {
+          "text": errors.risk_evaluation
+        } if errors.risk_evaluation else None,
+        "value": data.risk_evaluation
+      }) }}
+
+      {{ govukTextarea({
+        "name": "stakeholder_impact",
+        "id": "stakeholder_impact",
+        "label": {
+          "text": "How do you assess stakeholder impact?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- stakeholder identification\n- impact analysis methods\n- consultation processes\n- communication plans"
+        },
+        "errorMessage": {
+          "text": errors.stakeholder_impact
+        } if errors.stakeholder_impact else None,
+        "value": data.stakeholder_impact
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

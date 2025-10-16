@@ -1,0 +1,68 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Feature transitions - {{ feature.name }}{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Automated Driving Features",
+      "href": "{{ url_for('automation_features.automation_features_identification') }}"
+    },
+    {
+      "text": "Feature transitions"
+    }
+  ]
+{% endblock %}
+
+{% block automation_content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">{{ feature.name }} ({{ feature.version }})</span>
+      <h1 class="govuk-heading-l">Transitions between manual and automated driving</h1>
+
+      <form method="post" action="{{ url_for('automation_features.add_feature', step='transitions') }}" enctype="multipart/form-data" novalidate>
+        <div class="govuk-form-group {% if errors.driver_actions %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="driver_actions">
+            What actions must the driver take during transitions?
+          </label>
+          <div id="driver_actions-hint" class="govuk-hint">
+            Describe what the driver needs to do when transitioning between manual and automated driving
+          </div>
+          {% if errors.driver_actions %}
+            <p id="driver_actions-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.driver_actions }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.driver_actions %}govuk-textarea--error{% endif %}"
+                    id="driver_actions"
+                    name="driver_actions"
+                    rows="5"
+                    aria-describedby="driver_actions-hint">{{ feature.transitions.driver_actions if feature.transitions else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.system_actions %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="system_actions">
+            What actions does the system take during transitions?
+          </label>
+          <div id="system_actions-hint" class="govuk-hint">
+            Describe how the system manages the transition between manual and automated driving
+          </div>
+          {% if errors.system_actions %}
+            <p id="system_actions-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.system_actions }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.system_actions %}govuk-textarea--error{% endif %}"
+                    id="system_actions"
+                    name="system_actions"
+                    rows="5"
+                    aria-describedby="system_actions-hint">{{ feature.transitions.system_actions if feature.transitions else '' }}</textarea>
+        </div>
+
+        <button class="govuk-button" data-module="govuk-button">
+          Save and continue
+        </button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

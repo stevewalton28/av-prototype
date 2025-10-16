@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Operational Procedures - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Operational Procedures</h1>
+
+    <p class="govuk-body">You need to provide information about your operational procedures for managing automated vehicles. This includes:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>control center setup and operations</li>
+      <li>monitoring and data collection procedures</li>
+      <li>emergency response protocols</li>
+      <li>staff training and development programs</li>
+      <li>vehicle maintenance procedures</li>
+    </ul>
+
+    <p class="govuk-body">You'll need to provide detailed information about each area. Make sure you have the following information ready:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>control center facility plans and equipment specifications</li>
+      <li>monitoring system documentation</li>
+      <li>emergency response plans</li>
+      <li>training program materials</li>
+      <li>maintenance schedules and procedures</li>
+    </ul>
+
+    {{ govukButton({
+      "text": "Start now",
+      "href": url_for('operational_procedures.start')
+    }) }}
+  </div>
+</div>
+{% endblock %}

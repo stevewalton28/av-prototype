@@ -1,0 +1,393 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/summary-list/macro.html" import govukSummaryList %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Check Your Answers - Operator Safety Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers</h1>
+
+    <h2 class="govuk-heading-m">Safety Management System</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "System structure"
+          },
+          "value": {
+            "html": safety_system.system_structure | nl2br | safe if safety_system.system_structure else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.safety_system'),
+                "text": "Change",
+                "visuallyHiddenText": "system structure"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Safety policies"
+          },
+          "value": {
+            "html": safety_system.safety_policies | nl2br | safe if safety_system.safety_policies else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.safety_system'),
+                "text": "Change",
+                "visuallyHiddenText": "safety policies"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Management commitment"
+          },
+          "value": {
+            "html": safety_system.management_commitment | nl2br | safe if safety_system.management_commitment else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.safety_system'),
+                "text": "Change",
+                "visuallyHiddenText": "management commitment"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Continuous improvement"
+          },
+          "value": {
+            "html": safety_system.continuous_improvement | nl2br | safe if safety_system.continuous_improvement else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.safety_system'),
+                "text": "Change",
+                "visuallyHiddenText": "continuous improvement"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Risk Assessment</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Assessment methodology"
+          },
+          "value": {
+            "html": risk_assessment.assessment_methodology | nl2br | safe if risk_assessment.assessment_methodology else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.risk_assessment'),
+                "text": "Change",
+                "visuallyHiddenText": "assessment methodology"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Hazard identification"
+          },
+          "value": {
+            "html": risk_assessment.hazard_identification | nl2br | safe if risk_assessment.hazard_identification else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.risk_assessment'),
+                "text": "Change",
+                "visuallyHiddenText": "hazard identification"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Risk controls"
+          },
+          "value": {
+            "html": risk_assessment.risk_controls | nl2br | safe if risk_assessment.risk_controls else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.risk_assessment'),
+                "text": "Change",
+                "visuallyHiddenText": "risk controls"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Review process"
+          },
+          "value": {
+            "html": risk_assessment.review_process | nl2br | safe if risk_assessment.review_process else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.risk_assessment'),
+                "text": "Change",
+                "visuallyHiddenText": "review process"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Incident Response</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Response procedures"
+          },
+          "value": {
+            "html": incident_response.response_procedures | nl2br | safe if incident_response.response_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.incident_response'),
+                "text": "Change",
+                "visuallyHiddenText": "response procedures"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Investigation process"
+          },
+          "value": {
+            "html": incident_response.investigation_process | nl2br | safe if incident_response.investigation_process else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.incident_response'),
+                "text": "Change",
+                "visuallyHiddenText": "investigation process"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Corrective actions"
+          },
+          "value": {
+            "html": incident_response.corrective_actions | nl2br | safe if incident_response.corrective_actions else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.incident_response'),
+                "text": "Change",
+                "visuallyHiddenText": "corrective actions"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Lessons learned"
+          },
+          "value": {
+            "html": incident_response.lessons_learned | nl2br | safe if incident_response.lessons_learned else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.incident_response'),
+                "text": "Change",
+                "visuallyHiddenText": "lessons learned"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Staff Competency</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Competency requirements"
+          },
+          "value": {
+            "html": staff_competency.competency_requirements | nl2br | safe if staff_competency.competency_requirements else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.staff_competency'),
+                "text": "Change",
+                "visuallyHiddenText": "competency requirements"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Training program"
+          },
+          "value": {
+            "html": staff_competency.training_program | nl2br | safe if staff_competency.training_program else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.staff_competency'),
+                "text": "Change",
+                "visuallyHiddenText": "training program"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Assessment methods"
+          },
+          "value": {
+            "html": staff_competency.assessment_methods | nl2br | safe if staff_competency.assessment_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.staff_competency'),
+                "text": "Change",
+                "visuallyHiddenText": "assessment methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Development plans"
+          },
+          "value": {
+            "html": staff_competency.development_plans | nl2br | safe if staff_competency.development_plans else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.staff_competency'),
+                "text": "Change",
+                "visuallyHiddenText": "development plans"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Safety Metrics</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Key indicators"
+          },
+          "value": {
+            "html": safety_metrics.key_indicators | nl2br | safe if safety_metrics.key_indicators else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.safety_metrics'),
+                "text": "Change",
+                "visuallyHiddenText": "key indicators"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Data collection"
+          },
+          "value": {
+            "html": safety_metrics.data_collection | nl2br | safe if safety_metrics.data_collection else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.safety_metrics'),
+                "text": "Change",
+                "visuallyHiddenText": "data collection"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Analysis methods"
+          },
+          "value": {
+            "html": safety_metrics.analysis_methods | nl2br | safe if safety_metrics.analysis_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.safety_metrics'),
+                "text": "Change",
+                "visuallyHiddenText": "analysis methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Improvement actions"
+          },
+          "value": {
+            "html": safety_metrics.improvement_actions | nl2br | safe if safety_metrics.improvement_actions else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('operator_safety_management.safety_metrics'),
+                "text": "Change",
+                "visuallyHiddenText": "improvement actions"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="post">
+      {{ govukButton({
+        "text": "Confirm and continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends "assessment/automated-vehicle-testing/base.html" %}
+
+{% block page_title %}Failure Modes{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Failure Modes"
+    }
+  ]
+{% endblock %}
+
+{% block testing_content %}
+  <h1 class="govuk-heading-l">Failure Mode Testing Results</h1>
+
+  <form method="post" action="{{ url_for('automated_vehicle_testing.failure_modes_testing') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.failure_mode_analysis %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="failure_mode_analysis">
+        How do you analyze potential failure modes?
+      </label>
+      <div id="failure_mode_analysis-hint" class="govuk-hint">
+        Describe:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Failure mode analysis methodology</li>
+          <li>Risk assessment process</li>
+          <li>Failure classification system</li>
+          <li>Mitigation strategies</li>
+        </ul>
+      </div>
+      {% if errors.failure_mode_analysis %}
+        <p id="failure_mode_analysis-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.failure_mode_analysis }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.failure_mode_analysis %}govuk-textarea--error{% endif %}"
+                id="failure_mode_analysis" 
+                name="failure_mode_analysis" 
+                rows="10" 
+                aria-describedby="failure_mode_analysis-hint {% if errors.failure_mode_analysis %}failure_mode_analysis-error{% endif %}">{{ data.failure_mode_analysis }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.failure_mode_testing %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="failure_mode_testing">
+        What failure modes have been tested?
+      </label>
+      <div id="failure_mode_testing-hint" class="govuk-hint">
+        Include:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Hardware failures</li>
+          <li>Software failures</li>
+          <li>Sensor failures</li>
+          <li>Communication failures</li>
+          <li>System response to failures</li>
+        </ul>
+      </div>
+      {% if errors.failure_mode_testing %}
+        <p id="failure_mode_testing-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.failure_mode_testing }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.failure_mode_testing %}govuk-textarea--error{% endif %}"
+                id="failure_mode_testing" 
+                name="failure_mode_testing" 
+                rows="10" 
+                aria-describedby="failure_mode_testing-hint {% if errors.failure_mode_testing %}failure_mode_testing-error{% endif %}">{{ data.failure_mode_testing }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.failure_mode_results %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="failure_mode_results">
+        Upload failure mode test results
+      </label>
+      <div id="failure_mode_results-hint" class="govuk-hint">
+        Provide documentation showing test results and system behavior under various failure conditions.
+      </div>
+      {% if errors.failure_mode_results %}
+        <p id="failure_mode_results-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.failure_mode_results }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.failure_mode_results %}govuk-file-upload--error{% endif %}"
+             id="failure_mode_results"
+             name="failure_mode_results"
+             type="file"
+             aria-describedby="failure_mode_results-hint {% if errors.failure_mode_results %}failure_mode_results-error{% endif %}">
+    </div>
+
+    <div class="govuk-form-group {% if errors.recovery_procedures %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="recovery_procedures">
+        What are your failure recovery procedures?
+      </label>
+      <div id="recovery_procedures-hint" class="govuk-hint">
+        Describe:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>System recovery mechanisms</li>
+          <li>Fallback systems</li>
+          <li>Emergency procedures</li>
+          <li>Post-failure analysis process</li>
+        </ul>
+      </div>
+      {% if errors.recovery_procedures %}
+        <p id="recovery_procedures-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.recovery_procedures }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.recovery_procedures %}govuk-textarea--error{% endif %}"
+                id="recovery_procedures" 
+                name="recovery_procedures" 
+                rows="10" 
+                aria-describedby="recovery_procedures-hint {% if errors.recovery_procedures %}recovery_procedures-error{% endif %}">{{ data.recovery_procedures }}</textarea>
+    </div>
+
+    {{ govukButton({
+      "text": "Continue"
+    }) }}
+  </form>
+{% endblock %}

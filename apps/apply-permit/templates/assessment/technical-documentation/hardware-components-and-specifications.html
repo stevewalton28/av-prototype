@@ -1,0 +1,95 @@
+{% extends "assessment/technical-documentation/base.html" %}
+
+{% block page_title %}Hardware Components{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Hardware Components
+  </li>
+{% endblock %}
+
+{% block technical_content %}
+  <h1 class="govuk-heading-l">Hardware components and specifications</h1>
+
+  <form method="post" action="{{ url_for('technical_documentation.hardware') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.sensor_list %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="sensor_list">
+        What sensors does your vehicle use?
+      </label>
+      <div id="sensor_list-hint" class="govuk-hint">
+        List all sensors used for automated driving, including their make, model, and purpose.
+      </div>
+      {% if errors.sensor_list %}
+        <p id="sensor_list-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.sensor_list }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.sensor_list %}govuk-textarea--error{% endif %}"
+                id="sensor_list" 
+                name="sensor_list" 
+                rows="5" 
+                aria-describedby="sensor_list-hint">{{ data.sensor_list or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.processor_details %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="processor_details">
+        What processing units are used?
+      </label>
+      <div id="processor_details-hint" class="govuk-hint">
+        Include details of all main computing units, their specifications, and roles.
+      </div>
+      {% if errors.processor_details %}
+        <p id="processor_details-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.processor_details }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.processor_details %}govuk-textarea--error{% endif %}"
+                id="processor_details" 
+                name="processor_details" 
+                rows="5" 
+                aria-describedby="processor_details-hint">{{ data.processor_details or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.hardware_specs %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="hardware_specs">
+        Upload hardware specifications document
+      </label>
+      <div id="hardware_specs-hint" class="govuk-hint">
+        Upload detailed hardware specifications. Files must be PDF, DOC, DOCX, or ODT and less than 10MB.
+      </div>
+      {% if errors.hardware_specs %}
+        <p id="hardware_specs-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.hardware_specs }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.hardware_specs %}govuk-file-upload--error{% endif %}" 
+             id="hardware_specs" 
+             name="hardware_specs" 
+             type="file" 
+             aria-describedby="hardware_specs-hint">
+    </div>
+
+    <div class="govuk-form-group {% if errors.maintenance_requirements %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="maintenance_requirements">
+        What are the hardware maintenance requirements?
+      </label>
+      <div id="maintenance_requirements-hint" class="govuk-hint">
+        Describe maintenance schedules, calibration requirements, and replacement intervals.
+      </div>
+      {% if errors.maintenance_requirements %}
+        <p id="maintenance_requirements-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.maintenance_requirements }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.maintenance_requirements %}govuk-textarea--error{% endif %}"
+                id="maintenance_requirements" 
+                name="maintenance_requirements" 
+                rows="5" 
+                aria-describedby="maintenance_requirements-hint">{{ data.maintenance_requirements or '' }}</textarea>
+    </div>
+
+    {{ govukButton({
+      "text": "Save and continue"
+    }) }}
+  </form>
+{% endblock %}

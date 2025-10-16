@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Risk Assessment - Operator Safety Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Risk Assessment Procedures</h1>
+
+      {{ govukTextarea({
+        "name": "assessment_methodology",
+        "id": "assessment_methodology",
+        "label": {
+          "text": "What is your risk assessment methodology?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- risk assessment framework\n- assessment frequency\n- documentation methods\n- stakeholder involvement"
+        },
+        "errorMessage": {
+          "text": errors.assessment_methodology
+        } if errors.assessment_methodology else None,
+        "value": data.assessment_methodology
+      }) }}
+
+      {{ govukTextarea({
+        "name": "hazard_identification",
+        "id": "hazard_identification",
+        "label": {
+          "text": "How do you identify and assess hazards?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- hazard identification methods\n- risk categorization\n- impact assessment\n- likelihood evaluation"
+        },
+        "errorMessage": {
+          "text": errors.hazard_identification
+        } if errors.hazard_identification else None,
+        "value": data.hazard_identification
+      }) }}
+
+      {{ govukTextarea({
+        "name": "risk_controls",
+        "id": "risk_controls",
+        "label": {
+          "text": "How do you implement risk controls?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- control measures\n- implementation process\n- effectiveness monitoring\n- control hierarchy"
+        },
+        "errorMessage": {
+          "text": errors.risk_controls
+        } if errors.risk_controls else None,
+        "value": data.risk_controls
+      }) }}
+
+      {{ govukTextarea({
+        "name": "review_process",
+        "id": "review_process",
+        "label": {
+          "text": "What is your risk assessment review process?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- review frequency\n- update triggers\n- stakeholder consultation\n- documentation updates"
+        },
+        "errorMessage": {
+          "text": errors.review_process
+        } if errors.review_process else None,
+        "value": data.review_process
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

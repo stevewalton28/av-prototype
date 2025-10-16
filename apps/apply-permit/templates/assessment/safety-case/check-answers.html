@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block page_title %}Check your answers - Safety Case{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers before submitting your safety case</h1>
+
+    <h2 class="govuk-heading-m">Risk assessment</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Hazard identification process
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ risk_assessment.hazard_identification | nl2br | safe if risk_assessment else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.risk_assessment') }}">
+            Change<span class="govuk-visually-hidden"> hazard identification process</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Risk evaluation methodology
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ risk_assessment.risk_evaluation | nl2br | safe if risk_assessment else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.risk_assessment') }}">
+            Change<span class="govuk-visually-hidden"> risk evaluation methodology</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Control measures
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ risk_assessment.control_measures | nl2br | safe if risk_assessment else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.risk_assessment') }}">
+            Change<span class="govuk-visually-hidden"> control measures</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-m">Hazard analysis</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Systematic hazards
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ hazard_analysis.systematic_hazards | nl2br | safe if hazard_analysis else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.hazard_analysis') }}">
+            Change<span class="govuk-visually-hidden"> systematic hazards</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Random hardware hazards
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ hazard_analysis.random_hazards | nl2br | safe if hazard_analysis else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.hazard_analysis') }}">
+            Change<span class="govuk-visually-hidden"> random hardware hazards</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Environmental hazards
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ hazard_analysis.environmental_hazards | nl2br | safe if hazard_analysis else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.hazard_analysis') }}">
+            Change<span class="govuk-visually-hidden"> environmental hazards</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-m">Safety arguments</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Overall safety argument
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ safety_arguments.overall_safety | nl2br | safe if safety_arguments else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.safety_arguments') }}">
+            Change<span class="govuk-visually-hidden"> overall safety argument</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Specific risk arguments
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ safety_arguments.specific_risks | nl2br | safe if safety_arguments else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.safety_arguments') }}">
+            Change<span class="govuk-visually-hidden"> specific risk arguments</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Supporting evidence
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ safety_arguments.supporting_evidence | nl2br | safe if safety_arguments else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.safety_arguments') }}">
+            Change<span class="govuk-visually-hidden"> supporting evidence</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-m">Validation evidence</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Testing results
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ validation_evidence.testing_results | nl2br | safe if validation_evidence else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.validation_evidence') }}">
+            Change<span class="govuk-visually-hidden"> testing results</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Simulation results
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ validation_evidence.simulation_results | nl2br | safe if validation_evidence else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.validation_evidence') }}">
+            Change<span class="govuk-visually-hidden"> simulation results</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Field trials
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ validation_evidence.field_trials | nl2br | safe if validation_evidence else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.validation_evidence') }}">
+            Change<span class="govuk-visually-hidden"> field trials</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-m">Safety targets and metrics</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Safety targets
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ safety_metrics.safety_targets | nl2br | safe if safety_metrics else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.safety_metrics') }}">
+            Change<span class="govuk-visually-hidden"> safety targets</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Performance metrics
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ safety_metrics.performance_metrics | nl2br | safe if safety_metrics else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.safety_metrics') }}">
+            Change<span class="govuk-visually-hidden"> performance metrics</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Monitoring methods
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ safety_metrics.monitoring_methods | nl2br | safe if safety_metrics else '' }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ url_for('safety_case.safety_metrics') }}">
+            Change<span class="govuk-visually-hidden"> monitoring methods</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <form method="post" novalidate>
+      <button class="govuk-button" data-module="govuk-button">
+        Save and return to task list
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

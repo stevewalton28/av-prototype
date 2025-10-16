@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block page_title %}Edge Case Handling{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Edge Case Handling</h1>
+
+    <form method="post" novalidate>
+      <div class="govuk-form-group {% if errors.identified_cases %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="identified_cases">
+          What edge cases have you identified?
+        </label>
+        <div id="identified_cases-hint" class="govuk-hint">
+          Describe the edge cases, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>rare but critical scenarios</li>
+            <li>boundary conditions</li>
+            <li>unusual road user behavior</li>
+            <li>extreme environmental conditions</li>
+          </ul>
+        </div>
+        {% if errors.identified_cases %}
+          <p id="identified_cases-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.identified_cases }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.identified_cases %}govuk-textarea--error{% endif %}"
+                  id="identified_cases"
+                  name="identified_cases"
+                  rows="5"
+                  aria-describedby="identified_cases-hint">{{ data.identified_cases if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.handling_methods %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="handling_methods">
+          How are these edge cases handled?
+        </label>
+        <div id="handling_methods-hint" class="govuk-hint">
+          Explain your handling methods, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>detection and classification approaches</li>
+            <li>mitigation strategies</li>
+            <li>fallback behaviors</li>
+            <li>system limitations and constraints</li>
+          </ul>
+        </div>
+        {% if errors.handling_methods %}
+          <p id="handling_methods-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.handling_methods }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.handling_methods %}govuk-textarea--error{% endif %}"
+                  id="handling_methods"
+                  name="handling_methods"
+                  rows="5"
+                  aria-describedby="handling_methods-hint">{{ data.handling_methods if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.validation_results %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="validation_results">
+          How were the handling methods validated?
+        </label>
+        <div id="validation_results-hint" class="govuk-hint">
+          Detail your validation approach, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>testing methodologies used</li>
+            <li>success criteria and metrics</li>
+            <li>performance results</li>
+            <li>ongoing monitoring and improvement</li>
+          </ul>
+        </div>
+        {% if errors.validation_results %}
+          <p id="validation_results-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.validation_results }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.validation_results %}govuk-textarea--error{% endif %}"
+                  id="validation_results"
+                  name="validation_results"
+                  rows="5"
+                  aria-describedby="validation_results-hint">{{ data.validation_results if data else '' }}</textarea>
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Save and continue
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

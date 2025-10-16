@@ -1,0 +1,159 @@
+{% extends "assessment/technical-documentation/base.html" %}
+
+{% block page_title %}Check Your Answers{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Check Your Answers
+  </li>
+{% endblock %}
+
+{% block technical_content %}
+  <h1 class="govuk-heading-l">Check your answers</h1>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for message in messages %}
+        <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1" data-module="govuk-error-summary">
+          <h2 class="govuk-error-summary__title" id="error-summary-title">
+            There is a problem
+          </h2>
+          <div class="govuk-error-summary__body">
+            <ul class="govuk-list govuk-error-summary__list">
+              <li>{{ message }}</li>
+            </ul>
+          </div>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <h2 class="govuk-heading-m">System architecture</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">
+        System Architecture Description
+      </dt>
+      <dd class="govuk-summary-list__value">
+        {{ data.architecture.architecture_description if data.architecture and data.architecture.architecture_description else 'Not provided' }}
+      </dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_documentation.architecture', return_to='check_answers') }}">
+          Change<span class="govuk-visually-hidden"> system architecture description</span>
+        </a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">
+        Architecture Documentation
+      </dt>
+      <dd class="govuk-summary-list__value">
+        {{ data.architecture.documentation_filename if data.architecture and data.architecture.documentation_filename else 'Not provided' }}
+      </dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_documentation.architecture', return_to='check_answers') }}">
+          Change<span class="govuk-visually-hidden"> architecture documentation</span>
+        </a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Hardware components</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">
+        What sensors does your vehicle use?
+      </dt>
+      <dd class="govuk-summary-list__value">
+        {{ data.hardware.sensor_list if data.hardware and data.hardware.sensor_list else 'Not provided' }}
+      </dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_documentation.hardware', return_to='check_answers') }}">
+          Change<span class="govuk-visually-hidden"> sensor list</span>
+        </a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">
+        What processing units are used?
+      </dt>
+      <dd class="govuk-summary-list__value">
+        {{ data.hardware.processor_details if data.hardware and data.hardware.processor_details else 'Not provided' }}
+      </dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_documentation.hardware', return_to='check_answers') }}">
+          Change<span class="govuk-visually-hidden"> processor details</span>
+        </a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Software version control</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">
+        How do you manage software versions?
+      </dt>
+      <dd class="govuk-summary-list__value">
+        {{ data.software.version_control if data.software and data.software.version_control else 'Not provided' }}
+      </dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_documentation.software', return_to='check_answers') }}">
+          Change<span class="govuk-visually-hidden"> version control</span>
+        </a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">
+        What is the current software version?
+      </dt>
+      <dd class="govuk-summary-list__value">
+        {{ data.software.current_version if data.software and data.software.current_version else 'Not provided' }}
+      </dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_documentation.software', return_to='check_answers') }}">
+          Change<span class="govuk-visually-hidden"> current version</span>
+        </a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Integration</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">
+        How are system components integrated?
+      </dt>
+      <dd class="govuk-summary-list__value">
+        {{ data.integration.integration_approach if data.integration and data.integration.integration_approach else 'Not provided' }}
+      </dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_documentation.integration', return_to='check_answers') }}">
+          Change<span class="govuk-visually-hidden"> integration approach</span>
+        </a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">
+        Integration Testing Results
+      </dt>
+      <dd class="govuk-summary-list__value">
+        {{ data.integration.testing_results_filename if data.integration and data.integration.testing_results_filename else 'Not provided' }}
+      </dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('technical_documentation.integration', return_to='check_answers') }}">
+          Change<span class="govuk-visually-hidden"> testing results</span>
+        </a>
+      </dd>
+    </div>
+  </dl>
+
+  <form method="post" action="{{ url_for('technical_documentation.submit') }}" novalidate>
+    <div class="govuk-button-group">
+      {{ govukButton({
+        "text": "Submit technical documentation",
+        "classes": "govuk-button--primary"
+      }) }}
+    </div>
+  </form>
+{% endblock %}

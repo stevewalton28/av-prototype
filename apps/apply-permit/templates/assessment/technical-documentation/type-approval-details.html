@@ -1,0 +1,95 @@
+{% extends "assessment/technical-documentation/base.html" %}
+
+{% block page_title %}Type Approval{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Type Approval
+  </li>
+{% endblock %}
+
+{% block technical_content %}
+  <h1 class="govuk-heading-l">Type approval details</h1>
+
+  <form method="post" action="{{ url_for('technical_documentation.type_approval') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.approval_status %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="approval_status">
+        What is the current type approval status?
+      </label>
+      <div id="approval_status-hint" class="govuk-hint">
+        Indicate whether type approval has been granted, is pending, or not yet started.
+      </div>
+      {% if errors.approval_status %}
+        <p id="approval_status-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.approval_status }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.approval_status %}govuk-textarea--error{% endif %}"
+                id="approval_status" 
+                name="approval_status" 
+                rows="3" 
+                aria-describedby="approval_status-hint">{{ data.approval_status or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.approval_details %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="approval_details">
+        Provide details of type approval
+      </label>
+      <div id="approval_details-hint" class="govuk-hint">
+        Include approval authority, reference numbers, and dates of approval or planned submission.
+      </div>
+      {% if errors.approval_details %}
+        <p id="approval_details-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.approval_details }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.approval_details %}govuk-textarea--error{% endif %}"
+                id="approval_details" 
+                name="approval_details" 
+                rows="5" 
+                aria-describedby="approval_details-hint">{{ data.approval_details or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.testing_standards %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="testing_standards">
+        Which testing standards were used?
+      </label>
+      <div id="testing_standards-hint" class="govuk-hint">
+        List all relevant standards and regulations that were followed during testing.
+      </div>
+      {% if errors.testing_standards %}
+        <p id="testing_standards-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.testing_standards }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.testing_standards %}govuk-textarea--error{% endif %}"
+                id="testing_standards" 
+                name="testing_standards" 
+                rows="5" 
+                aria-describedby="testing_standards-hint">{{ data.testing_standards or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.approval_docs %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="approval_docs">
+        Upload type approval documentation
+      </label>
+      <div id="approval_docs-hint" class="govuk-hint">
+        Upload type approval certificates or applications. Files must be PDF, DOC, DOCX, or ODT and less than 10MB.
+      </div>
+      {% if errors.approval_docs %}
+        <p id="approval_docs-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.approval_docs }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.approval_docs %}govuk-file-upload--error{% endif %}" 
+             id="approval_docs" 
+             name="approval_docs" 
+             type="file" 
+             aria-describedby="approval_docs-hint">
+    </div>
+
+    {{ govukButton({
+      "text": "Save and continue"
+    }) }}
+  </form>
+{% endblock %}

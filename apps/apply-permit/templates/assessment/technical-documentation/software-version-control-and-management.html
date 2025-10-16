@@ -1,0 +1,96 @@
+{% extends "assessment/technical-documentation/base.html" %}
+
+{% block page_title %}Software Version Control{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Software Version Control
+  </li>
+{% endblock %}
+
+{% block technical_content %}
+  <h1 class="govuk-heading-l">Software version control and management</h1>
+
+  <form method="post" action="{{ url_for('technical_documentation.software') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.version_control %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="version_control">
+        How do you manage software versions?
+      </label>
+      <div id="version_control-hint" class="govuk-hint">
+        Describe your version control system and processes for managing software updates.
+      </div>
+      {% if errors.version_control %}
+        <p id="version_control-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.version_control }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.version_control %}govuk-textarea--error{% endif %}"
+                id="version_control" 
+                name="version_control" 
+                rows="5" 
+                aria-describedby="version_control-hint">{{ data.version_control or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.current_version %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="current_version">
+        What is the current software version?
+      </label>
+      <div id="current_version-hint" class="govuk-hint">
+        Provide the version number and release date of the current software.
+      </div>
+      {% if errors.current_version %}
+        <p id="current_version-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.current_version }}
+        </p>
+      {% endif %}
+      <input class="govuk-input {% if errors.current_version %}govuk-input--error{% endif %}" 
+             id="current_version" 
+             name="current_version" 
+             type="text" 
+             value="{{ data.current_version or '' }}"
+             aria-describedby="current_version-hint">
+    </div>
+
+    <div class="govuk-form-group {% if errors.update_process %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="update_process">
+        Describe your software update process
+      </label>
+      <div id="update_process-hint" class="govuk-hint">
+        Explain how software updates are tested, validated, and deployed to vehicles.
+      </div>
+      {% if errors.update_process %}
+        <p id="update_process-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.update_process }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.update_process %}govuk-textarea--error{% endif %}"
+                id="update_process" 
+                name="update_process" 
+                rows="5" 
+                aria-describedby="update_process-hint">{{ data.update_process or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.version_history %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="version_history">
+        Upload version history document
+      </label>
+      <div id="version_history-hint" class="govuk-hint">
+        Upload a document detailing version history and changes. Files must be PDF, DOC, DOCX, or ODT and less than 10MB.
+      </div>
+      {% if errors.version_history %}
+        <p id="version_history-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.version_history }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.version_history %}govuk-file-upload--error{% endif %}" 
+             id="version_history" 
+             name="version_history" 
+             type="file" 
+             aria-describedby="version_history-hint">
+    </div>
+
+    {{ govukButton({
+      "text": "Save and continue"
+    }) }}
+  </form>
+{% endblock %}

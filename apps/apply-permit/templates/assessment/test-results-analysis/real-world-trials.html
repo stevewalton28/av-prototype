@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block page_title %}Real-world Trial Data{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Real-world Trial Data</h1>
+
+    <form method="post" novalidate>
+      <div class="govuk-form-group {% if errors.trial_locations %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="trial_locations">
+          Where were the trials conducted?
+        </label>
+        <div id="trial_locations-hint" class="govuk-hint">
+          Describe your trial locations, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>geographic areas and road types</li>
+            <li>traffic conditions and patterns</li>
+            <li>weather and seasonal variations</li>
+            <li>duration of trials at each location</li>
+          </ul>
+        </div>
+        {% if errors.trial_locations %}
+          <p id="trial_locations-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.trial_locations }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.trial_locations %}govuk-textarea--error{% endif %}"
+                  id="trial_locations"
+                  name="trial_locations"
+                  rows="5"
+                  aria-describedby="trial_locations-hint">{{ data.trial_locations if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.operational_data %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="operational_data">
+          What operational data was collected?
+        </label>
+        <div id="operational_data-hint" class="govuk-hint">
+          Detail the data collected, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>miles/kilometers driven</li>
+            <li>system interventions and disengagements</li>
+            <li>environmental conditions encountered</li>
+            <li>interaction data with other road users</li>
+          </ul>
+        </div>
+        {% if errors.operational_data %}
+          <p id="operational_data-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.operational_data }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.operational_data %}govuk-textarea--error{% endif %}"
+                  id="operational_data"
+                  name="operational_data"
+                  rows="5"
+                  aria-describedby="operational_data-hint">{{ data.operational_data if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.user_feedback %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="user_feedback">
+          What user feedback was received?
+        </label>
+        <div id="user_feedback-hint" class="govuk-hint">
+          Summarize feedback received, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>safety operator observations</li>
+            <li>user experience reports</li>
+            <li>public interaction feedback</li>
+            <li>suggested improvements</li>
+          </ul>
+        </div>
+        {% if errors.user_feedback %}
+          <p id="user_feedback-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.user_feedback }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.user_feedback %}govuk-textarea--error{% endif %}"
+                  id="user_feedback"
+                  name="user_feedback"
+                  rows="5"
+                  aria-describedby="user_feedback-hint">{{ data.user_feedback if data else '' }}</textarea>
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Save and continue
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

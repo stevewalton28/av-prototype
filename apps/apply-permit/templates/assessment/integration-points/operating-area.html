@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Operating Area Requirements - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Operating Area Requirements</h1>
+
+      {{ govukTextarea({
+        "name": "area_definition",
+        "id": "area_definition",
+        "label": {
+          "text": "How do you define your operating area?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- geographical boundaries\n- area restrictions\n- mapping systems\n- boundary markers"
+        },
+        "errorMessage": {
+          "text": errors.area_definition
+        } if errors.area_definition else None,
+        "value": data.area_definition
+      }) }}
+
+      {{ govukTextarea({
+        "name": "boundary_management",
+        "id": "boundary_management",
+        "label": {
+          "text": "How do you manage operating boundaries?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- boundary monitoring\n- geofencing systems\n- boundary updates\n- enforcement methods"
+        },
+        "errorMessage": {
+          "text": errors.boundary_management
+        } if errors.boundary_management else None,
+        "value": data.boundary_management
+      }) }}
+
+      {{ govukTextarea({
+        "name": "local_requirements",
+        "id": "local_requirements",
+        "label": {
+          "text": "How do you meet local requirements?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- local regulations\n- specific restrictions\n- compliance methods\n- local coordination"
+        },
+        "errorMessage": {
+          "text": errors.local_requirements
+        } if errors.local_requirements else None,
+        "value": data.local_requirements
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

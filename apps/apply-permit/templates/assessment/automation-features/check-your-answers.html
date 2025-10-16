@@ -1,0 +1,196 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Check Your Answers{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Check Your Answers
+  </li>
+{% endblock %}
+
+{% block automation_content %}
+  <h1 class="govuk-heading-l">Check your answers</h1>
+
+  <h2 class="govuk-heading-m">Feature Identification</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">List of automated driving features</dt>
+      <dd class="govuk-summary-list__value">{{ data.identification.feature_list if data.identification and data.identification.feature_list else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.automation_features_identification', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> feature list</span></a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Feature Activation</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Activation method</dt>
+      <dd class="govuk-summary-list__value">{{ data.feature_activation.activation_method if data.feature_activation and data.feature_activation.activation_method else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.feature_activation', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> activation method</span></a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Required conditions</dt>
+      <dd class="govuk-summary-list__value">{{ data.feature_activation.engagement_conditions if data.feature_activation and data.feature_activation.engagement_conditions else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.feature_activation', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> required conditions</span></a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">User Interface and Feedback</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Interface elements</dt>
+      <dd class="govuk-summary-list__value">{{ data.user_interface.interface_elements if data.user_interface and data.user_interface.interface_elements else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.user_interface_feedback', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> interface elements</span></a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Feedback mechanisms</dt>
+      <dd class="govuk-summary-list__value">{{ data.user_interface.feedback_mechanisms if data.user_interface and data.user_interface.feedback_mechanisms else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.user_interface_feedback', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> feedback mechanisms</span></a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Safety Checks</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Safety checks performed</dt>
+      <dd class="govuk-summary-list__value">{{ data.safety_checks.safety_checks if data.safety_checks and data.safety_checks.safety_checks else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.safety_checks', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> safety checks</span></a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Handling of check failures</dt>
+      <dd class="govuk-summary-list__value">{{ data.safety_checks.check_failures if data.safety_checks and data.safety_checks.check_failures else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.safety_checks', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> check failures handling</span></a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Feature Deactivation</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">User deactivation methods</dt>
+      <dd class="govuk-summary-list__value">{{ data.deactivation.user_deactivation if data.deactivation and data.deactivation.user_deactivation else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.feature_deactivation', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> user deactivation methods</span></a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">System deactivation triggers</dt>
+      <dd class="govuk-summary-list__value">{{ data.deactivation.system_deactivation if data.deactivation and data.deactivation.system_deactivation else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.feature_deactivation', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> system deactivation triggers</span></a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Warning Systems</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Types of warnings</dt>
+      <dd class="govuk-summary-list__value">{{ data.warnings.warning_types if data.warnings and data.warnings.warning_types else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.warning_systems', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> warning types</span></a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Warning timing</dt>
+      <dd class="govuk-summary-list__value">{{ data.warnings.warning_timing if data.warnings and data.warnings.warning_timing else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.warning_systems', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> warning timing</span></a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Fallback Procedures</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Fallback procedures</dt>
+      <dd class="govuk-summary-list__value">{{ data.fallback.fallback_procedures if data.fallback and data.fallback.fallback_procedures else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.fallback_procedures', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> fallback procedures</span></a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Minimum risk maneuvers</dt>
+      <dd class="govuk-summary-list__value">{{ data.fallback.minimum_risk if data.fallback and data.fallback.minimum_risk else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.fallback_procedures', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> minimum risk maneuvers</span></a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Transitions</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Time given for control</dt>
+      <dd class="govuk-summary-list__value">{{ data.transitions.transition_time if data.transitions and data.transitions.transition_time else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.transitions', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> transition time</span></a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Transition alerts</dt>
+      <dd class="govuk-summary-list__value">{{ data.transitions.transition_alerts if data.transitions and data.transitions.transition_alerts else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.transitions', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> transition alerts</span></a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">System behavior during transitions</dt>
+      <dd class="govuk-summary-list__value">{{ data.transitions.transition_behavior if data.transitions and data.transitions.transition_behavior else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.transitions', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> transition behavior</span></a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Operating Domain</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Operational design domain</dt>
+      <dd class="govuk-summary-list__value">{{ data.operating_domain.operational_domain if data.operating_domain and data.operating_domain.operational_domain else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.automation_features_operating_domain', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> operational domain</span></a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">System Limitations</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Known limitations</dt>
+      <dd class="govuk-summary-list__value">{{ data.system_limitations.system_limitations if data.system_limitations and data.system_limitations.system_limitations else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.automation_features_system_limitations', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> system limitations</span></a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Interface Specifications</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">User interface description</dt>
+      <dd class="govuk-summary-list__value">{{ data.interface_specifications.user_interface if data.interface_specifications and data.interface_specifications.user_interface else 'Not provided' }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('automation_features.automation_features_interface_specifications', return_to='check_answers') }}">Change<span class="govuk-visually-hidden"> user interface</span></a>
+      </dd>
+    </div>
+  </dl>
+
+  <form method="post" action="{{ url_for('automation_features.automation_features_submit') }}" novalidate>
+    <button type="submit" class="govuk-button" data-module="govuk-button">
+      Submit automation features
+    </button>
+  </form>
+{% endblock %}

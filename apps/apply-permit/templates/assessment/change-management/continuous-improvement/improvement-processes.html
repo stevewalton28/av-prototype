@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Improvement Processes - Change Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Improvement Processes</h1>
+
+      {{ govukTextarea({
+        "name": "identification_methods",
+        "id": "identification_methods",
+        "label": {
+          "text": "How do you identify improvements?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- improvement identification methods\n- data analysis techniques\n- performance reviews\n- stakeholder input"
+        },
+        "errorMessage": {
+          "text": errors.identification_methods
+        } if errors.identification_methods else None,
+        "value": data.identification_methods
+      }) }}
+
+      {{ govukTextarea({
+        "name": "prioritization_criteria",
+        "id": "prioritization_criteria",
+        "label": {
+          "text": "How do you prioritize improvements?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- prioritization methods\n- assessment criteria\n- resource allocation\n- impact evaluation"
+        },
+        "errorMessage": {
+          "text": errors.prioritization_criteria
+        } if errors.prioritization_criteria else None,
+        "value": data.prioritization_criteria
+      }) }}
+
+      {{ govukTextarea({
+        "name": "implementation_approach",
+        "id": "implementation_approach",
+        "label": {
+          "text": "How do you implement improvements?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- implementation process\n- change management\n- progress tracking\n- success measurement"
+        },
+        "errorMessage": {
+          "text": errors.implementation_approach
+        } if errors.implementation_approach else None,
+        "value": data.implementation_approach
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

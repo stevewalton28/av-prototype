@@ -1,0 +1,91 @@
+{% extends "assessment/updates/base.html" %}
+
+{% block page_title %}Check your answers{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Check your answers
+  </li>
+{% endblock %}
+
+{% block update_content %}
+  <h1 class="govuk-heading-l">Check your answers</h1>
+
+  <h2 class="govuk-heading-m">Update Procedures</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Update process</dt>
+      <dd class="govuk-summary-list__value">{{ data.procedures.update_process }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('update_management.procedures') }}">Change</a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Version control</dt>
+      <dd class="govuk-summary-list__value">{{ data.procedures.version_control }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('update_management.procedures') }}">Change</a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Rollback Procedures</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Rollback process</dt>
+      <dd class="govuk-summary-list__value">{{ data.rollback.rollback_process }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('update_management.rollback') }}">Change</a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Testing results</dt>
+      <dd class="govuk-summary-list__value">{{ data.rollback.testing_results }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('update_management.rollback') }}">Change</a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Security Process</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Security process</dt>
+      <dd class="govuk-summary-list__value">{{ data.security.security_process }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('update_management.security') }}">Change</a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Patch management</dt>
+      <dd class="govuk-summary-list__value">{{ data.security.patch_management }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('update_management.security') }}">Change</a>
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">Configuration Management</h2>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Configuration process</dt>
+      <dd class="govuk-summary-list__value">{{ data.configuration.configuration_process }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('update_management.configuration') }}">Change</a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Version tracking</dt>
+      <dd class="govuk-summary-list__value">{{ data.configuration.version_tracking }}</dd>
+      <dd class="govuk-summary-list__actions">
+        <a class="govuk-link" href="{{ url_for('update_management.configuration') }}">Change</a>
+      </dd>
+    </div>
+  </dl>
+
+  <form action="{{ url_for('update_management.submit') }}" method="post" novalidate>
+    <button type="submit" class="govuk-button" data-module="govuk-button">
+      Submit update management
+    </button>
+  </form>
+{% endblock %}

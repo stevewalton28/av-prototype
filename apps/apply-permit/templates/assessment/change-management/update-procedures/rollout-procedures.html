@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Rollout Procedures - Change Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Rollout Procedures</h1>
+
+      {{ govukTextarea({
+        "name": "deployment_strategy",
+        "id": "deployment_strategy",
+        "label": {
+          "text": "What is your deployment strategy?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- deployment methods\n- phasing approach\n- deployment timing\n- resource allocation"
+        },
+        "errorMessage": {
+          "text": errors.deployment_strategy
+        } if errors.deployment_strategy else None,
+        "value": data.deployment_strategy
+      }) }}
+
+      {{ govukTextarea({
+        "name": "communication_plan",
+        "id": "communication_plan",
+        "label": {
+          "text": "How do you communicate changes?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- communication methods\n- stakeholder notifications\n- training requirements\n- documentation updates"
+        },
+        "errorMessage": {
+          "text": errors.communication_plan
+        } if errors.communication_plan else None,
+        "value": data.communication_plan
+      }) }}
+
+      {{ govukTextarea({
+        "name": "implementation_steps",
+        "id": "implementation_steps",
+        "label": {
+          "text": "What are your implementation steps?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- deployment checklist\n- verification steps\n- monitoring procedures\n- sign-off requirements"
+        },
+        "errorMessage": {
+          "text": errors.implementation_steps
+        } if errors.implementation_steps else None,
+        "value": data.implementation_steps
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

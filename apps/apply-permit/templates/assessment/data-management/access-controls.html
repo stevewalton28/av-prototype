@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Access Controls - Data Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Access Controls</h1>
+
+      {{ govukTextarea({
+        "name": "authentication",
+        "id": "authentication",
+        "label": {
+          "text": "How do you authenticate users?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- authentication methods\n- identity verification\n- multi-factor authentication\n- session management"
+        },
+        "errorMessage": {
+          "text": errors.authentication
+        } if errors.authentication else None,
+        "value": data.authentication
+      }) }}
+
+      {{ govukTextarea({
+        "name": "authorization_levels",
+        "id": "authorization_levels",
+        "label": {
+          "text": "What authorization levels do you have?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- user roles and permissions\n- access levels\n- privilege management\n- role-based access control"
+        },
+        "errorMessage": {
+          "text": errors.authorization_levels
+        } if errors.authorization_levels else None,
+        "value": data.authorization_levels
+      }) }}
+
+      {{ govukTextarea({
+        "name": "access_monitoring",
+        "id": "access_monitoring",
+        "label": {
+          "text": "How do you monitor access?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- access logging\n- audit trails\n- monitoring tools\n- suspicious activity detection"
+        },
+        "errorMessage": {
+          "text": errors.access_monitoring
+        } if errors.access_monitoring else None,
+        "value": data.access_monitoring
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

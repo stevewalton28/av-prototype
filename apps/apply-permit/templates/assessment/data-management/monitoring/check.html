@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/summary-list/macro.html" import govukSummaryList %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Check Your Answers - Monitoring - Data Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers - Monitoring Systems</h1>
+
+    <h2 class="govuk-heading-m">Monitoring Capabilities</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Real-time monitoring"
+          },
+          "value": {
+            "html": monitoring_capabilities.real_time_monitoring | nl2br | safe if monitoring_capabilities.real_time_monitoring else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.monitoring_capabilities'),
+                "text": "Change",
+                "visuallyHiddenText": "real-time monitoring"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Monitoring scope"
+          },
+          "value": {
+            "html": monitoring_capabilities.monitoring_scope | nl2br | safe if monitoring_capabilities.monitoring_scope else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.monitoring_capabilities'),
+                "text": "Change",
+                "visuallyHiddenText": "monitoring scope"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Data collection"
+          },
+          "value": {
+            "html": monitoring_capabilities.data_collection | nl2br | safe if monitoring_capabilities.data_collection else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.monitoring_capabilities'),
+                "text": "Change",
+                "visuallyHiddenText": "data collection"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Performance Metrics</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Key metrics"
+          },
+          "value": {
+            "html": performance_metrics.key_metrics | nl2br | safe if performance_metrics.key_metrics else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.performance_metrics'),
+                "text": "Change",
+                "visuallyHiddenText": "key metrics"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Measurement methods"
+          },
+          "value": {
+            "html": performance_metrics.measurement_methods | nl2br | safe if performance_metrics.measurement_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.performance_metrics'),
+                "text": "Change",
+                "visuallyHiddenText": "measurement methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Performance targets"
+          },
+          "value": {
+            "html": performance_metrics.performance_targets | nl2br | safe if performance_metrics.performance_targets else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.performance_metrics'),
+                "text": "Change",
+                "visuallyHiddenText": "performance targets"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Alert Mechanisms</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Alert types"
+          },
+          "value": {
+            "html": alert_mechanisms.alert_types | nl2br | safe if alert_mechanisms.alert_types else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.alert_mechanisms'),
+                "text": "Change",
+                "visuallyHiddenText": "alert types"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Notification methods"
+          },
+          "value": {
+            "html": alert_mechanisms.notification_methods | nl2br | safe if alert_mechanisms.notification_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.alert_mechanisms'),
+                "text": "Change",
+                "visuallyHiddenText": "notification methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Escalation procedures"
+          },
+          "value": {
+            "html": alert_mechanisms.escalation_procedures | nl2br | safe if alert_mechanisms.escalation_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.alert_mechanisms'),
+                "text": "Change",
+                "visuallyHiddenText": "escalation procedures"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Reporting Procedures</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Report types"
+          },
+          "value": {
+            "html": reporting_procedures.report_types | nl2br | safe if reporting_procedures.report_types else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.reporting_procedures'),
+                "text": "Change",
+                "visuallyHiddenText": "report types"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Reporting frequency"
+          },
+          "value": {
+            "html": reporting_procedures.reporting_frequency | nl2br | safe if reporting_procedures.reporting_frequency else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.reporting_procedures'),
+                "text": "Change",
+                "visuallyHiddenText": "reporting frequency"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Distribution methods"
+          },
+          "value": {
+            "html": reporting_procedures.distribution_methods | nl2br | safe if reporting_procedures.distribution_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.reporting_procedures'),
+                "text": "Change",
+                "visuallyHiddenText": "distribution methods"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Analysis Tools</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Tool types"
+          },
+          "value": {
+            "html": analysis_tools.tool_types | nl2br | safe if analysis_tools.tool_types else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.analysis_tools'),
+                "text": "Change",
+                "visuallyHiddenText": "tool types"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Analysis capabilities"
+          },
+          "value": {
+            "html": analysis_tools.analysis_capabilities | nl2br | safe if analysis_tools.analysis_capabilities else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.analysis_tools'),
+                "text": "Change",
+                "visuallyHiddenText": "analysis capabilities"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Data visualization"
+          },
+          "value": {
+            "html": analysis_tools.data_visualization | nl2br | safe if analysis_tools.data_visualization else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.analysis_tools'),
+                "text": "Change",
+                "visuallyHiddenText": "data visualization"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="post">
+      {{ govukButton({
+        "text": "Confirm and continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Organisational Capability - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Organisational Capability</h1>
+
+    <p class="govuk-body">You need to provide information about your organisation's capability to safely operate automated vehicles. This includes:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>company structure and governance</li>
+      <li>financial standing and resources</li>
+      <li>relevant experience and track record</li>
+      <li>quality management systems</li>
+      <li>staff qualifications and competencies</li>
+    </ul>
+
+    <p class="govuk-body">You'll need to provide detailed information about each area. Make sure you have the following information ready:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>company registration and structure documents</li>
+      <li>financial statements and projections</li>
+      <li>project history and case studies</li>
+      <li>quality management certifications</li>
+      <li>staff qualification records</li>
+    </ul>
+
+    {{ govukButton({
+      "text": "Start now",
+      "href": url_for('organisational_capability.company_structure')
+    }) }}
+  </div>
+</div>
+{% endblock %}

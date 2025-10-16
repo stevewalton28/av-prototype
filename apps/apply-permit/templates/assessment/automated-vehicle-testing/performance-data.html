@@ -1,0 +1,88 @@
+{% extends "assessment/automated-vehicle-testing/base.html" %}
+
+{% block page_title %}Performance Data{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Performance Data
+  </li>
+{% endblock %}
+
+{% block testing_content %}
+  <h1 class="govuk-heading-l">Performance Data</h1>
+
+  <form method="post" action="{{ url_for('automated_vehicle_testing.performance_testing') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.performance_metrics %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="performance_metrics">
+        What performance metrics do you measure?
+      </label>
+      <div id="performance_metrics-hint" class="govuk-hint">
+        Describe:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Key performance indicators</li>
+          <li>Safety metrics</li>
+          <li>System response times</li>
+          <li>Decision-making accuracy</li>
+        </ul>
+      </div>
+      {% if errors.performance_metrics %}
+        <p id="performance_metrics-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.performance_metrics }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.performance_metrics %}govuk-textarea--error{% endif %}"
+                id="performance_metrics" 
+                name="performance_metrics" 
+                rows="10" 
+                aria-describedby="performance_metrics-hint {% if errors.performance_metrics %}performance_metrics-error{% endif %}">{{ data.performance_metrics }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.performance_data %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="performance_data">
+        Upload performance test results
+      </label>
+      <div id="performance_data-hint" class="govuk-hint">
+        Provide detailed test results showing system performance across different scenarios.
+      </div>
+      {% if errors.performance_data %}
+        <p id="performance_data-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.performance_data }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.performance_data %}govuk-file-upload--error{% endif %}"
+             id="performance_data"
+             name="performance_data"
+             type="file"
+             aria-describedby="performance_data-hint {% if errors.performance_data %}performance_data-error{% endif %}">
+    </div>
+
+    <div class="govuk-form-group {% if errors.performance_analysis %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="performance_analysis">
+        How do you analyze and validate performance data?
+      </label>
+      <div id="performance_analysis-hint" class="govuk-hint">
+        Explain:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Data analysis methods</li>
+          <li>Statistical validation techniques</li>
+          <li>Performance thresholds and criteria</li>
+          <li>Continuous improvement process</li>
+        </ul>
+      </div>
+      {% if errors.performance_analysis %}
+        <p id="performance_analysis-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.performance_analysis }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.performance_analysis %}govuk-textarea--error{% endif %}"
+                id="performance_analysis" 
+                name="performance_analysis" 
+                rows="10" 
+                aria-describedby="performance_analysis-hint {% if errors.performance_analysis %}performance_analysis-error{% endif %}">{{ data.performance_analysis }}</textarea>
+    </div>
+
+    {{ govukButton({
+      "text": "Save and continue"
+    }) }}
+  </form>
+{% endblock %}

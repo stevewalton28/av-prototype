@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Control Center - Operational Procedures - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Control Center Setup</h1>
+
+      {{ govukTextarea({
+        "name": "facility_layout",
+        "id": "facility_layout",
+        "label": {
+          "text": "Describe your control center facility layout",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- physical layout and space allocation\n- workstation configurations\n- security measures\n- environmental controls"
+        },
+        "errorMessage": {
+          "text": errors.facility_layout
+        } if errors.facility_layout else None,
+        "value": data.facility_layout
+      }) }}
+
+      {{ govukTextarea({
+        "name": "equipment_setup",
+        "id": "equipment_setup",
+        "label": {
+          "text": "What equipment and technology is installed?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- monitoring displays\n- communication systems\n- computer hardware\n- backup systems"
+        },
+        "errorMessage": {
+          "text": errors.equipment_setup
+        } if errors.equipment_setup else None,
+        "value": data.equipment_setup
+      }) }}
+
+      {{ govukTextarea({
+        "name": "staffing_arrangements",
+        "id": "staffing_arrangements",
+        "label": {
+          "text": "What are your staffing arrangements?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- staff roles and responsibilities\n- shift patterns\n- minimum staffing levels\n- supervision structure"
+        },
+        "errorMessage": {
+          "text": errors.staffing_arrangements
+        } if errors.staffing_arrangements else None,
+        "value": data.staffing_arrangements
+      }) }}
+
+      {{ govukTextarea({
+        "name": "communication_systems",
+        "id": "communication_systems",
+        "label": {
+          "text": "How are your communication systems set up?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- internal communication methods\n- external communication channels\n- backup communication systems\n- recording and logging procedures"
+        },
+        "errorMessage": {
+          "text": errors.communication_systems
+        } if errors.communication_systems else None,
+        "value": data.communication_systems
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Demand Protocols - Transition Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Transition Demand Protocols</h1>
+
+      {{ govukTextarea({
+        "name": "trigger_conditions",
+        "id": "trigger_conditions",
+        "label": {
+          "text": "What conditions trigger a transition demand?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- environmental conditions\n- system limitations\n- planned vs unplanned transitions\n- geographical boundaries"
+        },
+        "errorMessage": {
+          "text": errors.trigger_conditions
+        } if errors.trigger_conditions else None,
+        "value": data.trigger_conditions
+      }) }}
+
+      {{ govukTextarea({
+        "name": "notification_methods",
+        "id": "notification_methods",
+        "label": {
+          "text": "How are users notified of a transition demand?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- visual notifications\n- auditory warnings\n- haptic feedback\n- escalating alerts"
+        },
+        "errorMessage": {
+          "text": errors.notification_methods
+        } if errors.notification_methods else None,
+        "value": data.notification_methods
+      }) }}
+
+      {{ govukTextarea({
+        "name": "time_allocation",
+        "id": "time_allocation",
+        "label": {
+          "text": "How is transition time allocated and managed?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- minimum time requirements\n- time adjustment factors\n- user readiness assessment\n- time extension conditions"
+        },
+        "errorMessage": {
+          "text": errors.time_allocation
+        } if errors.time_allocation else None,
+        "value": data.time_allocation
+      }) }}
+
+      {{ govukTextarea({
+        "name": "escalation_procedures",
+        "id": "escalation_procedures",
+        "label": {
+          "text": "What are your escalation procedures for unsuccessful transitions?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- fallback options\n- emergency procedures\n- risk mitigation steps\n- system safeguards"
+        },
+        "errorMessage": {
+          "text": errors.escalation_procedures
+        } if errors.escalation_procedures else None,
+        "value": data.escalation_procedures
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

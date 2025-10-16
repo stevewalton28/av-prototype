@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Monitoring Capabilities - Data Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Monitoring Capabilities</h1>
+
+      {{ govukTextarea({
+        "name": "real_time_monitoring",
+        "id": "real_time_monitoring",
+        "label": {
+          "text": "What real-time monitoring capabilities do you have?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- monitoring systems used\n- data collection frequency\n- real-time analysis capabilities\n- response times"
+        },
+        "errorMessage": {
+          "text": errors.real_time_monitoring
+        } if errors.real_time_monitoring else None,
+        "value": data.real_time_monitoring
+      }) }}
+
+      {{ govukTextarea({
+        "name": "monitoring_scope",
+        "id": "monitoring_scope",
+        "label": {
+          "text": "What is the scope of your monitoring?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- systems monitored\n- data points tracked\n- monitoring coverage\n- monitoring limitations"
+        },
+        "errorMessage": {
+          "text": errors.monitoring_scope
+        } if errors.monitoring_scope else None,
+        "value": data.monitoring_scope
+      }) }}
+
+      {{ govukTextarea({
+        "name": "data_collection",
+        "id": "data_collection",
+        "label": {
+          "text": "How is monitoring data collected?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- data collection methods\n- sensor systems\n- data aggregation\n- data validation"
+        },
+        "errorMessage": {
+          "text": errors.data_collection
+        } if errors.data_collection else None,
+        "value": data.data_collection
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

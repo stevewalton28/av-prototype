@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/summary-list/macro.html" import govukSummaryList %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Check Your Answers - Emergency Services - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers - Emergency Services</h1>
+
+    <h2 class="govuk-heading-m">Incident Response</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Response protocols"
+          },
+          "value": {
+            "html": incident_response.response_protocols | nl2br | safe if incident_response.response_protocols else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.incident_response'),
+                "text": "Change",
+                "visuallyHiddenText": "response protocols"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Communication channels"
+          },
+          "value": {
+            "html": incident_response.communication_channels | nl2br | safe if incident_response.communication_channels else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.incident_response'),
+                "text": "Change",
+                "visuallyHiddenText": "communication channels"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Coordination procedures"
+          },
+          "value": {
+            "html": incident_response.coordination_procedures | nl2br | safe if incident_response.coordination_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.incident_response'),
+                "text": "Change",
+                "visuallyHiddenText": "coordination procedures"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Information Sharing</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Data types"
+          },
+          "value": {
+            "html": information_sharing.data_types | nl2br | safe if information_sharing.data_types else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.information_sharing'),
+                "text": "Change",
+                "visuallyHiddenText": "data types"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Sharing methods"
+          },
+          "value": {
+            "html": information_sharing.sharing_methods | nl2br | safe if information_sharing.sharing_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.information_sharing'),
+                "text": "Change",
+                "visuallyHiddenText": "sharing methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Security measures"
+          },
+          "value": {
+            "html": information_sharing.security_measures | nl2br | safe if information_sharing.security_measures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.information_sharing'),
+                "text": "Change",
+                "visuallyHiddenText": "security measures"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Access Procedures</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Access protocols"
+          },
+          "value": {
+            "html": access_procedures.access_protocols | nl2br | safe if access_procedures.access_protocols else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.access_procedures'),
+                "text": "Change",
+                "visuallyHiddenText": "access protocols"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Authentication methods"
+          },
+          "value": {
+            "html": access_procedures.authentication_methods | nl2br | safe if access_procedures.authentication_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.access_procedures'),
+                "text": "Change",
+                "visuallyHiddenText": "authentication methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Authorization levels"
+          },
+          "value": {
+            "html": access_procedures.authorization_levels | nl2br | safe if access_procedures.authorization_levels else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.access_procedures'),
+                "text": "Change",
+                "visuallyHiddenText": "authorization levels"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="post">
+      {{ govukButton({
+        "text": "Confirm and continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

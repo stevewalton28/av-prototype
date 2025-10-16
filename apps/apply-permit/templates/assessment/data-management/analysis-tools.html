@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Analysis Tools - Data Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Analysis Tools</h1>
+
+      {{ govukTextarea({
+        "name": "tool_types",
+        "id": "tool_types",
+        "label": {
+          "text": "What analysis tools do you use?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- analysis software\n- data processing tools\n- statistical tools\n- specialized analysis platforms"
+        },
+        "errorMessage": {
+          "text": errors.tool_types
+        } if errors.tool_types else None,
+        "value": data.tool_types
+      }) }}
+
+      {{ govukTextarea({
+        "name": "analysis_capabilities",
+        "id": "analysis_capabilities",
+        "label": {
+          "text": "What are your analysis capabilities?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- types of analysis performed\n- analytical methods\n- data processing capabilities\n- analysis limitations"
+        },
+        "errorMessage": {
+          "text": errors.analysis_capabilities
+        } if errors.analysis_capabilities else None,
+        "value": data.analysis_capabilities
+      }) }}
+
+      {{ govukTextarea({
+        "name": "data_visualization",
+        "id": "data_visualization",
+        "label": {
+          "text": "How do you visualize data?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- visualization tools\n- chart types\n- dashboard systems\n- interactive features"
+        },
+        "errorMessage": {
+          "text": errors.data_visualization
+        } if errors.data_visualization else None,
+        "value": data.data_visualization
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

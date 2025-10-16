@@ -1,0 +1,68 @@
+{% extends "assessment/updates/base.html" %}
+
+{% block page_title %}Configuration Management{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Configuration Management
+  </li>
+{% endblock %}
+
+{% block update_content %}
+  <h1 class="govuk-heading-l">Configuration Management</h1>
+
+  <form method="post" action="{{ url_for('update_management.configuration') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.configuration_process %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="configuration_process">
+        Describe your configuration management process
+      </label>
+      <div id="configuration_process-hint" class="govuk-hint">
+        Include:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>How you manage software configurations</li>
+          <li>How you control configuration changes</li>
+          <li>How you ensure configuration consistency</li>
+          <li>How you validate configurations</li>
+        </ul>
+      </div>
+      {% if errors.configuration_process %}
+        <p id="configuration_process-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.configuration_process }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.configuration_process %}govuk-textarea--error{% endif %}" id="configuration_process" name="configuration_process" rows="10" aria-describedby="configuration_process-hint">{{ data.configuration_process or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.version_tracking %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="version_tracking">
+        Describe your version tracking process
+      </label>
+      <div id="version_tracking-hint" class="govuk-hint">
+        Include:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>How you track configuration versions</li>
+          <li>How you manage version dependencies</li>
+          <li>How you maintain version history</li>
+          <li>How you handle version conflicts</li>
+        </ul>
+      </div>
+      {% if errors.version_tracking %}
+        <p id="version_tracking-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.version_tracking }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.version_tracking %}govuk-textarea--error{% endif %}" id="version_tracking" name="version_tracking" rows="10" aria-describedby="version_tracking-hint">{{ data.version_tracking or '' }}</textarea>
+    </div>
+
+    {% if data.configuration_documentation_file %}
+      <div class="govuk-form-group">
+        <h2 class="govuk-heading-m">Currently uploaded documentation</h2>
+        <p class="govuk-body">{{ data.configuration_documentation_file }}</p>
+      </div>
+    {% endif %}
+
+    {{ govukButton({
+      "text": "Save and continue"
+    }) }}
+  </form>
+{% endblock %}

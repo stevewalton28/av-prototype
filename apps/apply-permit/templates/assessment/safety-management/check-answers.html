@@ -1,0 +1,393 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/summary-list/macro.html" import govukSummaryList %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Check Your Answers - Safety Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers</h1>
+
+    <h2 class="govuk-heading-m">Safety Management System</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "System structure"
+          },
+          "value": {
+            "html": system.system_structure | nl2br | safe if system.system_structure else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.system'),
+                "text": "Change",
+                "visuallyHiddenText": "system structure"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Roles and responsibilities"
+          },
+          "value": {
+            "html": system.roles_responsibilities | nl2br | safe if system.roles_responsibilities else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.system'),
+                "text": "Change",
+                "visuallyHiddenText": "roles and responsibilities"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Documentation control"
+          },
+          "value": {
+            "html": system.documentation_control | nl2br | safe if system.documentation_control else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.system'),
+                "text": "Change",
+                "visuallyHiddenText": "documentation control"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Review process"
+          },
+          "value": {
+            "html": system.review_process | nl2br | safe if system.review_process else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.system'),
+                "text": "Change",
+                "visuallyHiddenText": "review process"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Incident Response</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Incident identification"
+          },
+          "value": {
+            "html": incident_response.incident_identification | nl2br | safe if incident_response.incident_identification else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.incident_response'),
+                "text": "Change",
+                "visuallyHiddenText": "incident identification"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Response procedures"
+          },
+          "value": {
+            "html": incident_response.response_procedures | nl2br | safe if incident_response.response_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.incident_response'),
+                "text": "Change",
+                "visuallyHiddenText": "response procedures"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Communication plan"
+          },
+          "value": {
+            "html": incident_response.communication_plan | nl2br | safe if incident_response.communication_plan else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.incident_response'),
+                "text": "Change",
+                "visuallyHiddenText": "communication plan"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Investigation process"
+          },
+          "value": {
+            "html": incident_response.investigation_process | nl2br | safe if incident_response.investigation_process else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.incident_response'),
+                "text": "Change",
+                "visuallyHiddenText": "investigation process"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Safety Monitoring</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Monitoring methods"
+          },
+          "value": {
+            "html": monitoring.monitoring_methods | nl2br | safe if monitoring.monitoring_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.monitoring'),
+                "text": "Change",
+                "visuallyHiddenText": "monitoring methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Data collection"
+          },
+          "value": {
+            "html": monitoring.data_collection | nl2br | safe if monitoring.data_collection else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.monitoring'),
+                "text": "Change",
+                "visuallyHiddenText": "data collection"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Analysis approach"
+          },
+          "value": {
+            "html": monitoring.analysis_approach | nl2br | safe if monitoring.analysis_approach else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.monitoring'),
+                "text": "Change",
+                "visuallyHiddenText": "analysis approach"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Corrective actions"
+          },
+          "value": {
+            "html": monitoring.corrective_actions | nl2br | safe if monitoring.corrective_actions else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.monitoring'),
+                "text": "Change",
+                "visuallyHiddenText": "corrective actions"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Staff Training</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Training program"
+          },
+          "value": {
+            "html": training.training_program | nl2br | safe if training.training_program else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.training'),
+                "text": "Change",
+                "visuallyHiddenText": "training program"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Competency assessment"
+          },
+          "value": {
+            "html": training.competency_assessment | nl2br | safe if training.competency_assessment else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.training'),
+                "text": "Change",
+                "visuallyHiddenText": "competency assessment"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Refresher training"
+          },
+          "value": {
+            "html": training.refresher_training | nl2br | safe if training.refresher_training else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.training'),
+                "text": "Change",
+                "visuallyHiddenText": "refresher training"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Training records"
+          },
+          "value": {
+            "html": training.training_records | nl2br | safe if training.training_records else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.training'),
+                "text": "Change",
+                "visuallyHiddenText": "training records"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Safety Culture</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Leadership commitment"
+          },
+          "value": {
+            "html": safety_culture.leadership_commitment | nl2br | safe if safety_culture.leadership_commitment else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.safety_culture'),
+                "text": "Change",
+                "visuallyHiddenText": "leadership commitment"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Employee engagement"
+          },
+          "value": {
+            "html": safety_culture.employee_engagement | nl2br | safe if safety_culture.employee_engagement else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.safety_culture'),
+                "text": "Change",
+                "visuallyHiddenText": "employee engagement"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Reporting culture"
+          },
+          "value": {
+            "html": safety_culture.reporting_culture | nl2br | safe if safety_culture.reporting_culture else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.safety_culture'),
+                "text": "Change",
+                "visuallyHiddenText": "reporting culture"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Continuous improvement"
+          },
+          "value": {
+            "html": safety_culture.continuous_improvement | nl2br | safe if safety_culture.continuous_improvement else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('safety_management.safety_culture'),
+                "text": "Change",
+                "visuallyHiddenText": "continuous improvement"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="post">
+      {{ govukButton({
+        "text": "Confirm and continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

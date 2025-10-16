@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block page_title %}Emergency Response Testing{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Emergency Response Testing</h1>
+
+    <form method="post" novalidate>
+      <div class="govuk-form-group {% if errors.emergency_scenarios %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="emergency_scenarios">
+          What emergency scenarios were tested?
+        </label>
+        <div id="emergency_scenarios-hint" class="govuk-hint">
+          Describe the emergency scenarios, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>system failures and malfunctions</li>
+            <li>sudden obstacles or hazards</li>
+            <li>emergency vehicle interactions</li>
+            <li>extreme weather conditions</li>
+          </ul>
+        </div>
+        {% if errors.emergency_scenarios %}
+          <p id="emergency_scenarios-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.emergency_scenarios }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.emergency_scenarios %}govuk-textarea--error{% endif %}"
+                  id="emergency_scenarios"
+                  name="emergency_scenarios"
+                  rows="5"
+                  aria-describedby="emergency_scenarios-hint">{{ data.emergency_scenarios if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.response_times %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="response_times">
+          What were the system response times?
+        </label>
+        <div id="response_times-hint" class="govuk-hint">
+          Detail the response times, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>detection to action timings</li>
+            <li>decision-making latency</li>
+            <li>fallback engagement speed</li>
+            <li>comparison with safety requirements</li>
+          </ul>
+        </div>
+        {% if errors.response_times %}
+          <p id="response_times-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.response_times }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.response_times %}govuk-textarea--error{% endif %}"
+                  id="response_times"
+                  name="response_times"
+                  rows="5"
+                  aria-describedby="response_times-hint">{{ data.response_times if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.effectiveness %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="effectiveness">
+          How effective were the emergency responses?
+        </label>
+        <div id="effectiveness-hint" class="govuk-hint">
+          Evaluate the effectiveness, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>success rates in different scenarios</li>
+            <li>safety impact assessment</li>
+            <li>identified limitations</li>
+            <li>improvements implemented</li>
+          </ul>
+        </div>
+        {% if errors.effectiveness %}
+          <p id="effectiveness-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.effectiveness }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.effectiveness %}govuk-textarea--error{% endif %}"
+                  id="effectiveness"
+                  name="effectiveness"
+                  rows="5"
+                  aria-describedby="effectiveness-hint">{{ data.effectiveness if data else '' }}</textarea>
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Save and continue
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

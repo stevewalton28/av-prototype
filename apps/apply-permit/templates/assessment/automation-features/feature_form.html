@@ -1,0 +1,162 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}{% if editing %}Edit{% else %}Add{% endif %} Automated Driving Feature{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    {% if editing %}Edit{% else %}Add{% endif %} Feature
+  </li>
+{% endblock %}
+
+{% block automation_content %}
+  <h1 class="govuk-heading-l">{% if editing %}Edit{% else %}Add{% endif %} automated driving feature</h1>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form method="post" action="{{ url_for('automation_features.add_feature') }}" enctype="multipart/form-data" novalidate>
+        <div class="govuk-form-group {% if errors.name %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="name">
+            Feature name
+          </label>
+          {% if errors.name %}
+            <p id="name-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.name }}
+            </p>
+          {% endif %}
+          <input class="govuk-input {% if errors.name %}govuk-input--error{% endif %}" 
+                 id="name" 
+                 name="name" 
+                 type="text"
+                 value="{{ feature.name if feature else '' }}">
+        </div>
+
+        <div class="govuk-form-group {% if errors.version %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="version">
+            Version
+          </label>
+          {% if errors.version %}
+            <p id="version-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.version }}
+            </p>
+          {% endif %}
+          <input class="govuk-input {% if errors.version %}govuk-input--error{% endif %}" 
+                 id="version" 
+                 name="version" 
+                 type="text"
+                 value="{{ feature.version if feature else '' }}">
+        </div>
+
+        <div class="govuk-form-group {% if errors.primary_function %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="primary_function">
+            Primary function
+          </label>
+          <div id="primary_function-hint" class="govuk-hint">
+            Describe the main purpose and function of this automated driving feature
+          </div>
+          {% if errors.primary_function %}
+            <p id="primary_function-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.primary_function }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.primary_function %}govuk-textarea--error{% endif %}"
+                    id="primary_function" 
+                    name="primary_function" 
+                    rows="3"
+                    aria-describedby="primary_function-hint">{{ feature.primary_function if feature else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.capabilities %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="capabilities">
+            Capabilities
+          </label>
+          <div id="capabilities-hint" class="govuk-hint">
+            List all the capabilities and functions this feature provides
+          </div>
+          {% if errors.capabilities %}
+            <p id="capabilities-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.capabilities }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.capabilities %}govuk-textarea--error{% endif %}"
+                    id="capabilities" 
+                    name="capabilities" 
+                    rows="5"
+                    aria-describedby="capabilities-hint">{{ feature.capabilities if feature else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.automation_level %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="automation_level">
+            Level of automation
+          </label>
+          <div id="automation_level-hint" class="govuk-hint">
+            Select the SAE J3016 automation level that best describes this feature
+          </div>
+          {% if errors.automation_level %}
+            <p id="automation_level-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.automation_level }}
+            </p>
+          {% endif %}
+          <select class="govuk-select {% if errors.automation_level %}govuk-select--error{% endif %}"
+                  id="automation_level"
+                  name="automation_level"
+                  aria-describedby="automation_level-hint">
+            <option value="">Select level</option>
+            <option value="0" {% if feature and feature.automation_level == "0" %}selected{% endif %}>Level 0 - No Automation</option>
+            <option value="1" {% if feature and feature.automation_level == "1" %}selected{% endif %}>Level 1 - Driver Assistance</option>
+            <option value="2" {% if feature and feature.automation_level == "2" %}selected{% endif %}>Level 2 - Partial Automation</option>
+            <option value="3" {% if feature and feature.automation_level == "3" %}selected{% endif %}>Level 3 - Conditional Automation</option>
+            <option value="4" {% if feature and feature.automation_level == "4" %}selected{% endif %}>Level 4 - High Automation</option>
+            <option value="5" {% if feature and feature.automation_level == "5" %}selected{% endif %}>Level 5 - Full Automation</option>
+          </select>
+        </div>
+
+        <div class="govuk-form-group {% if errors.driver_involvement %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="driver_involvement">
+            Required driver/user involvement
+          </label>
+          <div id="driver_involvement-hint" class="govuk-hint">
+            Describe what actions or monitoring the driver/user needs to perform
+          </div>
+          {% if errors.driver_involvement %}
+            <p id="driver_involvement-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.driver_involvement }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.driver_involvement %}govuk-textarea--error{% endif %}"
+                    id="driver_involvement" 
+                    name="driver_involvement" 
+                    rows="5"
+                    aria-describedby="driver_involvement-hint">{{ feature.driver_involvement if feature else '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.specifications %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="specifications">
+            Upload feature specifications and modes of operation
+          </label>
+          <div id="specifications-hint" class="govuk-hint">
+            Upload documentation detailing the feature's specifications and all modes of operation
+          </div>
+          {% if errors.specifications %}
+            <p id="specifications-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.specifications }}
+            </p>
+          {% endif %}
+          <input class="govuk-file-upload {% if errors.specifications %}govuk-file-upload--error{% endif %}"
+                 id="specifications"
+                 name="specifications"
+                 type="file"
+                 aria-describedby="specifications-hint">
+        </div>
+
+        <div class="govuk-button-group">
+          <button class="govuk-button" data-module="govuk-button">
+            Save and continue
+          </button>
+          <a href="{{ url_for('automation_features.automation_features_identification') }}" class="govuk-link">
+            Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

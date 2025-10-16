@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Privacy Protection - Information Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Privacy Protection</h1>
+
+      {{ govukTextarea({
+        "name": "privacy_principles",
+        "id": "privacy_principles",
+        "label": {
+          "text": "What privacy principles do you follow?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- privacy framework\n- data protection policies\n- privacy impact assessments\n- compliance measures"
+        },
+        "errorMessage": {
+          "text": errors.privacy_principles
+        } if errors.privacy_principles else None,
+        "value": data.privacy_principles
+      }) }}
+
+      {{ govukTextarea({
+        "name": "data_minimization",
+        "id": "data_minimization",
+        "label": {
+          "text": "How do you minimize data collection and use?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- data necessity reviews\n- collection limits\n- data retention\n- deletion procedures"
+        },
+        "errorMessage": {
+          "text": errors.data_minimization
+        } if errors.data_minimization else None,
+        "value": data.data_minimization
+      }) }}
+
+      {{ govukTextarea({
+        "name": "consent_management",
+        "id": "consent_management",
+        "label": {
+          "text": "How do you manage consent?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- consent collection\n- preference management\n- consent withdrawal\n- consent records"
+        },
+        "errorMessage": {
+          "text": errors.consent_management
+        } if errors.consent_management else None,
+        "value": data.consent_management
+      }) }}
+
+      {{ govukTextarea({
+        "name": "rights_management",
+        "id": "rights_management",
+        "label": {
+          "text": "How do you manage data subject rights?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- rights procedures\n- request handling\n- response timeframes\n- verification methods"
+        },
+        "errorMessage": {
+          "text": errors.rights_management
+        } if errors.rights_management else None,
+        "value": data.rights_management
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Update Protocols - Change Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Update Protocols</h1>
+
+      {{ govukTextarea({
+        "name": "update_criteria",
+        "id": "update_criteria",
+        "label": {
+          "text": "What are your update criteria?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- update triggers\n- decision criteria\n- approval requirements\n- implementation conditions"
+        },
+        "errorMessage": {
+          "text": errors.update_criteria
+        } if errors.update_criteria else None,
+        "value": data.update_criteria
+      }) }}
+
+      {{ govukTextarea({
+        "name": "version_control",
+        "id": "version_control",
+        "label": {
+          "text": "How do you manage version control?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- version tracking\n- change history\n- documentation control\n- release management"
+        },
+        "errorMessage": {
+          "text": errors.version_control
+        } if errors.version_control else None,
+        "value": data.version_control
+      }) }}
+
+      {{ govukTextarea({
+        "name": "documentation_process",
+        "id": "documentation_process",
+        "label": {
+          "text": "What is your documentation process?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- documentation standards\n- update procedures\n- review requirements\n- distribution methods"
+        },
+        "errorMessage": {
+          "text": errors.documentation_process
+        } if errors.documentation_process else None,
+        "value": data.documentation_process
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

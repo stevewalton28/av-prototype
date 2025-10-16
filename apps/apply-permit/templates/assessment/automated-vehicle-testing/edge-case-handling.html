@@ -1,0 +1,88 @@
+{% extends "assessment/automated-vehicle-testing/base.html" %}
+
+{% block page_title %}Edge Cases{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Edge Cases
+  </li>
+{% endblock %}
+
+{% block testing_content %}
+  <h1 class="govuk-heading-l">Edge Case Handling</h1>
+
+  <form method="post" action="{{ url_for('automated_vehicle_testing.edge_case_handling') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.edge_case_identification %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="edge_case_identification">
+        How do you identify and categorize edge cases?
+      </label>
+      <div id="edge_case_identification-hint" class="govuk-hint">
+        Describe:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Methods for identifying edge cases</li>
+          <li>Edge case categorization system</li>
+          <li>Risk assessment process</li>
+          <li>Prioritization criteria</li>
+        </ul>
+      </div>
+      {% if errors.edge_case_identification %}
+        <p id="edge_case_identification-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.edge_case_identification }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.edge_case_identification %}govuk-textarea--error{% endif %}"
+                id="edge_case_identification" 
+                name="edge_case_identification" 
+                rows="10" 
+                aria-describedby="edge_case_identification-hint {% if errors.edge_case_identification %}edge_case_identification-error{% endif %}">{{ data.edge_case_identification }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.edge_case_scenarios %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="edge_case_scenarios">
+        What edge case scenarios have been tested?
+      </label>
+      <div id="edge_case_scenarios-hint" class="govuk-hint">
+        List and describe:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Rare but critical scenarios</li>
+          <li>Corner cases in system behavior</li>
+          <li>Extreme environmental conditions</li>
+          <li>Complex traffic situations</li>
+        </ul>
+      </div>
+      {% if errors.edge_case_scenarios %}
+        <p id="edge_case_scenarios-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.edge_case_scenarios }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.edge_case_scenarios %}govuk-textarea--error{% endif %}"
+                id="edge_case_scenarios" 
+                name="edge_case_scenarios" 
+                rows="10" 
+                aria-describedby="edge_case_scenarios-hint {% if errors.edge_case_scenarios %}edge_case_scenarios-error{% endif %}">{{ data.edge_case_scenarios }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.edge_case_results %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="edge_case_results">
+        Upload edge case test results
+      </label>
+      <div id="edge_case_results-hint" class="govuk-hint">
+        Provide documentation showing test results and system behavior in edge case scenarios.
+      </div>
+      {% if errors.edge_case_results %}
+        <p id="edge_case_results-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.edge_case_results }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.edge_case_results %}govuk-file-upload--error{% endif %}"
+             id="edge_case_results"
+             name="edge_case_results"
+             type="file"
+             aria-describedby="edge_case_results-hint {% if errors.edge_case_results %}edge_case_results-error{% endif %}">
+    </div>
+
+    {{ govukButton({
+      "text": "Save and continue"
+    }) }}
+  </form>
+{% endblock %}

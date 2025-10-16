@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Safety Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Safety Management</h1>
+
+    <p class="govuk-body">You need to provide information about your safety management system and processes. This includes:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>safety management system structure and documentation</li>
+      <li>incident response procedures and communication plans</li>
+      <li>safety monitoring methods and data analysis</li>
+      <li>staff training programs and competency assessment</li>
+      <li>evidence of a positive safety culture</li>
+    </ul>
+
+    <p class="govuk-body">You'll need to provide detailed information about each area. Make sure you have the following information ready:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>documented safety management procedures</li>
+      <li>incident response and investigation protocols</li>
+      <li>safety monitoring and reporting processes</li>
+      <li>staff training records and assessment criteria</li>
+      <li>evidence of safety culture initiatives and outcomes</li>
+    </ul>
+
+    {{ govukButton({
+      "text": "Start now",
+      "href": url_for('safety_management.system')
+    }) }}
+  </div>
+</div>
+{% endblock %}

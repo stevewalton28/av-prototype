@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block page_title %}Testing Results{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Testing Results</h1>
+
+    <p class="govuk-body">Use this section to provide comprehensive information about your testing results for automated vehicle features.</p>
+
+    <p class="govuk-body">You'll need to provide information about:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>safety performance data and metrics</li>
+      <li>scenario testing results and coverage</li>
+      <li>real-world trial data and feedback</li>
+      <li>edge case identification and handling</li>
+      <li>emergency response testing results</li>
+    </ul>
+
+    <p class="govuk-body">Before you start, make sure you have:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>collected and analyzed safety performance data</li>
+      <li>documented results from scenario testing</li>
+      <li>gathered data from real-world trials</li>
+      <li>identified and tested edge cases</li>
+      <li>completed emergency response testing</li>
+    </ul>
+
+    <a href="{{ url_for('testing_results.safety_performance') }}" role="button" draggable="false" class="govuk-button govuk-button--start govuk-!-margin-top-2 govuk-!-margin-bottom-8">
+      Start now
+      <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z" />
+      </svg>
+    </a>
+  </div>
+</div>
+{% endblock %}

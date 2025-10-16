@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Performance Metrics - Data Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Performance Metrics</h1>
+
+      {{ govukTextarea({
+        "name": "key_metrics",
+        "id": "key_metrics",
+        "label": {
+          "text": "What are your key performance metrics?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- performance indicators\n- operational metrics\n- safety metrics\n- system health metrics"
+        },
+        "errorMessage": {
+          "text": errors.key_metrics
+        } if errors.key_metrics else None,
+        "value": data.key_metrics
+      }) }}
+
+      {{ govukTextarea({
+        "name": "measurement_methods",
+        "id": "measurement_methods",
+        "label": {
+          "text": "How do you measure these metrics?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- measurement tools\n- calculation methods\n- data sources\n- measurement frequency"
+        },
+        "errorMessage": {
+          "text": errors.measurement_methods
+        } if errors.measurement_methods else None,
+        "value": data.measurement_methods
+      }) }}
+
+      {{ govukTextarea({
+        "name": "performance_targets",
+        "id": "performance_targets",
+        "label": {
+          "text": "What are your performance targets?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- target thresholds\n- acceptable ranges\n- performance goals\n- improvement targets"
+        },
+        "errorMessage": {
+          "text": errors.performance_targets
+        } if errors.performance_targets else None,
+        "value": data.performance_targets
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

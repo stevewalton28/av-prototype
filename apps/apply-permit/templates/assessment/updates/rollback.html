@@ -1,0 +1,68 @@
+{% extends "assessment/updates/base.html" %}
+
+{% block page_title %}Rollback Procedures{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Rollback Procedures
+  </li>
+{% endblock %}
+
+{% block update_content %}
+  <h1 class="govuk-heading-l">Rollback Procedures</h1>
+
+  <form method="post" action="{{ url_for('update_management.rollback') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.rollback_process %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="rollback_process">
+        Describe your rollback process
+      </label>
+      <div id="rollback_process-hint" class="govuk-hint">
+        Include:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>How you identify when a rollback is needed</li>
+          <li>Steps involved in the rollback process</li>
+          <li>How you verify the rollback was successful</li>
+          <li>How you minimize service disruption during rollback</li>
+        </ul>
+      </div>
+      {% if errors.rollback_process %}
+        <p id="rollback_process-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.rollback_process }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.rollback_process %}govuk-textarea--error{% endif %}" id="rollback_process" name="rollback_process" rows="10" aria-describedby="rollback_process-hint">{{ data.rollback_process or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.testing_results %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="testing_results">
+        Describe your rollback testing results
+      </label>
+      <div id="testing_results-hint" class="govuk-hint">
+        Include:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Results of rollback testing</li>
+          <li>Success rates and metrics</li>
+          <li>Issues encountered and resolutions</li>
+          <li>Time taken to complete rollbacks</li>
+        </ul>
+      </div>
+      {% if errors.testing_results %}
+        <p id="testing_results-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.testing_results }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.testing_results %}govuk-textarea--error{% endif %}" id="testing_results" name="testing_results" rows="10" aria-describedby="testing_results-hint">{{ data.testing_results or '' }}</textarea>
+    </div>
+
+    {% if data.rollback_documentation_file %}
+      <div class="govuk-form-group">
+        <h2 class="govuk-heading-m">Currently uploaded documentation</h2>
+        <p class="govuk-body">{{ data.rollback_documentation_file }}</p>
+      </div>
+    {% endif %}
+
+    {{ govukButton({
+      "text": "Save and continue"
+    }) }}
+  </form>
+{% endblock %}

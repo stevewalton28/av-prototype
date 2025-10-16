@@ -1,0 +1,79 @@
+{% from "govuk_frontend_jinja/components/header/macro.html" import govukHeader %}
+{% from "govuk_frontend_jinja/components/footer/macro.html" import govukFooter %}
+{% from "govuk_frontend_jinja/components/phase-banner/macro.html" import govukPhaseBanner %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+{% from "govuk_frontend_jinja/components/error-summary/macro.html" import govukErrorSummary %}
+{% from "govuk_frontend_jinja/components/error-message/macro.html" import govukErrorMessage %}
+
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+  <head>
+    <meta charset="utf-8">
+    <title>{% block page_title %}{% endblock %} - Apply for an automated vehicle permit - GOV.UK</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0c0c">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <link rel="shortcut icon" sizes="16x16 32x32 48x48" href="{{ url_for('static', filename='images/favicon.ico') }}" type="image/x-icon">
+    <link rel="mask-icon" href="{{ url_for('static', filename='images/govuk-mask-icon.svg') }}" color="#0b0c0c">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/govuk-apple-touch-icon-180x180.png') }}">
+    <link rel="apple-touch-icon" sizes="167x167" href="{{ url_for('static', filename='images/govuk-apple-touch-icon-167x167.png') }}">
+    <link rel="apple-touch-icon" sizes="152x152" href="{{ url_for('static', filename='images/govuk-apple-touch-icon-152x152.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/govuk-apple-touch-icon.png') }}">
+
+    <link href="{{ url_for('static', filename='govuk-frontend-5.7.1.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='override.css') }}" rel="stylesheet">
+  </head>
+
+  <body class="govuk-template__body">
+    <script>document.body.className = ((document.body.className) ? document.body.className + ' js-enabled' : 'js-enabled');</script>
+
+    {{ govukHeader({
+      "homepageUrl": "/",
+      "serviceName": "Apply for an automated vehicle permit",
+      "serviceUrl": "/"
+    }) }}
+
+    <div class="govuk-width-container">
+      {{ govukPhaseBanner({
+        "tag": {
+          "text": "prototype"
+        },
+        "text": "This is a prototype service – your feedback will help us to improve it."
+      }) }}
+
+      {% block back_link %}{% endblock %}
+
+      <main class="govuk-main-wrapper" id="main-content" role="main" style="padding-top:0px;">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+
+    {{ govukFooter({
+      "meta": {
+        "items": [
+          {
+            "href": "#",
+            "text": "Help"
+          },
+          {
+            "href": "#",
+            "text": "Privacy"
+          },
+          {
+            "href": "#",
+            "text": "Cookies"
+          },
+          {
+            "href": "#",
+            "text": "Terms and conditions"
+          }
+        ]
+      }
+    }) }}
+
+    <script src="{{ url_for('static', filename='govuk-frontend-5.7.1.min.js') }}"></script>
+    <script>window.GOVUKFrontend.initAll()</script>
+  </body>
+</html>

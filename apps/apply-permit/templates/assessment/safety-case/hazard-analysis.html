@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block page_title %}Hazard analysis{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Hazard analysis</h1>
+
+    <form method="post" novalidate>
+      <div class="govuk-form-group {% if errors.systematic_hazards %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="systematic_hazards">
+          What systematic hazards were identified?
+        </label>
+        <div id="systematic_hazards-hint" class="govuk-hint">
+          Describe the systematic hazards, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>software design and implementation hazards</li>
+            <li>system integration hazards</li>
+            <li>requirement specification hazards</li>
+            <li>how these hazards were analyzed and classified</li>
+          </ul>
+        </div>
+        {% if errors.systematic_hazards %}
+          <p id="systematic_hazards-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.systematic_hazards }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.systematic_hazards %}govuk-textarea--error{% endif %}"
+                  id="systematic_hazards"
+                  name="systematic_hazards"
+                  rows="5"
+                  aria-describedby="systematic_hazards-hint">{{ data.systematic_hazards if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.random_hazards %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="random_hazards">
+          What random hardware hazards were identified?
+        </label>
+        <div id="random_hazards-hint" class="govuk-hint">
+          Detail the random hardware hazards, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>component failure modes</li>
+            <li>hardware degradation scenarios</li>
+            <li>reliability analysis results</li>
+            <li>redundancy and fault tolerance measures</li>
+          </ul>
+        </div>
+        {% if errors.random_hazards %}
+          <p id="random_hazards-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.random_hazards }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.random_hazards %}govuk-textarea--error{% endif %}"
+                  id="random_hazards"
+                  name="random_hazards"
+                  rows="5"
+                  aria-describedby="random_hazards-hint">{{ data.random_hazards if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.environmental_hazards %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="environmental_hazards">
+          What environmental hazards were identified?
+        </label>
+        <div id="environmental_hazards-hint" class="govuk-hint">
+          Explain the environmental hazards, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>weather and climate conditions</li>
+            <li>road infrastructure factors</li>
+            <li>electromagnetic interference</li>
+            <li>other external factors affecting system safety</li>
+          </ul>
+        </div>
+        {% if errors.environmental_hazards %}
+          <p id="environmental_hazards-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.environmental_hazards }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.environmental_hazards %}govuk-textarea--error{% endif %}"
+                  id="environmental_hazards"
+                  name="environmental_hazards"
+                  rows="5"
+                  aria-describedby="environmental_hazards-hint">{{ data.environmental_hazards if data else '' }}</textarea>
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Save and continue
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

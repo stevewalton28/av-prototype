@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/summary-list/macro.html" import govukSummaryList %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Check Your Answers - Information Sharing - Data Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers - Information Sharing</h1>
+
+    <h2 class="govuk-heading-m">Data Formats and Standards</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Standard formats"
+          },
+          "value": {
+            "html": data_formats.standard_formats | nl2br | safe if data_formats.standard_formats else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.data_formats'),
+                "text": "Change",
+                "visuallyHiddenText": "standard formats"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Data structure"
+          },
+          "value": {
+            "html": data_formats.data_structure | nl2br | safe if data_formats.data_structure else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.data_formats'),
+                "text": "Change",
+                "visuallyHiddenText": "data structure"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Compatibility"
+          },
+          "value": {
+            "html": data_formats.compatibility | nl2br | safe if data_formats.compatibility else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.data_formats'),
+                "text": "Change",
+                "visuallyHiddenText": "compatibility"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Sharing Mechanisms</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Transfer methods"
+          },
+          "value": {
+            "html": sharing_mechanisms.transfer_methods | nl2br | safe if sharing_mechanisms.transfer_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.sharing_mechanisms'),
+                "text": "Change",
+                "visuallyHiddenText": "transfer methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Security protocols"
+          },
+          "value": {
+            "html": sharing_mechanisms.security_protocols | nl2br | safe if sharing_mechanisms.security_protocols else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.sharing_mechanisms'),
+                "text": "Change",
+                "visuallyHiddenText": "security protocols"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Verification process"
+          },
+          "value": {
+            "html": sharing_mechanisms.verification_process | nl2br | safe if sharing_mechanisms.verification_process else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.sharing_mechanisms'),
+                "text": "Change",
+                "visuallyHiddenText": "verification process"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Access Controls</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Authentication"
+          },
+          "value": {
+            "html": access_controls.authentication | nl2br | safe if access_controls.authentication else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.access_controls'),
+                "text": "Change",
+                "visuallyHiddenText": "authentication"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Authorization levels"
+          },
+          "value": {
+            "html": access_controls.authorization_levels | nl2br | safe if access_controls.authorization_levels else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.access_controls'),
+                "text": "Change",
+                "visuallyHiddenText": "authorization levels"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Access monitoring"
+          },
+          "value": {
+            "html": access_controls.access_monitoring | nl2br | safe if access_controls.access_monitoring else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.access_controls'),
+                "text": "Change",
+                "visuallyHiddenText": "access monitoring"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Privacy Protections</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Data anonymization"
+          },
+          "value": {
+            "html": privacy_protections.data_anonymization | nl2br | safe if privacy_protections.data_anonymization else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.privacy_protections'),
+                "text": "Change",
+                "visuallyHiddenText": "data anonymization"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Consent management"
+          },
+          "value": {
+            "html": privacy_protections.consent_management | nl2br | safe if privacy_protections.consent_management else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.privacy_protections'),
+                "text": "Change",
+                "visuallyHiddenText": "consent management"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Privacy controls"
+          },
+          "value": {
+            "html": privacy_protections.privacy_controls | nl2br | safe if privacy_protections.privacy_controls else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.privacy_protections'),
+                "text": "Change",
+                "visuallyHiddenText": "privacy controls"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Retention Policies</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Retention periods"
+          },
+          "value": {
+            "html": retention_policies.retention_periods | nl2br | safe if retention_policies.retention_periods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.retention_policies'),
+                "text": "Change",
+                "visuallyHiddenText": "retention periods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Deletion procedures"
+          },
+          "value": {
+            "html": retention_policies.deletion_procedures | nl2br | safe if retention_policies.deletion_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.retention_policies'),
+                "text": "Change",
+                "visuallyHiddenText": "deletion procedures"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Archival process"
+          },
+          "value": {
+            "html": retention_policies.archival_process | nl2br | safe if retention_policies.archival_process else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('data_management.retention_policies'),
+                "text": "Change",
+                "visuallyHiddenText": "archival process"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="post">
+      {{ govukButton({
+        "text": "Continue to Monitoring Systems"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

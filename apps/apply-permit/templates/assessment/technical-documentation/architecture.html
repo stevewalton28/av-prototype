@@ -1,0 +1,53 @@
+{% extends "assessment/technical-documentation/base.html" %}
+
+{% block page_title %}System Architecture Documentation{% endblock %}
+
+{% block technical_content %}
+  <h1 class="govuk-heading-xl">System Architecture Documentation</h1>
+
+  <form method="post" enctype="multipart/form-data">
+    <div class="govuk-form-group {% if errors.architecture_description %}govuk-form-group--error{% endif %}">
+      <h2 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--m" for="architecture_description">
+          System Architecture Description
+        </label>
+      </h2>
+      <div id="architecture_description-hint" class="govuk-hint">
+        Describe your system's architecture, including all major components and their interactions.
+      </div>
+      {% if errors.architecture_description %}
+        <p id="architecture_description-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.architecture_description }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.architecture_description %}govuk-textarea--error{% endif %}"
+                id="architecture_description"
+                name="architecture_description"
+                rows="10"
+                aria-describedby="architecture_description-hint {% if errors.architecture_description %}architecture_description-error{% endif %}">{{ data.architecture_description if data else '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.architecture_document %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="architecture_document">
+        Upload Architecture Documentation
+      </label>
+      <div id="architecture_document-hint" class="govuk-hint">
+        Upload detailed architecture documentation. File must be a PDF, DOC, DOCX, or ODT and smaller than 10MB.
+      </div>
+      {% if errors.architecture_document %}
+        <p id="architecture_document-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.architecture_document }}
+        </p>
+      {% endif %}
+      <input class="govuk-file-upload {% if errors.architecture_document %}govuk-file-upload--error{% endif %}"
+             id="architecture_document"
+             name="architecture_document"
+             type="file"
+             aria-describedby="architecture_document-hint {% if errors.architecture_document %}architecture_document-error{% endif %}">
+    </div>
+
+    <button type="submit" class="govuk-button" data-module="govuk-button">
+      Continue
+    </button>
+  </form>
+{% endblock %}

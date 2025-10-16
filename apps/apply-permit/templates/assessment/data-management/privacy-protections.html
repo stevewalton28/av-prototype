@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Privacy Protections - Data Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Privacy Protections</h1>
+
+      {{ govukTextarea({
+        "name": "data_anonymization",
+        "id": "data_anonymization",
+        "label": {
+          "text": "How do you anonymize sensitive data?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- anonymization techniques\n- data masking methods\n- pseudonymization processes\n- sensitive data identification"
+        },
+        "errorMessage": {
+          "text": errors.data_anonymization
+        } if errors.data_anonymization else None,
+        "value": data.data_anonymization
+      }) }}
+
+      {{ govukTextarea({
+        "name": "consent_management",
+        "id": "consent_management",
+        "label": {
+          "text": "How do you manage data subject consent?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- consent collection\n- consent records\n- consent withdrawal process\n- preference management"
+        },
+        "errorMessage": {
+          "text": errors.consent_management
+        } if errors.consent_management else None,
+        "value": data.consent_management
+      }) }}
+
+      {{ govukTextarea({
+        "name": "privacy_controls",
+        "id": "privacy_controls",
+        "label": {
+          "text": "What privacy controls do you have in place?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- privacy impact assessments\n- data protection measures\n- privacy by design principles\n- regular privacy audits"
+        },
+        "errorMessage": {
+          "text": errors.privacy_controls
+        } if errors.privacy_controls else None,
+        "value": data.privacy_controls
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

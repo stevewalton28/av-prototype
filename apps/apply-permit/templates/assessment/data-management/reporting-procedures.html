@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Reporting Procedures - Data Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Reporting Procedures</h1>
+
+      {{ govukTextarea({
+        "name": "report_types",
+        "id": "report_types",
+        "label": {
+          "text": "What types of reports do you generate?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- report categories\n- report content\n- report formats\n- report purposes"
+        },
+        "errorMessage": {
+          "text": errors.report_types
+        } if errors.report_types else None,
+        "value": data.report_types
+      }) }}
+
+      {{ govukTextarea({
+        "name": "reporting_frequency",
+        "id": "reporting_frequency",
+        "label": {
+          "text": "How often are reports generated?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- reporting schedules\n- automated reports\n- ad-hoc reporting\n- real-time reporting"
+        },
+        "errorMessage": {
+          "text": errors.reporting_frequency
+        } if errors.reporting_frequency else None,
+        "value": data.reporting_frequency
+      }) }}
+
+      {{ govukTextarea({
+        "name": "distribution_methods",
+        "id": "distribution_methods",
+        "label": {
+          "text": "How are reports distributed?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- distribution channels\n- access controls\n- delivery methods\n- recipient management"
+        },
+        "errorMessage": {
+          "text": errors.distribution_methods
+        } if errors.distribution_methods else None,
+        "value": data.distribution_methods
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

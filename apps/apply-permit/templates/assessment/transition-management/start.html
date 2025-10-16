@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Transition Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Transition Management</h1>
+
+    <p class="govuk-body">You need to provide information about how your automated vehicle manages transitions between automated and manual driving. This includes:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>transition demand protocols and procedures</li>
+      <li>user interface design for transitions</li>
+      <li>human factors analysis and considerations</li>
+      <li>response time studies and data</li>
+      <li>fallback scenario planning and testing</li>
+    </ul>
+
+    <p class="govuk-body">You'll need to provide detailed information about each area. Make sure you have the following information ready:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>documented transition protocols and procedures</li>
+      <li>user interface design specifications</li>
+      <li>human factors research and analysis</li>
+      <li>response time study results</li>
+      <li>fallback scenario test results</li>
+    </ul>
+
+    {{ govukButton({
+      "text": "Start now",
+      "href": url_for('transition_management.demand_protocols')
+    }) }}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Change Control - Change Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Change Control Process</h1>
+
+      {{ govukTextarea({
+        "name": "control_process",
+        "id": "control_process",
+        "label": {
+          "text": "What is your change control process?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- change request procedures\n- change categorization\n- priority levels\n- change tracking methods"
+        },
+        "errorMessage": {
+          "text": errors.control_process
+        } if errors.control_process else None,
+        "value": data.control_process
+      }) }}
+
+      {{ govukTextarea({
+        "name": "approval_workflow",
+        "id": "approval_workflow",
+        "label": {
+          "text": "What is your approval workflow?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- approval stages\n- decision makers\n- approval criteria\n- escalation procedures"
+        },
+        "errorMessage": {
+          "text": errors.approval_workflow
+        } if errors.approval_workflow else None,
+        "value": data.approval_workflow
+      }) }}
+
+      {{ govukTextarea({
+        "name": "documentation_requirements",
+        "id": "documentation_requirements",
+        "label": {
+          "text": "What documentation is required?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- required documents\n- documentation standards\n- version control\n- document review process"
+        },
+        "errorMessage": {
+          "text": errors.documentation_requirements
+        } if errors.documentation_requirements else None,
+        "value": data.documentation_requirements
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

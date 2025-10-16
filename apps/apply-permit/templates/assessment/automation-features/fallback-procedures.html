@@ -1,0 +1,83 @@
+{% extends "assessment/automation-features/base.html" %}
+
+{% block page_title %}Fallback Procedures{% endblock %}
+
+{% block breadcrumb_items %}
+  [
+    {
+      "text": "Fallback Procedures"
+    }
+  ]
+{% endblock %}
+
+{% block automation_content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Fallback Procedures</h1>
+
+      <form method="post" action="{{ url_for('automation_features.fallback_procedures') }}" novalidate>
+        <div class="govuk-form-group {% if errors.fallback_procedures %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label govuk-label--m" for="fallback_procedures">
+            What are the fallback procedures when automated features cannot operate as intended?
+          </label>
+          <div id="fallback_procedures-hint" class="govuk-hint">
+            Detail the procedures for different scenarios:
+            <ul class="govuk-hint govuk-list govuk-list--bullet">
+              <li>System malfunction or degradation</li>
+              <li>Sensor failure or obstruction</li>
+              <li>Environmental conditions beyond operational limits</li>
+              <li>Loss of required data or connectivity</li>
+              <li>Driver/user unavailability</li>
+              <li>Emergency situations</li>
+              <li>Handover procedures to backup systems</li>
+              <li>Recovery procedures after fallback</li>
+            </ul>
+          </div>
+          {% if errors.fallback_procedures %}
+            <p id="fallback_procedures-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.fallback_procedures }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.fallback_procedures %}govuk-textarea--error{% endif %}"
+                    id="fallback_procedures" 
+                    name="fallback_procedures" 
+                    rows="8"
+                    aria-describedby="fallback_procedures-hint {% if errors.fallback_procedures %}fallback_procedures-error{% endif %}">{{ data.fallback_procedures }}</textarea>
+        </div>
+
+        <div class="govuk-form-group {% if errors.minimum_risk %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label govuk-label--m" for="minimum_risk">
+            What minimum risk maneuvers are implemented?
+          </label>
+          <div id="minimum_risk-hint" class="govuk-hint">
+            Describe the risk mitigation measures:
+            <ul class="govuk-hint govuk-list govuk-list--bullet">
+              <li>Types of minimum risk maneuvers</li>
+              <li>Conditions triggering each maneuver</li>
+              <li>Vehicle behavior during maneuvers</li>
+              <li>Speed and trajectory control</li>
+              <li>Hazard light activation</li>
+              <li>Parking or stopping procedures</li>
+              <li>User notifications and instructions</li>
+              <li>Emergency services notification if applicable</li>
+            </ul>
+          </div>
+          {% if errors.minimum_risk %}
+            <p id="minimum_risk-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors.minimum_risk }}
+            </p>
+          {% endif %}
+          <textarea class="govuk-textarea {% if errors.minimum_risk %}govuk-textarea--error{% endif %}"
+                    id="minimum_risk" 
+                    name="minimum_risk" 
+                    rows="8"
+                    aria-describedby="minimum_risk-hint {% if errors.minimum_risk %}minimum_risk-error{% endif %}">{{ data.minimum_risk }}</textarea>
+        </div>
+
+        {{ govukButton({
+          "text": "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block pageTitle %}Register - Automated Vehicle Assessment Portal{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Register for an account</h1>
+
+    <form action="{{ url_for('account.register') }}" method="post" novalidate>
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="manufacturer">
+          Manufacturer name
+        </label>
+        <input class="govuk-input" id="manufacturer" name="manufacturer" type="text" spellcheck="false">
+      </div>
+
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="email">
+          Email address
+        </label>
+        <div id="email-hint" class="govuk-hint">
+          We'll use this to contact you about your vehicle assessments
+        </div>
+        <input class="govuk-input" id="email" name="email" type="email" spellcheck="false" autocomplete="email" aria-describedby="email-hint">
+      </div>
+
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="password">
+          Password
+        </label>
+        <div id="password-hint" class="govuk-hint">
+          Your password must be at least 8 characters long
+        </div>
+        <input class="govuk-input" id="password" name="password" type="password" aria-describedby="password-hint">
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Register
+      </button>
+    </form>
+
+    <p class="govuk-body">
+      Already have an account? <a href="{{ url_for('account.login') }}" class="govuk-link">Sign in</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

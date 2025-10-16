@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Information Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Information Management</h1>
+
+    <p class="govuk-body">You need to provide information about how you manage data and information related to your automated vehicle operations. This includes:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>data collection and handling procedures</li>
+      <li>information sharing protocols</li>
+      <li>security measures and controls</li>
+      <li>privacy protection mechanisms</li>
+      <li>record keeping systems</li>
+    </ul>
+
+    <p class="govuk-body">You'll need to provide detailed information about each area. Make sure you have the following information ready:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>data management policies and procedures</li>
+      <li>information security documentation</li>
+      <li>privacy impact assessments</li>
+      <li>data sharing agreements</li>
+      <li>records management procedures</li>
+    </ul>
+
+    <form method="post" action="{{ url_for('information_management.start') }}" novalidate>
+      {{ govukButton({
+        "text": "Start now",
+        "isStartButton": true
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Operating Conditions - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Operating Conditions</h1>
+
+      {{ govukTextarea({
+        "name": "condition_types",
+        "id": "condition_types",
+        "label": {
+          "text": "What types of operating conditions apply?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- condition categories\n- operational limits\n- restriction types\n- special requirements"
+        },
+        "errorMessage": {
+          "text": errors.condition_types
+        } if errors.condition_types else None,
+        "value": data.condition_types
+      }) }}
+
+      {{ govukTextarea({
+        "name": "display_format",
+        "id": "display_format",
+        "label": {
+          "text": "How are conditions displayed on the register?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- display methods\n- information format\n- accessibility features\n- update indicators"
+        },
+        "errorMessage": {
+          "text": errors.display_format
+        } if errors.display_format else None,
+        "value": data.display_format
+      }) }}
+
+      {{ govukTextarea({
+        "name": "update_process",
+        "id": "update_process",
+        "label": {
+          "text": "How do you update operating conditions?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- update procedures\n- approval process\n- notification methods\n- version control"
+        },
+        "errorMessage": {
+          "text": errors.update_process
+        } if errors.update_process else None,
+        "value": data.update_process
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

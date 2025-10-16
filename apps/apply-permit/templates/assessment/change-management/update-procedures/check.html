@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/summary-list/macro.html" import govukSummaryList %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Check Your Answers - Update Procedures - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers - Update Procedures</h1>
+
+    <h2 class="govuk-heading-m">Change Control Process</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Control process"
+          },
+          "value": {
+            "html": change_control.control_process | nl2br | safe if change_control.control_process else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.change_control'),
+                "text": "Change",
+                "visuallyHiddenText": "control process"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Approval workflow"
+          },
+          "value": {
+            "html": change_control.approval_workflow | nl2br | safe if change_control.approval_workflow else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.change_control'),
+                "text": "Change",
+                "visuallyHiddenText": "approval workflow"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Documentation requirements"
+          },
+          "value": {
+            "html": change_control.documentation_requirements | nl2br | safe if change_control.documentation_requirements else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.change_control'),
+                "text": "Change",
+                "visuallyHiddenText": "documentation requirements"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Impact Assessment</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Assessment scope"
+          },
+          "value": {
+            "html": impact_assessment.assessment_scope | nl2br | safe if impact_assessment.assessment_scope else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.impact_assessment'),
+                "text": "Change",
+                "visuallyHiddenText": "assessment scope"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Risk evaluation"
+          },
+          "value": {
+            "html": impact_assessment.risk_evaluation | nl2br | safe if impact_assessment.risk_evaluation else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.impact_assessment'),
+                "text": "Change",
+                "visuallyHiddenText": "risk evaluation"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Stakeholder impact"
+          },
+          "value": {
+            "html": impact_assessment.stakeholder_impact | nl2br | safe if impact_assessment.stakeholder_impact else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.impact_assessment'),
+                "text": "Change",
+                "visuallyHiddenText": "stakeholder impact"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Testing Requirements</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Test types"
+          },
+          "value": {
+            "html": testing_requirements.test_types | nl2br | safe if testing_requirements.test_types else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.testing_requirements'),
+                "text": "Change",
+                "visuallyHiddenText": "test types"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Test environments"
+          },
+          "value": {
+            "html": testing_requirements.test_environments | nl2br | safe if testing_requirements.test_environments else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.testing_requirements'),
+                "text": "Change",
+                "visuallyHiddenText": "test environments"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Acceptance criteria"
+          },
+          "value": {
+            "html": testing_requirements.acceptance_criteria | nl2br | safe if testing_requirements.acceptance_criteria else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.testing_requirements'),
+                "text": "Change",
+                "visuallyHiddenText": "acceptance criteria"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Rollout Procedures</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Deployment strategy"
+          },
+          "value": {
+            "html": rollout_procedures.deployment_strategy | nl2br | safe if rollout_procedures.deployment_strategy else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.rollout_procedures'),
+                "text": "Change",
+                "visuallyHiddenText": "deployment strategy"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Communication plan"
+          },
+          "value": {
+            "html": rollout_procedures.communication_plan | nl2br | safe if rollout_procedures.communication_plan else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.rollout_procedures'),
+                "text": "Change",
+                "visuallyHiddenText": "communication plan"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Implementation steps"
+          },
+          "value": {
+            "html": rollout_procedures.implementation_steps | nl2br | safe if rollout_procedures.implementation_steps else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.rollout_procedures'),
+                "text": "Change",
+                "visuallyHiddenText": "implementation steps"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Rollback Capabilities</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Rollback process"
+          },
+          "value": {
+            "html": rollback_capabilities.rollback_process | nl2br | safe if rollback_capabilities.rollback_process else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.rollback_capabilities'),
+                "text": "Change",
+                "visuallyHiddenText": "rollback process"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Recovery procedures"
+          },
+          "value": {
+            "html": rollback_capabilities.recovery_procedures | nl2br | safe if rollback_capabilities.recovery_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.rollback_capabilities'),
+                "text": "Change",
+                "visuallyHiddenText": "recovery procedures"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Contingency plans"
+          },
+          "value": {
+            "html": rollback_capabilities.contingency_plans | nl2br | safe if rollback_capabilities.contingency_plans else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('change_management.rollback_capabilities'),
+                "text": "Change",
+                "visuallyHiddenText": "contingency plans"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="post">
+      {{ govukButton({
+        "text": "Confirm and continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "assessment/updates/base.html" %}
+
+{% block page_title %}Security Process{% endblock %}
+
+{% block breadcrumb_items %}
+  <li class="govuk-breadcrumbs__list-item">
+    Security Process
+  </li>
+{% endblock %}
+
+{% block update_content %}
+  <h1 class="govuk-heading-l">Security Process</h1>
+
+  <form method="post" action="{{ url_for('update_management.security') }}" enctype="multipart/form-data" novalidate>
+    <div class="govuk-form-group {% if errors.security_process %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="security_process">
+        Describe your security process
+      </label>
+      <div id="security_process-hint" class="govuk-hint">
+        Include:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>How you identify security vulnerabilities</li>
+          <li>How you assess security risks</li>
+          <li>How you implement security measures</li>
+          <li>How you monitor security incidents</li>
+        </ul>
+      </div>
+      {% if errors.security_process %}
+        <p id="security_process-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.security_process }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.security_process %}govuk-textarea--error{% endif %}" id="security_process" name="security_process" rows="10" aria-describedby="security_process-hint">{{ data.security_process or '' }}</textarea>
+    </div>
+
+    <div class="govuk-form-group {% if errors.patch_management %}govuk-form-group--error{% endif %}">
+      <label class="govuk-label govuk-label--m" for="patch_management">
+        Describe your patch management process
+      </label>
+      <div id="patch_management-hint" class="govuk-hint">
+        Include:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>How you identify and assess security patches</li>
+          <li>How you test security patches</li>
+          <li>How you deploy security patches</li>
+          <li>How you verify patch effectiveness</li>
+        </ul>
+      </div>
+      {% if errors.patch_management %}
+        <p id="patch_management-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.patch_management }}
+        </p>
+      {% endif %}
+      <textarea class="govuk-textarea {% if errors.patch_management %}govuk-textarea--error{% endif %}" id="patch_management" name="patch_management" rows="10" aria-describedby="patch_management-hint">{{ data.patch_management or '' }}</textarea>
+    </div>
+
+    {% if data.security_documentation_file %}
+      <div class="govuk-form-group">
+        <h2 class="govuk-heading-m">Currently uploaded documentation</h2>
+        <p class="govuk-body">{{ data.security_documentation_file }}</p>
+      </div>
+    {% endif %}
+
+    {{ govukButton({
+      "text": "Save and continue"
+    }) }}
+  </form>
+{% endblock %}

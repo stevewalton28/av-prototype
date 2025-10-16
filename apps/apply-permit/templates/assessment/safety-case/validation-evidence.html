@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block page_title %}Validation evidence{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Validation evidence</h1>
+
+    <form method="post" novalidate>
+      <div class="govuk-form-group {% if errors.testing_results %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="testing_results">
+          What testing has been performed?
+        </label>
+        <div id="testing_results-hint" class="govuk-hint">
+          Describe your testing activities, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>types of tests conducted (unit, integration, system)</li>
+            <li>test coverage and completeness</li>
+            <li>key test results and findings</li>
+            <li>how test results validate safety requirements</li>
+          </ul>
+        </div>
+        {% if errors.testing_results %}
+          <p id="testing_results-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.testing_results }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.testing_results %}govuk-textarea--error{% endif %}"
+                  id="testing_results"
+                  name="testing_results"
+                  rows="5"
+                  aria-describedby="testing_results-hint">{{ data.testing_results if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.simulation_results %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="simulation_results">
+          What simulation results do you have?
+        </label>
+        <div id="simulation_results-hint" class="govuk-hint">
+          Detail your simulation activities, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>simulation environments and tools used</li>
+            <li>scenarios and conditions tested</li>
+            <li>validation of simulation models</li>
+            <li>key simulation outcomes and insights</li>
+          </ul>
+        </div>
+        {% if errors.simulation_results %}
+          <p id="simulation_results-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.simulation_results }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.simulation_results %}govuk-textarea--error{% endif %}"
+                  id="simulation_results"
+                  name="simulation_results"
+                  rows="5"
+                  aria-describedby="simulation_results-hint">{{ data.simulation_results if data else '' }}</textarea>
+      </div>
+
+      <div class="govuk-form-group {% if errors.field_trials %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="field_trials">
+          What field trials have been conducted?
+        </label>
+        <div id="field_trials-hint" class="govuk-hint">
+          Explain your field trial activities, including:
+          <ul class="govuk-hint govuk-list govuk-list--bullet">
+            <li>trial locations and conditions</li>
+            <li>duration and extent of trials</li>
+            <li>data collected and analysis methods</li>
+            <li>key findings and validation results</li>
+          </ul>
+        </div>
+        {% if errors.field_trials %}
+          <p id="field_trials-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.field_trials }}
+          </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if errors.field_trials %}govuk-textarea--error{% endif %}"
+                  id="field_trials"
+                  name="field_trials"
+                  rows="5"
+                  aria-describedby="field_trials-hint">{{ data.field_trials if data else '' }}</textarea>
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Save and continue
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

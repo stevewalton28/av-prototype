@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/summary-list/macro.html" import govukSummaryList %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Check Your Answers - Local Authorities - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Check your answers - Local Authorities</h1>
+
+    <h2 class="govuk-heading-m">Operating Area</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Area definition"
+          },
+          "value": {
+            "html": operating_area.area_definition | nl2br | safe if operating_area.area_definition else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.operating_area'),
+                "text": "Change",
+                "visuallyHiddenText": "area definition"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Boundary management"
+          },
+          "value": {
+            "html": operating_area.boundary_management | nl2br | safe if operating_area.boundary_management else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.operating_area'),
+                "text": "Change",
+                "visuallyHiddenText": "boundary management"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Local requirements"
+          },
+          "value": {
+            "html": operating_area.local_requirements | nl2br | safe if operating_area.local_requirements else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.operating_area'),
+                "text": "Change",
+                "visuallyHiddenText": "local requirements"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Local Conditions</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Monitoring methods"
+          },
+          "value": {
+            "html": local_conditions.monitoring_methods | nl2br | safe if local_conditions.monitoring_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.local_conditions'),
+                "text": "Change",
+                "visuallyHiddenText": "monitoring methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Data collection"
+          },
+          "value": {
+            "html": local_conditions.data_collection | nl2br | safe if local_conditions.data_collection else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.local_conditions'),
+                "text": "Change",
+                "visuallyHiddenText": "data collection"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Response procedures"
+          },
+          "value": {
+            "html": local_conditions.response_procedures | nl2br | safe if local_conditions.response_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.local_conditions'),
+                "text": "Change",
+                "visuallyHiddenText": "response procedures"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Incident Reporting</h2>
+    {{ govukSummaryList({
+      "rows": [
+        {
+          "key": {
+            "text": "Reporting process"
+          },
+          "value": {
+            "html": local_incident_reporting.reporting_process | nl2br | safe if local_incident_reporting.reporting_process else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.local_incident_reporting'),
+                "text": "Change",
+                "visuallyHiddenText": "reporting process"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Notification methods"
+          },
+          "value": {
+            "html": local_incident_reporting.notification_methods | nl2br | safe if local_incident_reporting.notification_methods else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.local_incident_reporting'),
+                "text": "Change",
+                "visuallyHiddenText": "notification methods"
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "text": "Follow-up procedures"
+          },
+          "value": {
+            "html": local_incident_reporting.follow_up_procedures | nl2br | safe if local_incident_reporting.follow_up_procedures else "Not provided"
+          },
+          "actions": {
+            "items": [
+              {
+                "href": url_for('integration_points.local_incident_reporting'),
+                "text": "Change",
+                "visuallyHiddenText": "follow-up procedures"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="post">
+      {{ govukButton({
+        "text": "Confirm and continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

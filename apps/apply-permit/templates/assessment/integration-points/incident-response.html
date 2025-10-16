@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Incident Response Protocols - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Incident Response Protocols</h1>
+
+      {{ govukTextarea({
+        "name": "response_protocols",
+        "id": "response_protocols",
+        "label": {
+          "text": "What are your incident response protocols?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- emergency response procedures\n- incident classification\n- response timelines\n- escalation procedures"
+        },
+        "errorMessage": {
+          "text": errors.response_protocols
+        } if errors.response_protocols else None,
+        "value": data.response_protocols
+      }) }}
+
+      {{ govukTextarea({
+        "name": "communication_channels",
+        "id": "communication_channels",
+        "label": {
+          "text": "What communication channels do you use?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- emergency contact methods\n- backup communication\n- notification systems\n- communication protocols"
+        },
+        "errorMessage": {
+          "text": errors.communication_channels
+        } if errors.communication_channels else None,
+        "value": data.communication_channels
+      }) }}
+
+      {{ govukTextarea({
+        "name": "coordination_procedures",
+        "id": "coordination_procedures",
+        "label": {
+          "text": "How do you coordinate with emergency services?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- coordination methods\n- roles and responsibilities\n- joint response procedures\n- post-incident reviews"
+        },
+        "errorMessage": {
+          "text": errors.coordination_procedures
+        } if errors.coordination_procedures else None,
+        "value": data.coordination_procedures
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

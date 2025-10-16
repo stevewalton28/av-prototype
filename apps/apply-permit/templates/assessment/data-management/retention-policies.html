@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Retention Policies - Data Management - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Retention Policies</h1>
+
+      {{ govukTextarea({
+        "name": "retention_periods",
+        "id": "retention_periods",
+        "label": {
+          "text": "What are your data retention periods?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- retention timeframes for different data types\n- legal requirements\n- business needs\n- retention review process"
+        },
+        "errorMessage": {
+          "text": errors.retention_periods
+        } if errors.retention_periods else None,
+        "value": data.retention_periods
+      }) }}
+
+      {{ govukTextarea({
+        "name": "deletion_procedures",
+        "id": "deletion_procedures",
+        "label": {
+          "text": "How do you handle data deletion?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- deletion methods\n- secure erasure procedures\n- deletion verification\n- backup data handling"
+        },
+        "errorMessage": {
+          "text": errors.deletion_procedures
+        } if errors.deletion_procedures else None,
+        "value": data.deletion_procedures
+      }) }}
+
+      {{ govukTextarea({
+        "name": "archival_process",
+        "id": "archival_process",
+        "label": {
+          "text": "What is your archival process?",
+          "classes": "govuk-label--m"
+        },
+        "hint": {
+          "text": "Include information about:\n- archival criteria\n- storage methods\n- archive access controls\n- archive retrieval procedures"
+        },
+        "errorMessage": {
+          "text": errors.archival_process
+        } if errors.archival_process else None,
+        "value": data.archival_process
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,461 @@
+{% extends "base.html" %}
+
+{% block pageTitle %}Automated Vehicle Permit Application - Assessment Tasks{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">
+      Automated Vehicle Permit Application
+    </h1>
+
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Application details</h2>
+      </div>
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Application status</dt>
+            <dd class="govuk-summary-list__value">
+              {% if current_application.status.value == 'submitted' %}
+                <strong class="govuk-tag">Application submitted</strong>
+              {% elif current_application.status.value == 'ready_to_submit' %}
+                <strong class="govuk-tag govuk-tag--blue">Ready for submission</strong>
+              {% elif current_application.status.value == 'in_progress' %}
+                <strong class="govuk-tag govuk-tag--yellow">In progress</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Model</dt>
+            <dd class="govuk-summary-list__value">{{ current_application.model or 'Not specified' }}</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Model year(s)</dt>
+            <dd class="govuk-summary-list__value">{{ current_application.model_year or 'Not specified' }}</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Vehicle type</dt>
+            <dd class="govuk-summary-list__value">
+              {% if current_application.vehicle_type == 'passenger_car' %}
+                Passenger car
+              {% elif current_application.vehicle_type == 'commercial_vehicle' %}
+                Commercial vehicle
+              {% elif current_application.vehicle_type == 'bus' %}
+                Bus
+              {% elif current_application.vehicle_type == 'other' %}
+                Other
+              {% else %}
+                Not specified
+              {% endif %}
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Level of automation</dt>
+            <dd class="govuk-summary-list__value">
+              {% if current_application.automation_level == 'level_3' %}
+                Level 3 - Conditional Automation
+              {% elif current_application.automation_level == 'level_4' %}
+                Level 4 - High Automation
+              {% elif current_application.automation_level == 'level_5' %}
+                Level 5 - Full Automation
+              {% else %}
+                Not specified
+              {% endif %}
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Variants</dt>
+            <dd class="govuk-summary-list__value">
+              {% if current_application.variants %}
+                <ul class="govuk-list">
+                  {% for variant in current_application.variants %}
+                    <li>{{ variant }}</li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                No variants specified
+              {% endif %}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <ol class="govuk-task-list">
+      <li>
+        <h2 class="govuk-task-list__section">
+          Vehicle Technical Assessment
+        </h2>
+        <ul class="govuk-task-list">
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('technical_documentation.technical_documentation_start') }}" aria-describedby="technical-documentation-status">
+                1. Technical Documentation
+              </a>
+              <div class="govuk-task-list__hint">
+                Provide technical details about your vehicle's systems
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="technical-documentation-status">
+              {% if current_application.tasks.technical_documentation == 'completed' %}
+                <strong class="govuk-tag govuk-tag--green">Completed</strong>
+              {% elif current_application.tasks.technical_documentation == 'in_progress' %}
+                <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('automation_features.automation_features_start') }}" aria-describedby="automation-features-status">
+                2. Automation Features
+              </a>
+              <div class="govuk-task-list__hint">
+                Describe your vehicle's automated driving features
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="automation-features-status">
+              {% if current_application.tasks.automation_features == 'completed' %}
+                <strong class="govuk-tag govuk-tag--green">Completed</strong>
+              {% elif current_application.tasks.automation_features == 'in_progress' %}
+                <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('automated_vehicle_testing.automated_vehicle_testing_start') }}" aria-describedby="automated-vehicle-testing-status">
+                3. Automated Vehicle Testing
+              </a>
+              <div class="govuk-task-list__hint">
+                Provide evidence of testing and validation
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="automated-vehicle-testing-status">
+              {% if current_application.tasks.automated_vehicle_testing == 'completed' %}
+                <strong class="govuk-tag govuk-tag--green">Completed</strong>
+              {% elif current_application.tasks.automated_vehicle_testing == 'in_progress' %}
+                <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('update_management.start') }}" aria-describedby="update-management-status">
+                4. Update Management
+              </a>
+              <div class="govuk-task-list__hint">
+                Describe how you manage software and hardware updates
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="update-management-status">
+              {% if current_application.tasks.update_management == 'completed' %}
+                <strong class="govuk-tag govuk-tag--green">Completed</strong>
+              {% elif current_application.tasks.update_management == 'in_progress' %}
+                <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        <h2 class="govuk-task-list__section">
+          Safety Assessment
+        </h2>
+        <ul class="govuk-task-list">
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('safety_case.start') }}" aria-describedby="safety-case-status">
+                5. Safety Case
+              </a>
+              <div class="govuk-task-list__hint">
+                Demonstrate your vehicle's safety
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="safety-case-status">
+              {% if current_application.tasks.safety_case == 'completed' %}
+                <strong class="govuk-tag govuk-tag--green">Completed</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('testing_results.start') }}" aria-describedby="test-results-analysis-status">
+                6. Test Results Analysis
+              </a>
+              <div class="govuk-task-list__hint">
+                Analyze and present your test results
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="test-results-analysis-status">
+              {% if current_application.tasks.test_results_analysis == 'completed' %}
+                <strong class="govuk-tag govuk-tag--green">Completed</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('safety_management.start') }}" aria-describedby="safety-management-status">
+                7. Safety Management
+              </a>
+              <div class="govuk-task-list__hint">
+                Describe your safety management system
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="safety-management-status">
+              {% if current_application.tasks.safety_management == 'completed' %}
+                <strong class="govuk-tag govuk-tag--green">Completed</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('transition_management.start') }}" aria-describedby="transition-management-status">
+                8. Transition Management
+              </a>
+              <div class="govuk-task-list__hint">
+                Describe how you manage transitions between automated and manual driving
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="transition-management-status">
+              {% if current_application.tasks.transition_management == 'completed' %}
+                <strong class="govuk-tag govuk-tag--green">Completed</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        <h2 class="govuk-task-list__section">
+          <span class="govuk-task-list__section-number">3. </span> Operator Assessment
+        </h2>
+        <ul class="govuk-task-list">
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('organisational_capability.start') }}" aria-describedby="organisational-capability-status">
+                9. Organisational Capability
+              </a>
+              <div class="govuk-task-list__hint">
+                Demonstrate your organization's capability
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="organisational-capability-status">
+              {% if current_application.tasks.organisational_capability == 'completed' %}
+                <strong class="govuk-tag govuk-tag--green">Completed</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('operational_procedures.operational_procedures_start') }}" aria-describedby="operational-procedures-status">
+                10. Operational Procedures
+              </a>
+              <div class="govuk-task-list__hint">
+                Describe your operational procedures
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="operational-procedures-status">
+              {% if current_application.tasks.operational_procedures == 'completed' %}
+                <strong class="govuk-tag govuk-tag--green">Completed</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('operator_safety_management.start') }}" aria-describedby="operator-safety-management-status">
+                11. Operator Safety Management
+              </a>
+              <div class="govuk-task-list__hint">
+                Describe your operator safety management system
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="operator-safety-management-status">
+              {% if current_application.tasks.get('operator_safety_management', {}).get('status') == 'COMPLETED' %}
+                <strong class="govuk-tag govuk-tag--blue">Completed</strong>
+              {% elif current_application.tasks.get('operator_safety_management', {}).get('status') == 'IN_PROGRESS' %}
+                <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('information_management.information_management_start') }}" aria-describedby="information-management-status">
+                12. Information Management
+              </a>
+              <div class="govuk-task-list__hint">
+                Describe how you manage information and data
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="information-management-status">
+              {% if current_application.tasks.information_management == 'completed' %}
+                <strong class="govuk-tag govuk-tag--green">Completed</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        <h2 class="govuk-task-list__section">
+          General Assessment
+        </h2>
+        <ul class="govuk-task-list">
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('data_management.data_management_start') }}" aria-describedby="data-management-status">
+                13. Data Management
+              </a>
+              <div class="govuk-task-list__hint">
+                Describe your data management practices
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="data-management-status">
+              {% if current_application.tasks.data_management == 'completed' %}
+                <strong class="govuk-tag govuk-tag--green">Completed</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('change_management.start') }}" aria-describedby="change-management-status">
+                14. Change Management
+              </a>
+              <div class="govuk-task-list__hint">
+                Describe your change management process
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="change-management-status">
+              {% if current_application.tasks.get('change_management', {}).get('status') == 'COMPLETED' %}
+                <strong class="govuk-tag govuk-tag--blue">Completed</strong>
+              {% elif current_application.tasks.get('change_management', {}).get('status') == 'IN_PROGRESS' %}
+                <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+          <li class="govuk-task-list__item govuk-task-list__item--with-link">
+            <div class="govuk-task-list__name-and-hint">
+              <a class="govuk-link govuk-task-list__link" href="{{ url_for('integration_points.integration_points_start') }}" aria-describedby="integration-points-status">
+                15. Integration Points
+              </a>
+              <div class="govuk-task-list__hint">
+                Describe how you integrate with external systems
+              </div>
+            </div>
+            <div class="govuk-task-list__status" id="integration-points-status">
+              {% if current_application.tasks.integration_points == 'completed' %}
+                <strong class="govuk-tag govuk-tag--green">Completed</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+              {% endif %}
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="govuk-button-group">
+      <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button" onclick="window.location.href='{{ url_for('application.dashboard') }}'">
+        Save and return to dashboard
+      </button>
+      <form method="post" action="{{ url_for('application.submit_application') }}" style="display: inline-block;">
+        <button type="submit" class="govuk-button" data-module="govuk-button"
+          {% if current_application.status.value != 'ready_to_submit' %}disabled="disabled" aria-disabled="true"{% endif %}>
+          Submit for assessment
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Function to check if all tasks are completed
+    function checkAllTasksCompleted() {
+      const statuses = document.querySelectorAll('.govuk-task-list__status .govuk-tag');
+      let allCompleted = true;
+      let hasStarted = false;
+      
+      statuses.forEach(status => {
+        if (!status.textContent.trim().toLowerCase().includes('completed')) {
+          allCompleted = false;
+        }
+        if (!status.textContent.trim().toLowerCase().includes('not started')) {
+          hasStarted = true;
+        }
+      });
+
+      // Update submit button state
+      const submitButton = document.querySelector('button[type="submit"]');
+      if (submitButton) {
+        if (allCompleted) {
+          submitButton.removeAttribute('disabled');
+          submitButton.removeAttribute('aria-disabled');
+        } else {
+          submitButton.setAttribute('disabled', 'disabled');
+          submitButton.setAttribute('aria-disabled', 'true');
+        }
+      }
+
+      // Update application status
+      const applicationStatus = document.querySelector('.govuk-summary-list__value .govuk-tag');
+      if (applicationStatus) {
+        if (allCompleted) {
+          applicationStatus.className = 'govuk-tag govuk-tag--blue';
+          applicationStatus.textContent = 'Ready for submission';
+        } else if (hasStarted) {
+          applicationStatus.className = 'govuk-tag govuk-tag--yellow';
+          applicationStatus.textContent = 'In progress';
+        } else {
+          applicationStatus.className = 'govuk-tag govuk-tag--grey';
+          applicationStatus.textContent = 'Not started';
+        }
+      }
+    }
+
+    // Check status whenever a task status changes
+    const taskStatuses = document.querySelectorAll('.govuk-task-list__status .govuk-tag');
+    taskStatuses.forEach(status => {
+      status.addEventListener('DOMSubtreeModified', checkAllTasksCompleted);
+    });
+
+    // Initial check
+    checkAllTasksCompleted();
+  });
+</script>
+{% endblock %}

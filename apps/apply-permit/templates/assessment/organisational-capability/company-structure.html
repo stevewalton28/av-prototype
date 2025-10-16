@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% from "govuk_frontend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_frontend_jinja/components/button/macro.html" import govukButton %}
+{% from "govuk_frontend_jinja/components/back-link/macro.html" import govukBackLink %}
+
+{% block pageTitle %}
+  Company Structure - Organisational Capability - Apply for an automated vehicle permit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      <h1 class="govuk-heading-xl">Company Structure</h1>
+
+      {{ govukTextarea({
+        "name": "legal_structure",
+        "id": "legal_structure",
+        "label": {
+          "text": "What is your company's legal structure?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- legal entity type\n- ownership structure\n- parent companies\n- subsidiaries and affiliates"
+        },
+        "errorMessage": {
+          "text": errors.legal_structure
+        } if errors.legal_structure else None,
+        "value": data.legal_structure
+      }) }}
+
+      {{ govukTextarea({
+        "name": "management_team",
+        "id": "management_team",
+        "label": {
+          "text": "Describe your management team structure",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- key leadership positions\n- reporting lines\n- areas of responsibility\n- decision-making processes"
+        },
+        "errorMessage": {
+          "text": errors.management_team
+        } if errors.management_team else None,
+        "value": data.management_team
+      }) }}
+
+      {{ govukTextarea({
+        "name": "key_departments",
+        "id": "key_departments",
+        "label": {
+          "text": "What are your key departments and their functions?",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- department structures\n- main responsibilities\n- interdepartmental relationships\n- resource allocation"
+        },
+        "errorMessage": {
+          "text": errors.key_departments
+        } if errors.key_departments else None,
+        "value": data.key_departments
+      }) }}
+
+      {{ govukTextarea({
+        "name": "governance_framework",
+        "id": "governance_framework",
+        "label": {
+          "text": "Describe your governance framework",
+          "classes": "govuk-label"
+        },
+        "hint": {
+          "text": "Include information about:\n- board structure\n- committees\n- oversight mechanisms\n- compliance processes"
+        },
+        "errorMessage": {
+          "text": errors.governance_framework
+        } if errors.governance_framework else None,
+        "value": data.governance_framework
+      }) }}
+
+      {{ govukButton({
+        "text": "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
